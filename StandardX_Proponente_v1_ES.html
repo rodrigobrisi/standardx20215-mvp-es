@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>StandardX — Proponente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090F;--bg2:#0F1520;--bg3:#141E2E;--bord:#1B2840;--bord2:#243352;
+  --az:#3B7BF6;--az2:#5B97FF;--az-bg:#070f1e;
+  --vd:#0FB981;--vd2:#16D98A;--vd-bg:#031a0e;--vd-bord:#084D26;
+  --am:#F5A623;--am2:#FFBA45;--am-bg:#1a0f00;--am-bord:#4A2D00;
+  --vm:#EF4444;--vm2:#FF6B6B;--vm-bg:#180404;--vm-bord:#5C1414;
+  --px:#7C3AED;--px2:#A78BFA;--px-bg:#130a2a;--px-bord:#4C1D95;
+  --tx:#EEF2FF;--tx2:#94A3B8;--tx3:#475569;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px}
+body{min-height:100vh;display:flex;justify-content:center}
+.shell{width:100%;max-width:1280px;padding:24px 20px;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--bord);margin-bottom:24px}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.logo em{color:var(--px);font-style:normal}
+.tag{font-size:11px;color:var(--px2);background:var(--px-bg);border:1px solid var(--px-bord);border-radius:20px;padding:3px 10px}
+.steps{display:flex;gap:6px;margin-left:auto}
+.stp{width:8px;height:8px;border-radius:50%;background:var(--bord2);transition:all .3s}
+.stp.cur{background:var(--px);width:24px;border-radius:4px}
+.stp.done{background:var(--vd);cursor:pointer}
+.scr{flex:1}
+.titulo{font-family:'Syne',sans-serif;font-size:23px;font-weight:700;margin-bottom:5px}
+.sub{color:var(--tx2);font-size:13px;margin-bottom:22px;line-height:1.6}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--bord)}
+.btn{background:var(--px);color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s}
+.btn:hover{background:var(--px2);color:#1a0a2e}
+.btn-g{background:var(--vd);color:var(--bg)}.btn-g:hover{background:var(--vd2)}
+.btn-s{background:transparent;color:var(--tx2);border:1px solid var(--bord);border-radius:8px;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer}
+.btn-s:hover{border-color:var(--px);color:var(--px)}
+.card{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.sec-l{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.inp{background:var(--bg);border:1px solid var(--bord);border-radius:8px;padding:11px 14px;color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:100%;outline:none;margin-bottom:12px}
+.inp:focus{border-color:var(--px)}.inp::placeholder{color:var(--tx3)}
+/* Tabela */
+.tbl-wrap{border-radius:var(--r);overflow:visible}
+.tbl-wrap::-webkit-scrollbar{width:5px;height:5px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;border-spacing:0}
+table th{background:var(--bg2);padding:8px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--tx2);border-bottom:1px solid var(--bord2);white-space:nowrap}
+.thead-fixed{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.thead-fixed table{table-layout:fixed;width:100%;border-collapse:collapse}
+.tbody-scroll{overflow-y:scroll;overflow-x:auto;max-height:55vh;border:1px solid var(--bord);border-top:none;border-radius:0 0 var(--r) var(--r)}
+.tbody-scroll table{table-layout:fixed;width:100%;border-collapse:collapse}
+.tbody-scroll::-webkit-scrollbar{width:5px;height:5px}
+.tbody-scroll::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:3px}
+.tr-disc td{background:var(--bg3);padding:7px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);border-top:2px solid var(--bord2)}
+.tr-e{border-bottom:1px solid var(--bord)}
+.sumario{background:var(--bg2);border-top:1px solid var(--bord2);padding:12px 16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-radius:0 0 var(--r) var(--r)}
+.sum-n{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1}
+.sum-l{font-size:10px;color:var(--tx3);margin-top:2px}
+.search{background:var(--bg2);border:1px solid var(--bord);border-radius:8px;padding:9px 14px;color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:100%;margin-bottom:10px;outline:none}
+.search:focus{border-color:var(--px)}.search::placeholder{color:var(--tx3)}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtro{background:var(--bg2);border:1px solid var(--bord);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--tx3);cursor:pointer;white-space:nowrap}
+.filtro:hover,.filtro.on{background:var(--px-bg);border-color:var(--px-bord);color:var(--px2)}
+.h-inp{background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:5px 6px;color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;width:54px;text-align:center}
+.h-inp:focus{outline:none;border-color:var(--px)}
+.d-sel{background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:5px 6px;color:var(--tx);font-size:11px;font-family:'DM Sans',sans-serif}
+.d-sel:focus{outline:none;border-color:var(--px)}
+.gest-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bord)}
+.gest-row:last-child{border-bottom:none}
+.gest-inp{background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:6px 8px;color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:70px;text-align:center}
+.gest-inp:focus{outline:none;border-color:var(--px)}
+.rcard{background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.rcard.on{border-color:var(--bord2);background:var(--bg2)}
+.rcard-top{display:flex;align-items:center;gap:10px}
+.tog{width:40px;height:22px;border-radius:11px;background:var(--bord2);position:relative;transition:all .2s;cursor:pointer;flex-shrink:0}
+.tog::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:all .2s}
+.tog.on{background:var(--vd)}.tog.on::after{left:21px}
+.pbar{height:4px;background:var(--bord);border-radius:2px;overflow:hidden;width:80px}
+.pbar-f{height:100%;border-radius:2px}
+.prop-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bord)}
+.prop-row:last-child{border-bottom:none}
+.drw-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:flex;justify-content:flex-end}
+.drw{background:var(--bg2);border-left:1px solid var(--bord);width:420px;max-width:100vw;height:100%;overflow-y:auto;padding:24px}
+.drw::-webkit-scrollbar{width:4px}
+.drw::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:2px}
+.drw-close{width:30px;height:30px;background:var(--bg3);border:1px solid var(--bord);border-radius:6px;color:var(--tx2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.inf-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bord)}
+.inf-item:last-child{border-bottom:none}
+.inf-check{width:16px;height:16px;accent-color:var(--vd);cursor:pointer;flex-shrink:0;margin-top:2px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.scope-card{background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:14px}
+.scope-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.scope-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:80vh}
+.login-box{background:var(--bg2);border:1px solid var(--bord);border-radius:16px;padding:40px;width:100%;max-width:420px;text-align:center}
+.fade{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="logo">Standard<em>X</em></div>
+    <div class="tag">Proponente</div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="scr fade" id="scr"></div>
+</div>
+<div class="drw-ov" id="drw-ov" style="display:none" onclick="closeDrw()">
+  <div class="drw" onclick="event.stopPropagation()" id="drw"></div>
+</div>
+<script>
+const E=[
+  {c:"PRO-001",d:"Proceso",n:"BFD — Block flow diagram"},
+  {c:"PRO-002",d:"Proceso",n:"PFD — Process flow diagram"},
+  {c:"PRO-003",d:"Proceso",n:"P&amp;ID — Piping &amp; instrumentation diagram"},
+  {c:"PRO-004",d:"Proceso",n:"Balance de masa y energía"},
+  {c:"PRO-005",d:"Proceso",n:"Filosofía de operación"},
+  {c:"PRO-006",d:"Proceso",n:"Lista de fluidos de processo"},
+  {c:"PRO-007",d:"Proceso",n:"Simulación de proceso"},
+  {c:"PRO-008",d:"Proceso",n:"Criterios de diseño de proceso"},
+  {c:"MEC-001",d:"Mecánica",n:"Lista de equipos"},
+  {c:"MEC-002",d:"Mecánica",n:"Datasheet de equipos"},
+  {c:"MEC-003",d:"Mecánica",n:"Especificación técnica de equipos"},
+  {c:"MEC-004",d:"Mecánica",n:"Arreglo general de equipos (layout)"},
+  {c:"MEC-005",d:"Mecánica",n:"Memoria de cálculo — sizing"},
+  {c:"MEC-006",d:"Mecánica",n:"Plan de inspección y mantenimiento"},
+  {c:"MEC-007",d:"Mecánica",n:"Requisición de materiales — equipos"},
+  {c:"TUB-001",d:"Tuberías",n:"Especificación de tuberías (pipe class)"},
+  {c:"TUB-002",d:"Tuberías",n:"Lista de líneas"},
+  {c:"TUB-003",d:"Tuberías",n:"Arreglo de tuberías (plant layout)"},
+  {c:"TUB-004",d:"Tuberías",n:"Estudio de flexibilidad"},
+  {c:"TUB-005",d:"Tuberías",n:"Especificación de válvulas y accesorios"},
+  {c:"TUB-006",d:"Tuberías",n:"Cálculo hidráulico"},
+  {c:"TUB-007",d:"Tuberías",n:"Requisición de materiales — tuberías"},
+  {c:"ELE-001",d:"Eléctrica",n:"Diagrama unifilar general"},
+  {c:"ELE-002",d:"Eléctrica",n:"Balance de carga (load list)"},
+  {c:"ELE-003",d:"Eléctrica",n:"Estudio de cortocircuito"},
+  {c:"ELE-004",d:"Eléctrica",n:"Especificación de equipos eléctricos"},
+  {c:"ELE-007",d:"Eléctrica",n:"Clasificación de áreas (hazardous area)"},
+  {c:"AUT-001",d:"Automatización / Instrumentación",n:"Filosofía de control y automatización"},
+  {c:"AUT-002",d:"Automatización / Instrumentación",n:"Lista de instrumentos (instrument index)"},
+  {c:"AUT-003",d:"Automatización / Instrumentación",n:"Datasheet de instrumentos"},
+  {c:"AUT-004",d:"Automatización / Instrumentación",n:"Arquitectura do sistema de controle"},
+  {c:"AUT-005",d:"Automatización / Instrumentación",n:"Diagramas lógicos / cause &amp; effect"},
+  {c:"AUT-007",d:"Automatización / Instrumentación",n:"SIL / análisis LOPA"},
+  {c:"EST-001",d:"Estructuras",n:"Criterios de diseño estructural"},
+  {c:"EST-002",d:"Estructuras",n:"Sondeo y estudio geotécnico"},
+  {c:"EST-003",d:"Estructuras",n:"Concepción estructural"},
+  {c:"EST-004",d:"Estructuras",n:"Fundaciones"},
+  {c:"EST-005",d:"Estructuras",n:"Estructuras metálicas / concreto"},
+  {c:"ARQ-001",d:"Arquitectura",n:"Programa arquitectónico"},
+  {c:"ARQ-002",d:"Arquitectura",n:"Planta de situación e implantación"},
+  {c:"ARQ-003",d:"Arquitectura",n:"Plantas baixas"},
+  {c:"PLA-001",d:"Planificación",n:"Cronograma do projeto"},
+  {c:"PLA-002",d:"Planificación",n:"Plan de ejecución del proyecto (PEP)"},
+  {c:"PLA-003",d:"Planificación",n:"Estrategia de contratación"},
+  {c:"PLA-005",d:"Planificación",n:"Plano de gerenciamento de riscos"},
+  {c:"PLA-006",d:"Planificación",n:"Curva S do projeto"},
+  {c:"INV-001",d:"Estimación de Inversiones",n:"Estimativa de custos do projeto"},
+  {c:"INV-002",d:"Estimación de Inversiones",n:"Breakdown do investimento (CAPEX)"},
+  {c:"INV-003",d:"Estimación de Inversiones",n:"Análisis económico (VPN / TIR / Payback)"},
+  {c:"INV-004",d:"Estimación de Inversiones",n:"Estimativa de OPEX"},
+  {c:"INV-005",d:"Estimación de Inversiones",n:"Bases de estimación"},
+  {c:"SEG-001",d:"Seguridad de Proceso",n:"Filosofía de seguridad de proceso"},
+  {c:"SEG-002",d:"Seguridad de Proceso",n:"HAZID"},
+  {c:"SEG-003",d:"Seguridad de Proceso",n:"HAZOP"},
+  {c:"SEG-004",d:"Seguridad de Proceso",n:"Estudio de dispersión y explosión"},
+  {c:"MEI-001",d:"Medio Ambiente",n:"Diagnóstico ambiental"},
+  {c:"MEI-002",d:"Medio Ambiente",n:"EIA/RIMA (cuando aplique)"},
+  {c:"GES-001",d:"Gestión de Proyectos",n:"Escopo do projeto"},
+  {c:"GES-002",d:"Gestión de Proyectos",n:"WBS"},
+  {c:"GES-003",d:"Gestión de Proyectos",n:"Matriz de responsabilidades (RACI)"},
+  {c:"AQU-001",d:"Adquisiciones",n:"Análisis técnico de propuestas de proveedores"},
+  {c:"AQU-002",d:"Adquisiciones",n:"Comparativo técnico-comercial de propuestas"},
+  {c:"AQU-003",d:"Adquisiciones",n:"Informe de equalización de propuestas"},
+  {c:"AQU-004",d:"Adquisiciones",n:"Recomendación técnica de proveedor"},
+  {c:"AQU-005",d:"Adquisiciones",n:"Seguimiento de fabricación (FAT/expediting)"},
+  {c:"AQU-006",d:"Adquisiciones",n:"Inspección técnica en fábrica (ITP)"},
+];
+const DISCS=["Proceso","Mecánica","Tuberías","Eléctrica","Automatización / Instrumentación","Estructuras","Arquitectura","Planificación","Estimación de Inversiones","Seguridad de Proceso","Medio Ambiente","Gestión de Proyectos","Adquisiciones"];
+const ST={
+  "PRO-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-008":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-001":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-001":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-007":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-003":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-001":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-002":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-003":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-006":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-002":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-003":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "INV-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "INV-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEI-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEI-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "GES-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "GES-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "GES-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-001":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+};
+const CONT={
+  "PRO-001":{A:"Bloques principales y flujo macro del proceso",B:"Corrientes principales identificadas entre los bloques",C:"Balance de masa simplificado por corriente",D:"Balance completo con composiciones y propiedades fisicoquímicas"},
+  "PRO-002":{A:"Equipos principales y flujo general",B:"Instrumentación primaria de control indicada",C:"Corrientes numeradas con datos de proceso",D:"Datos completos de ingeniería por corriente y equipo"},
+  "PRO-003":{A:"—",B:"Esbozo preliminar de P&ID",C:"P&ID básico con tags de equipos e instrumentos",D:"P&ID completo revisado y aprobado para construcción"},
+  "PRO-004":{A:"Estimación de orden de magnitud de los caudales",B:"Balance por área de proceso con datos principales",C:"Balance consolidado por unidad de proceso",D:"Balance completo con variaciones operacionales"},
+  "PRO-005":{A:"Concepto operacional general y modos de operación",B:"Modos de operación identificados y descritos",C:"Descripción detallada de operación por sistema",D:"Procedimientos operacionales básicos por modo de operación"},
+  "PRO-006":{A:"—",B:"Fluidos principales con propiedades básicas",C:"Propiedades fisicoquímicas principales por fluido",D:"Datasheet completo de todos los fluidos del proceso"},
+  "PRO-007":{A:"—",B:"Simulación conceptual en régimen permanente",C:"Simulación validada con casos de diseño",D:"Simulación completa con casos transitorios y variaciones"},
+  "PRO-008":{A:"Premisas generales y objetivo del proceso",B:"Parámetros de diseño por sistema",C:"Criterios completos por equipo y sistema",D:"Criterios detallados con bases de cálculo documentadas"},
+  "MEC-001":{A:"Equipos principales listados con tipo y función",B:"Capacidad y datos de proceso por equipo",C:"Tag, especificación resumida y datos de proceso",D:"Datasheet completo aprobado por el fabricante"},
+  "MEC-002":{A:"—",B:"Datasheet conceptual con datos principales",C:"Datasheet básico con condiciones de operación y diseño",D:"Datasheet completo con requisición de compra aprobada"},
+  "MEC-003":{A:"Requisitos generales de proceso y seguridad",B:"Especificación preliminar con datos principales",C:"Especificación básica con materiales y normas",D:"Especificación ejecutiva completa para adquisición"},
+  "MEC-004":{A:"Arreglo conceptual — posicionamiento relativo",B:"Dimensiones principales de los equipos indicadas",C:"Posicionamiento con cotas generales y accesos",D:"Detalle completo de instalación y mantenimiento"},
+  "MEC-005":{A:"—",B:"Sizing conceptual por método simplificado",C:"Cálculo básico de dimensionamiento según normas",D:"Cálculo detallado completo según normas aplicables"},
+  "MEC-006":{A:"—",B:"—",C:"Requisitos generales de mantenimiento por equipo",D:"Plan detallado con periodicidad y recursos"},
+  "MEC-007":{A:"—",B:"—",C:"Requisición preliminar para cotización de precio",D:"Requisición ejecutiva completa para compra"},
+  "TUB-001":{A:"Clases de tuberías identificadas por servicio",B:"Pipe class conceptual con materiales básicos",C:"Pipe class básica por clase de presión y temperatura",D:"Pipe class completa con todos los componentes"},
+  "TUB-002":{A:"—",B:"Líneas principales con servicio y diámetro estimado",C:"Lista de líneas com dados de processo e pipe class",D:"Lista completa con especificación, aislamiento y trazado"},
+  "TUB-003":{A:"Rutas principales identificadas conceptualmente",B:"Layout conceptual con ruteo de las líneas principales",C:"Layout básico con interferencias resueltas",D:"Isométricos y detalles completos de instalación"},
+  "TUB-004":{A:"—",B:"—",C:"Análisis cualitativo de las líneas críticas",D:"Análisis computacional completo (Caesar II o similar)"},
+  "TUB-005":{A:"Tipos principales de válvulas por servicio",B:"Especificación por servicio con materiales básicos",C:"Especificación básica con tag y condiciones de diseño",D:"Especificación ejecutiva completa con datasheet"},
+  "TUB-006":{A:"Estimación de pérdidas de carga por sistema",B:"Cálculo simplificado por sistema de proceso",C:"Cálculo básico de las líneas principales",D:"Cálculo detallado completo de todas las líneas"},
+  "TUB-007":{A:"—",B:"—",C:"Estimación de materiales a granel para presupuesto",D:"Requisición ejecutiva completa con MTO detallado"},
+  "ELE-001":{A:"Diagrama unifilar conceptual con tensiones principales",B:"Niveles de tensión, potencia instalada y topología",C:"Protecciones, seccionamientos y datos de cortocircuito",D:"Diagrama unifilar completo y detallado para construcción"},
+  "ELE-002":{A:"Estimación de demanda total de energía eléctrica",B:"Load list preliminar por área con factores de demanda",C:"Load list básica por centro de control (MCC)",D:"Load list completa con factor de demanda y potencia"},
+  "ELE-003":{A:"—",B:"Estimación de nivel de cortocircuito",C:"Estudio preliminar para especificación de equipos",D:"Estudio completo con coordinación y selectividad"},
+  "ELE-004":{A:"—",B:"Especificación por tipo con datos básicos",C:"Especificación básica con tag y condiciones de instalación",D:"Especificación ejecutiva completa con datasheet"},
+  "ELE-007":{A:"Áreas críticas con gases inflamables identificadas",B:"Clasificación preliminar por zona y grupo",C:"Documento de clasificación completo por zona",D:"Planos de clasificación aprobados para construcción"},
+  "AUT-001":{A:"Concepto general de automatización y nivel definido",B:"Filosofia de controle por sistema de processo",C:"Filosofía detallada con estrategias de control",D:"Filosofía ejecutiva completa con lógicas de control"},
+  "AUT-002":{A:"Estimación de cantidad de instrumentos por tipo",B:"Lista preliminar con tag y función",C:"Lista básica con tag, función y condiciones de proceso",D:"Lista completa con especificación técnica"},
+  "AUT-003":{A:"—",B:"Datasheet conceitual por tipo de instrumento",C:"Datasheet básico con condiciones de proceso",D:"Datasheet completo aprovado para compra"},
+  "AUT-004":{A:"Concepto de plataforma de control definido",B:"Arquitectura conceitual (DCS / SCADA / CLP)",C:"Arquitectura básica com hardware e quantidade de I/O",D:"Proyecto ejecutivo completo del sistema de control"},
+  "AUT-005":{A:"—",B:"Matriz C&E preliminar con interlocks principales",C:"Matriz C&E básica con todos los interlocks",D:"Diagramas lógicos completos aprobados para construcción"},
+  "AUT-007":{A:"—",B:"Identificación de los loops que requieren SIL",C:"Determinación de los niveles SIL requeridos",D:"Verificación de SIL con proyecto detallado"},
+  "EST-001":{A:"Normas estructurales aplicables y cargas generales",B:"Criterios de diseño por tipo de estructura",C:"Criterios completos con combinaciones de carga",D:"Bases de cálculo detalladas con memoria de cálculo"},
+  "EST-002":{A:"Datos geológicos o estimación de capacidad de carga",B:"Campaña de sondeo definida",C:"Informe geotécnico básico con caracterización del suelo",D:"Informe completo con recomendaciones de fundación"},
+  "EST-003":{A:"Concepto del sistema estructural definido",B:"Predimensionamiento con secciones estimadas",C:"Anteproyecto estructural con planos generales",D:"Proyecto estructural ejecutivo completo para construcción"},
+  "EST-004":{A:"Tipo de fundación indicado preliminarmente",B:"Estimación de capacidad de carga y tipo",C:"Proyecto básico de fundaciones con dimensionamiento",D:"Proyecto ejecutivo completo de fundaciones"},
+  "EST-005":{A:"—",B:"Predimensionamiento de secciones principales",C:"Proyecto básico con planos generales",D:"Proyecto ejecutivo con detalles de montaje y fabricación"},
+  "ARQ-001":{A:"Necesidades funcionales y áreas estimadas",B:"Programa detallado con requisitos por ambiente",C:"Programa aprobado con flujograma de circulación",D:"Programa ejecutivo completo con todos los requisitos"},
+  "ARQ-002":{A:"Ubicación conceptual en el área del emprendimiento",B:"Implantación con áreas principales y accesos",C:"Planta de implantación con cotas generales y orientación",D:"Planta de implantación ejecutiva completa"},
+  "ARQ-003":{A:"—",B:"Planta baja esquemática con zonificación",C:"Planta básica con dimensiones y layout",D:"Plantas ejecutivas completas para construcción"},
+  "PLA-001":{A:"Cronograma de hitos principales (milestones)",B:"Cronograma nivel 2 por fase con duraciones",C:"Cronograma nivel 3 por disciplina con recursos",D:"Cronograma nivel 4 detallado con baseline aprobado"},
+  "PLA-002":{A:"Concepto de ejecución y estrategia general",B:"PEP preliminar con estrategia de ejecución",C:"PEP básico con organigrama y planes subsidiarios",D:"PEP completo con todos los planes de gestión"},
+  "PLA-003":{A:"Concepto make-or-buy por paquete principal",B:"Paquetes de contratación identificados",C:"Estrategia de contratación detalhada por pacote",D:"Plan de adquisiciones completo con cronograma de compras"},
+  "PLA-005":{A:"Riesgos principales del proyecto identificados",B:"Matriz de riesgos preliminar con probabilidad e impacto",C:"Plan de gestión con respuestas definidas",D:"Registro de riesgos completo actualizado"},
+  "PLA-006":{A:"Estimación de curva S basada en proyectos similares",B:"Curva S preliminar por fase del proyecto",C:"Curva S por disciplina con baseline físico",D:"Curva S detallada con baseline de costo y físico"},
+  "INV-001":{A:"Estimación de orden de magnitud ±40% (factorial)",B:"Estimación factorial ±25% con curvas de Lang / Hand",C:"Estimación de presupuesto ±15% con cuantificaciones básicas",D:"Estimación definitiva ±10% con cuantificaciones detalladas"},
+  "INV-002":{A:"CAPEX total estimado por analogía",B:"CAPEX por área de proceso o sistema",C:"CAPEX por disciplina y paquete de contratación",D:"CAPEX detallado por cuenta de control y paquete"},
+  "INV-003":{A:"Análisis de viabilidad macro con indicadores estimados",B:"Análisis económico preliminar con VPN, TIR y Payback",C:"Análisis económico básico con sensibilidades principales",D:"Análisis económico completo con múltiples escenarios"},
+  "INV-004":{A:"OPEX estimado por analogía con plantas similares",B:"OPEX por categoría (utilidades, mano de obra, mantenimiento)",C:"OPEX básico por sistema con memoria de cálculo",D:"OPEX detallado con memoria de cálculo completa"},
+  "INV-005":{A:"Premisas generales y metodología de estimación",B:"Bases de estimación preliminares com índices utilizados",C:"Bases de estimación básicas com dados de referencia",D:"Documento completo de bases de estimación aprobado"},
+  "SEG-001":{A:"Concepto general de seguridad y normas aplicables",B:"Filosofía preliminar de PSM con requisitos principales",C:"Filosofía básica por sistema con criterios de diseño",D:"Filosofía ejecutiva completa con todos los programas PSM"},
+  "SEG-002":{A:"—",B:"HAZID conceptual con escenarios de peligro identificados",C:"HAZID completo por área con recomendaciones",D:"HAZID detallado con todas las acciones implementadas"},
+  "SEG-003":{A:"—",B:"—",C:"HAZOP preliminar de los nodos críticos del proceso",D:"HAZOP completo con planillas aprobadas y acciones cerradas"},
+  "SEG-004":{A:"—",B:"Estudio cualitativo de dispersión y explosión",C:"Estudio cuantitativo simplificado de los escenarios críticos",D:"Modelado completo con QRA/FERA aprobado"},
+  "MEI-001":{A:"Identificación de pasivos ambientales potenciales",B:"Diagnóstico ambiental preliminar con datos secundarios",C:"Diagnóstico básico completo con datos primarios",D:"Diagnóstico ejecutivo con estudios de campo detallados"},
+  "MEI-002":{A:"Necesidad de EIA/RIMA identificada",B:"Alcance del EIA definido con términos de referencia",C:"EIA en elaboración con estudios complementarios",D:"EIA/RIMA completo presentado ante el organismo ambiental"},
+  "GES-001":{A:"Alcance conceptual con objetivo y premisas",B:"Alcance preliminar con exclusiones y restricciones",C:"Alcance básico aprobado con WBS de alto nivel",D:"Alcance ejecutivo completo con WBS detallada"},
+  "GES-002":{A:"WBS con 2 niveles (fase y área)",B:"WBS con 3 niveles (fase, área y disciplina)",C:"WBS con 4 niveles por disciplina y paquete",D:"WBS completa con diccionario de paquetes de trabajo"},
+  "GES-003":{A:"—",B:"RACI por fase y disciplina con responsables",C:"RACI básico completo por entregable y función",D:"RACI detallado por entregable con matriz de aprobación"},
+  "AQU-001":{A:"—",B:"Análisis técnico conceptual de las alternativas",C:"Análisis técnico completo con matriz de criterios",D:"Análisis completo con recomendación documentada"},
+  "AQU-002":{A:"—",B:"Comparativo conceptual con criterios básicos",C:"Comparativo técnico-comercial con equalización de alcance",D:"Comparativo completo equalizado para toma de decisión"},
+  "AQU-003":{A:"—",B:"Equalización conceptual con premisas básicas",C:"Equalización técnica con alcance y condiciones alineados",D:"Informe completo de equalización aprobado"},
+  "AQU-004":{A:"—",B:"Recomendación preliminar con justificativa técnica",C:"Recomendación técnica fundamentada con análisis de riesgo",D:"Recomendación técnica completa aprobada para contratación"},
+  "AQU-005":{A:"—",B:"—",C:"Seguimiento básico de hitos de fabricación",D:"Expediting completo con informes periódicos y FAT"},
+  "AQU-006":{A:"—",B:"—",C:"Inspección básica en puntos de hold del ITP",D:"Inspección completa según ITP aprobado con informe final"},
+};
+const INFO={
+  "PRO-001":{o:["Definición del concepto y objetivo del proceso","Capacidad de producción y throughput esperado","Materias primas y productos principales","Restricciones y premisas del proceso"],r:["Estudios de viabilidad económica","Dados de processos similares existentes"]},
+  "PRO-002":{o:["BFD aprobado con flujo macro definido","Capacidad nominal y turndown ratio","Condiciones operacionales principales (T, P, caudal)","Criterios de diseño de proceso"],r:["Datos de simulación conceptual","Propiedades de los fluidos principales"]},
+  "PRO-003":{o:["PFD aprobado con corrientes numeradas","Balance de masa y energía por sistema","Filosofía de control y automatización","Lista de fluidos con propiedades fisicoquímicas"],r:["Resultados de simulación de proceso","Normas aplicables (ISA, IEC 61511)"]},
+  "PRO-004":{o:["PFD con corrientes y equipos identificados","Composición de las corrientes de alimentación","Condiciones operacionales por sistema","Capacidad nominal de diseño"],r:["Datos cinéticos y termodinámicos","Variaciones operacionales previstas"]},
+  "PRO-005":{o:["Conceito e objetivo do processo definido","Modos de operación previstos","Requisitos de seguridad operacional"],r:["Experiencia operacional en plantas similares"]},
+  "PRO-006":{o:["PFD con todas las corrientes identificadas","Balance de masa con composición por corriente","Datos fisicoquímicos de los componentes"],r:["Resultados de simulación de proceso"]},
+  "PRO-007":{o:["PFD aprobado","Composición y condiciones de las corrientes","Datos termodinámicos y cinéticos"],r:["Licencias de paquetes de simulación (Aspen, HYSYS)"]},
+  "PRO-008":{o:["Objetivo e capacidade do processo","Datos del sitio del proyecto","Normas y códigos aplicables"],r:["Datos históricos de plantas similares"]},
+  "MEC-001":{o:["PFD con todos los equipos identificados","Balance de masa y energía por equipamento","Capacidad nominal de diseño"],r:["Dados de simulação de processo"]},
+  "MEC-002":{o:["Lista de equipos aprovada","Condiciones de operación y diseño","Lista de fluidos com propriedades","Normas de projeto (ASME, API)"],r:["Datos de equipos similares en operación"]},
+  "MEC-003":{o:["Datasheets aprovados","Normas técnicas aplicables (ASME, API, NR-13)","Requisitos de material"],r:["Memoria de cálculo de sizing"]},
+  "MEC-004":{o:["Lista de equipos com dimensões e pesos","Planta de situación e implantación","Requisitos de acceso para operación y mantenimiento","Clasificación de áreas"],r:["Concepto estructural preliminar"]},
+  "MEC-005":{o:["Lista de equipos com dados de processo","Balance de masa y energía","Normas de dimensionamento"],r:["Catálogos y curvas de proveedores"]},
+  "MEC-006":{o:["Especificaciones técnicas de los equipos","Normas de inspección (API 510, 570, 653, NR-13)"],r:["Historial de mantenimiento de equipos similares"]},
+  "MEC-007":{o:["Especificación técnica aprobada","Datasheet completo","Plazo de entrega requerido"],r:["Lista de fornecedores aprovados"]},
+  "TUB-001":{o:["Lista de fluidos con presión, temperatura y composición","Criterios de diseño de proceso","Normas aplicables (ASME B31.3)"],r:["Datos de corrosión de los fluidos"]},
+  "TUB-002":{o:["P&ID aprobado con todas las líneas","Pipe class definida por servicio","Condiciones operacionales y de diseño por línea"],r:["Layout de equipos aprobado"]},
+  "TUB-003":{o:["Layout de equipos aprobado con cotas","Lista de líneas completa","Concepción estructural com posições de suportes"],r:["Estudio de flexibilidad preliminar"]},
+  "TUB-004":{o:["Arreglo de tuberías con ruteo definido","Temperaturas de operación y diseño","Cargas admisibles en las boquillas de los equipos"],r:["Datos de vibración y cargas dinámicas"]},
+  "TUB-005":{o:["Pipe class por serviço","P&ID con tipos de válvulas identificados","Lista de fluidos com propriedades"],r:["Requisitos de actuación (manual, eléctrica, neumática)"]},
+  "TUB-006":{o:["Lista de líneas com diâmetros e comprimentos","Balance de masa con caudales por línea","Curvas características de bombas y compresores"],r:["Coeficientes de pérdida de carga de válvulas"]},
+  "TUB-007":{o:["Arreglo de tuberías aprobado","Especificación de válvulas aprobada","MTO extraído del modelo"],r:["Lista de fornecedores aprovados"]},
+  "ELE-001":{o:["Lista de equipos com potências instaladas","Datos de la empresa distribuidora de energía","Normas aplicables (NBR 14039, IEC 61936)"],r:["Requisitos de confiabilidad y redundancia"]},
+  "ELE-002":{o:["Lista de equipos com potências elétricas","Lista de instrumentos com consumos","Factores de demanda y servicio"],r:["Proyección de expansión futura"]},
+  "ELE-003":{o:["Diagrama unifilar aprobado","Impedancias de transformadores y generadores","Datos de la distribuidora"],r:["Requisitos de selectividad y coordinación"]},
+  "ELE-004":{o:["Balance de carga aprobado","Clasificación de áreas","Estudio de cortocircuito","Normas (IEC, NBR, ATEX/IECEx)"],r:["Requisitos de eficiencia energética"]},
+  "ELE-007":{o:["P&ID con fuentes de fuga identificadas","Lista de fluidos com ponto de fulgor, LIE e LSE","Tasa de ventilación de las áreas"],r:["Datos meteorológicos locales"]},
+  "AUT-001":{o:["Conceito e objetivo do processo","Criterios de diseño de proceso","Requisitos de seguridad operacional","Nivel de automatización deseado"],r:["Normas aplicables (ISA-5.1, IEC 61511)"]},
+  "AUT-002":{o:["P&ID aprobado con todos los tags","Filosofía de control y automatización","Lista de fluidos de processo"],r:["Requisitos de comunicación (protocolos industriales)"]},
+  "AUT-003":{o:["Lista de instrumentos completa","Lista de fluidos com propriedades","Condiciones de operación por instrumento","Clasificación de áreas"],r:["Requisitos de SIL para loops críticos"]},
+  "AUT-004":{o:["Filosofía de control aprobada","Lista de instrumentos com contagem de I/O","Requisitos de redundancia"],r:["Política del cliente para plataformas (DCS, SCADA, PLC)"]},
+  "AUT-005":{o:["P&ID aprobado con interlocks","Filosofía de control con estrategias de shutdown","Estados seguros de los equipos"],r:["Requisitos de SIL para funciones de seguridad"]},
+  "AUT-007":{o:["P&ID aprobado","Diagramas de causa y efecto aprobados","Frecuencias de eventos iniciadores"],r:["Resultados completos del HAZOP"]},
+  "EST-001":{o:["Datos del sitio (viento, sismo, altitud)","Normas estructurales aplicables","Cargas de processo previstas"],r:["Datos climáticos históricos de la región"]},
+  "EST-002":{o:["Planta de situación e implantación aprobada","Normas de sondagem (NBR 6484, NBR 6502)","Profundidad estimada de fundación"],r:["Datos geológicos regionales disponibles"]},
+  "EST-003":{o:["Layout de equipos con dimensiones y pesos","Criterios de diseño estructural aprovados","Resultado del estudio geotécnico"],r:["Arreglo de tuberías preliminar"]},
+  "EST-004":{o:["Informe geotécnico completo","Concepción estructural com cargas de projeto","Pesos y dimensiones de los equipos"],r:["Datos de interferencias subterráneas"]},
+  "EST-005":{o:["Concepción estructural aprovada","Fundaciones aprovadas","Cargas de diseño completas","Normas de cálculo estructural"],r:["Requisitos de protección contra incendios"]},
+  "ARQ-001":{o:["Requisitos funcionales por ambiente","Flujos de personal y materiales","Normas de accesibilidad y seguridad (NRs, ABNT)"],r:["Política del cliente para estándares de acabado"]},
+  "ARQ-002":{o:["Levantamiento topográfico del terreno","Legislación municipal de uso y ocupación del suelo","Retiros legales obligatorios"],r:["Datos de vientos predominantes"]},
+  "ARQ-003":{o:["Programa arquitectónico aprovado","Planta de implantación aprobada","Dimensiones mínimas por ambiente"],r:["Requisitos de instalaciones edilicias"]},
+  "PLA-001":{o:["Alcance del proyecto con lista de entregables","Duraciones estimadas por disciplina","Hitos contractuales y fechas obligatorias"],r:["Lead times de equipos críticos"]},
+  "PLA-002":{o:["Alcance del proyecto aprobado","Organigrama del equipo de proyecto","Estrategia de contratación definida"],r:["Requisitos de reporte al cliente"]},
+  "PLA-003":{o:["Alcance del proyecto con WBS definida","Estimación de costos por paquete","Calendario de contrataciones requerido"],r:["Lead times críticos de adquisición"]},
+  "PLA-005":{o:["Alcance del proyecto definido","Identificación preliminar de riesgos","Lecciones aprendidas de proyectos similares"],r:["Apetito al riesgo del cliente"]},
+  "PLA-006":{o:["Cronograma físico aprobado","Estimación de costos por período","Distribución de horas por disciplina y fase"],r:["Condiciones de pago contractuales"]},
+  "INV-001":{o:["Lista de equipos com tamanho e capacidade","Bases de estimación definidas","Índices de costo de mercado actualizados"],r:["Datos de proyectos similares concluidos"]},
+  "INV-002":{o:["Estimación de costos total aprobada","WBS con cuentas de control","Estrategia de contratación com pacotes definidos"],r:["Cronograma de desembolso previsto"]},
+  "INV-003":{o:["Estimación de CAPEX aprobada","Estimación de OPEX aprobada","Tasa mínima de atractivo (TMA)"],r:["Escenarios de sensibilidad definidos"]},
+  "INV-004":{o:["Lista de equipos com consumo de utilidades","Filosofía de operación (operadores, turnos)","Datos de costo de utilidades"],r:["Historial de OPEX de plantas similares"]},
+  "INV-005":{o:["Objetivo e escopo do projeto definidos","Metodología de estimación adoptada","Datos de referencia utilizados"],r:["Premisas de tipo de cambio e inflación"]},
+  "SEG-001":{o:["Conceito e objetivo do processo","Criterios de diseño de proceso","Normas aplicables (NR-13, API RP, IEC 61511)"],r:["Datos de peligrosidad de fluidos (FISPQ/SDS)"]},
+  "SEG-002":{o:["PFD aprobado con sistemas identificados","Filosofía de seguridad de proceso","Lista de equipos e fluidos perigosos","Equipo multidisciplinario disponible"],r:["Layout preliminar de equipos"]},
+  "SEG-003":{o:["P&ID completo y aprobado","Filosofía de operación aprovada","Resultados del HAZID","Equipo multidisciplinario con facilitador certificado"],r:["Normas de HAZOP aplicables (IEC 61882)"]},
+  "SEG-004":{o:["Lista de fluidos con propiedades de dispersión","Clasificación de áreas com zonas definidas","Layout de equipos con cotas","Datos meteorológicos locales"],r:["Software de modelado (Phast, SAFETI, ALOHA)"]},
+  "MEI-001":{o:["Planta de implantación del emprendimiento","Legislación ambiental aplicable","Datos secundarios disponibles (IBGE, INPE, ANA)"],r:["Estudios ambientales anteriores en el área"]},
+  "MEI-002":{o:["Diagnóstico ambiental completo","PFD con datos de emisiones y efluentes","Términos de referencia del organismo ambiental"],r:["Estudios de impacto de proyectos similares"]},
+  "GES-001":{o:["BFD ou conceito do processo aprovado","Requisitos y expectativas del cliente","Premisas y exclusiones acordadas"],r:["Lecciones aprendidas de proyectos similares"]},
+  "GES-002":{o:["Alcance del proyecto con todos los entregables","Estrategia de ejecución y contratación definida"],r:["Templates de WBS de la empresa"]},
+  "GES-003":{o:["Alcance del proyecto aprobado","Organigrama del equipo de proyecto","Roles y responsabilidades de cada función"],r:["Requisitos contractuales de responsabilidad"]},
+  "AQU-001":{o:["Requisición de compra o especificación emitida","Propuestas técnicas recibidas","Criterios de evaluación técnica definidos"],r:["Historial de proveedores homologados"]},
+  "AQU-002":{o:["Análisis técnico de cada propuesta concluido","Propostas comerciais recebidas","Matriz de criterios definida"],r:["Condiciones de pago y plazo por proveedor"]},
+  "AQU-003":{o:["Análisis técnico y comparativo comercial realizados","Condiciones equalizadas (impuestos, flete, Incoterm)"],r:["Datos de lead time por proveedor"]},
+  "AQU-004":{o:["Informe de equalización aprobado","Criterios de selección definidos y aprobados"],r:["Historial de desempeño de los proveedores candidatos"]},
+  "AQU-005":{o:["Orden de compra emitida y aceptada","Plan de fabricación aprobado por el proveedor","ITP aprobado"],r:["Cronograma de hitos de fabricación"]},
+  "AQU-006":{o:["ITP aprobado","Procedimientos de prueba e inspección del proveedor","Certificaciones y calificaciones requeridas"],r:["Normas de inspección aplicables (API, ASME, AWS)"]},
+};
+
+// ── CONSTANTES ─────────────────────────────────────────────
+var NVS=["A","B","C","D"];
+var NV_OBJ={fel1:"A",fel2:"B",fel3:"C",det:"D"};
+var SOFTS=[
+  {id:"e3d",l:"E3D",v:"Aveva"},{id:"p3d",l:"Plant 3D",v:"Aveva"},{id:"pdms",l:"PDMS",v:"Aveva"},
+  {id:"rvt",l:"Revit",v:"Autodesk"},{id:"nvs",l:"Navisworks",v:"Autodesk"},{id:"op",l:"OpenPlant",v:"Bentley"}
+];
+var SOFTS=[
+  {id:"e3d",l:"E3D",v:"Aveva"},{id:"p3d",l:"Plant 3D",v:"Aveva"},{id:"pdms",l:"PDMS",v:"Aveva"},
+  {id:"rvt",l:"Revit",v:"Autodesk"},{id:"nvs",l:"Navisworks",v:"Autodesk"},{id:"op",l:"OpenPlant",v:"Bentley"}
+];
+var DV=["PRO","MEC","TUB","ELE","AUT","EST","ARQ","PLA","INV","SEG","MEI","GES","AQU"];
+var CATS_TEC=["RT5","RT4","RT3","RT2","RT1"];
+var CATS_GEST=["GP3","GP2","GP1|Plan"];
+var CATS_ALL=CATS_TEC.concat(CATS_GEST);
+var FREQS=["Semanal","Quincenal","Mensual","Por evento"];
+var FW={"Semanal":1,"Quincenal":2,"Mensual":4,"Por evento":0};
+var DISCS_RESP=["Proceso","Mecánica","Tuberías","Eléctrica","Automatización / Instrumentación",
+  "Estructuras","Arquitectura","Planificación","Estimación de Inversiones",
+  "Seguridad de Proceso","Medio Ambiente","Gestión de Proyectos","Adquisiciones","Multidisciplinar"];
+var REUN_INT=[
+  {id:"ri1",t:"Kick-off interno",df:"Por evento"},
+  {id:"ri2",t:"Reunión de seguimiento",df:"Quincenal"},
+  {id:"ri3",t:"Reunión de planificación y control",df:"Quincenal"},
+  {id:"ri4",t:"Reunión de cierre",df:"Por evento"}
+];
+var NORMAS_LABEL={abnt:"ABNT",asme:"ASME / API / IEEE",iso:"ISO",en:"EN (Europeo)",nr:"NRs"};
+var AQ_LABEL={
+  eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+  sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+  sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"
+};
+
+// ── LER ESCOPO DA URL ──────────────────────────────────────
+function lerEscopo(){
+  try{
+    var stored=localStorage.getItem("stdx_escopo");
+    if(stored){ var parsed=JSON.parse(stored); if(parsed&&parsed.obj) return parsed; }
+  }catch(e){}
+  try{
+    var b64=new URLSearchParams(window.location.search).get("escopo");
+    if(!b64) return null;
+    return JSON.parse(decodeURIComponent(escape(atob(b64))));
+  }catch(e){return null;}
+}
+var _escopoURL=lerEscopo();
+var _viaLink=!!_escopoURL;
+
+var ESCOPO=_escopoURL||{
+  obj:{id:"fel2",l:"Desarrollo de Alcance y Selección de Alternativas",p:"Estimación de Inversión ±25%",nv:"B"},
+  tipo:"greenfield",vis:{on:true,modo:"obrigatorio"},
+  m3d:true,lod:"LOD 200",softs:["E3D"],defSoft:"owner",
+  normas:["abnt","asme"],
+  dur:16,
+  aqMode:"mercado",
+  aqForn:3,aqReunForn:true,
+  aqBids:{eq_princ:2,mat:1,sv_civil:1,sv_mec:1},
+  aqReun:{eq_princ:3,mat:3,sv_civil:3,sv_mec:3},
+  aqItens:{eq_princ:true,eq_aux:false,mat:true,sv_terra:false,sv_infra:false,sv_civil:true,sv_mec:true,sv_elet:false},
+  reunioes:[
+    {id:"r1",t:"Kick-off",f:"Por evento"},
+    {id:"r2",t:"Coordinación técnica",f:"Quincenal"},
+    {id:"r3",t:"Reunión de avance",f:"Quincenal"},
+    {id:"r4",t:"Project Review",f:"Mensual"},
+    {id:"r5",t:"Steering committee",f:"Mensual"},
+    {id:"r6",t:"Lessons Learned",f:"Por evento"},
+    {id:"r_forn",t:"Reunión con proveedores",f:"Por evento"}
+  ],
+  sel:{
+    "PRO-001":"B","PRO-002":"B","PRO-004":"B","PRO-005":"B","PRO-008":"B",
+    "MEC-001":"B","MEC-004":"B","ELE-001":"B","ELE-002":"B","ELE-007":"B",
+    "AUT-001":"B","AUT-004":"B","EST-001":"B","EST-002":"B","EST-003":"B",
+    "ARQ-001":"B","ARQ-002":"B","PLA-001":"B","PLA-002":"B","PLA-003":"B","PLA-005":"B",
+    "INV-001":"B","INV-002":"B","INV-003":"B","INV-004":"B","INV-005":"B",
+    "SEG-001":"B","SEG-002":"B","MEI-001":"B","MEI-002":"B",
+    "GES-001":"B","GES-002":"B","GES-003":"B",
+    "AQU-001":"B","AQU-002":"B","AQU-003":"B","AQU-004":"B"
+  },
+  predDisp:{}
+};
+
+// ── ESTADO ─────────────────────────────────────────────────
+// Tabela de referencia de horas por entregável
+var HORAS_REF = {
+  "PRO-001": {
+    fel1: {h:24, d:{"RT5": 20, "RT4": 40, "RT3": 30, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 15, "RT4": 35, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 10, "RT4": 30, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:20, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-002": {
+    fel1: {h:60, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:120, d:{"RT5": 15, "RT4": 35, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:240, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-003": {
+    fel1: {h:80, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:200, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:480, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 15, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:200, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-004": {
+    fel1: {h:40, d:{"RT5": 25, "RT4": 40, "RT3": 30, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 20, "RT4": 40, "RT3": 30, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 15, "RT4": 35, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 10, "RT4": 30, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-005": {
+    fel1: {h:30, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-006": {
+    fel1: {h:40, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:100, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:200, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-007": {
+    fel1: {h:40, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 20, "RT4": 40, "RT3": 30, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PRO-008": {
+    fel1: {h:20, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-001": {
+    fel1: {h:20, d:{"RT5": 10, "RT4": 25, "RT3": 35, "RT2": 25, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 10, "RT4": 20, "RT3": 35, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 5, "RT4": 10, "RT3": 30, "RT2": 40, "RT1": 15, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-002": {
+    fel1: {h:30, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 15, "RT4": 35, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 10, "RT4": 30, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 5, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-003": {
+    fel1: {h:24, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-004": {
+    fel1: {h:40, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-005": {
+    fel1: {h:16, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-006": {
+    fel1: {h:24, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:140, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEC-007": {
+    fel1: {h:30, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-001": {
+    fel1: {h:20, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-002": {
+    fel1: {h:20, d:{"RT5": 15, "RT4": 25, "RT3": 35, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 10, "RT4": 20, "RT3": 35, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 5, "RT4": 10, "RT3": 30, "RT2": 40, "RT1": 15, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-003": {
+    fel1: {h:40, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:100, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:240, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:120, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-004": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 10, "RT4": 20, "RT3": 35, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:200, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:300, d:{"RT5": 5, "RT4": 10, "RT3": 30, "RT2": 40, "RT1": 15, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-005": {
+    fel1: {h:16, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-006": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 15, "RT4": 25, "RT3": 35, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 10, "RT4": 20, "RT3": 35, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:160, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "TUB-007": {
+    fel1: {h:16, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-001": {
+    fel1: {h:30, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-002": {
+    fel1: {h:20, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-003": {
+    fel1: {h:24, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:50, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-004": {
+    fel1: {h:20, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:50, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-005": {
+    fel1: {h:16, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-006": {
+    fel1: {h:20, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ELE-007": {
+    fel1: {h:16, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-001": {
+    fel1: {h:24, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-002": {
+    fel1: {h:16, d:{"RT5": 15, "RT4": 25, "RT3": 35, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 10, "RT4": 20, "RT3": 35, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 5, "RT4": 15, "RT3": 35, "RT2": 35, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 5, "RT4": 10, "RT3": 30, "RT2": 40, "RT1": 15, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-003": {
+    fel1: {h:20, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 10, "RT4": 25, "RT3": 40, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:100, d:{"RT5": 5, "RT4": 20, "RT3": 40, "RT2": 30, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-004": {
+    fel1: {h:24, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 25, "RT4": 35, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 20, "RT4": 30, "RT3": 30, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-005": {
+    fel1: {h:16, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "AUT-006": {
+    fel1: {h:16, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:100, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "EST-001": {
+    fel1: {h:16, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 30, "RT4": 45, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "EST-002": {
+    fel1: {h:20, d:{"RT5": 35, "RT4": 45, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 25, "RT4": 35, "RT3": 30, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 20, "RT4": 30, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "EST-003": {
+    fel1: {h:30, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "EST-004": {
+    fel1: {h:24, d:{"RT5": 35, "RT4": 40, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 25, "RT4": 35, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:100, d:{"RT5": 20, "RT4": 30, "RT3": 30, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "EST-005": {
+    fel1: {h:20, d:{"RT5": 20, "RT4": 30, "RT3": 30, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 15, "RT4": 25, "RT3": 35, "RT2": 25, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:200, d:{"RT5": 10, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:300, d:{"RT5": 5, "RT4": 15, "RT3": 40, "RT2": 30, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ARQ-001": {
+    fel1: {h:16, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 25, "RT4": 40, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:50, d:{"RT5": 20, "RT4": 35, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:24, d:{"RT5": 15, "RT4": 30, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ARQ-002": {
+    fel1: {h:16, d:{"RT5": 20, "RT4": 30, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:30, d:{"RT5": 15, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 10, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 5, "RT4": 15, "RT3": 40, "RT2": 30, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "ARQ-003": {
+    fel1: {h:20, d:{"RT5": 20, "RT4": 30, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 15, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 10, "RT4": 20, "RT3": 40, "RT2": 25, "RT1": 5, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 5, "RT4": 15, "RT3": 40, "RT2": 30, "RT1": 10, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "PLA-001": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 20, "GP2": 40, "GP1|Plan": 25}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 15, "GP2": 40, "GP1|Plan": 30}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 10, "GP2": 35, "GP1|Plan": 40}},
+    imp: {h:80, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 10, "GP2": 35, "GP1|Plan": 45}},
+  },
+  "PLA-002": {
+    fel1: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 30, "GP2": 40, "GP1|Plan": 15}},
+    fel2: {h:40, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 25, "GP2": 40, "GP1|Plan": 20}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 10, "RT1": 0, "GP3": 20, "GP2": 40, "GP1|Plan": 25}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 15, "GP2": 40, "GP1|Plan": 35}},
+  },
+  "PLA-003": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 35, "GP2": 45, "GP1|Plan": 15}},
+    fel2: {h:24, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 30, "GP2": 45, "GP1|Plan": 20}},
+    fel3: {h:40, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 25, "GP2": 45, "GP1|Plan": 25}},
+    imp: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 45, "GP1|Plan": 30}},
+  },
+  "PLA-004": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 35, "GP2": 40, "GP1|Plan": 15}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 30, "GP2": 40, "GP1|Plan": 20}},
+    fel3: {h:50, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 25, "GP2": 40, "GP1|Plan": 25}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 40, "GP1|Plan": 30}},
+  },
+  "PLA-005": {
+    fel1: {h:8, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 35, "GP1|Plan": 35}},
+    fel2: {h:12, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 15, "GP2": 35, "GP1|Plan": 40}},
+    fel3: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 10, "GP2": 35, "GP1|Plan": 45}},
+    imp: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 5, "RT2": 5, "RT1": 0, "GP3": 10, "GP2": 30, "GP1|Plan": 50}},
+  },
+  "INV-001": {
+    fel1: {h:40, d:{"RT5": 0, "RT4": 5, "RT3": 10, "RT2": 15, "RT1": 0, "GP3": 20, "GP2": 30, "GP1|Plan": 20}},
+    fel2: {h:80, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 20, "RT1": 0, "GP3": 15, "GP2": 30, "GP1|Plan": 15}},
+    fel3: {h:120, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 25, "RT1": 0, "GP3": 10, "GP2": 25, "GP1|Plan": 15}},
+    imp: {h:80, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 30, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 15}},
+  },
+  "INV-002": {
+    fel1: {h:24, d:{"RT5": 0, "RT4": 5, "RT3": 10, "RT2": 15, "RT1": 0, "GP3": 25, "GP2": 30, "GP1|Plan": 15}},
+    fel2: {h:50, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 20, "RT1": 0, "GP3": 20, "GP2": 30, "GP1|Plan": 10}},
+    fel3: {h:80, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 25, "RT1": 0, "GP3": 15, "GP2": 25, "GP1|Plan": 10}},
+    imp: {h:60, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 30, "RT1": 0, "GP3": 10, "GP2": 25, "GP1|Plan": 10}},
+  },
+  "INV-003": {
+    fel1: {h:30, d:{"RT5": 0, "RT4": 10, "RT3": 15, "RT2": 10, "RT1": 0, "GP3": 25, "GP2": 30, "GP1|Plan": 10}},
+    fel2: {h:60, d:{"RT5": 0, "RT4": 10, "RT3": 20, "RT2": 15, "RT1": 0, "GP3": 20, "GP2": 25, "GP1|Plan": 10}},
+    fel3: {h:80, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 15, "GP2": 25, "GP1|Plan": 10}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 20, "RT1": 0, "GP3": 10, "GP2": 25, "GP1|Plan": 10}},
+  },
+  "INV-004": {
+    fel1: {h:20, d:{"RT5": 0, "RT4": 5, "RT3": 10, "RT2": 15, "RT1": 0, "GP3": 25, "GP2": 30, "GP1|Plan": 15}},
+    fel2: {h:40, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 20, "RT1": 0, "GP3": 20, "GP2": 25, "GP1|Plan": 15}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 25, "RT1": 0, "GP3": 15, "GP2": 25, "GP1|Plan": 10}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 30, "RT1": 0, "GP3": 10, "GP2": 25, "GP1|Plan": 10}},
+  },
+  "INV-005": {
+    fel1: {h:20, d:{"RT5": 0, "RT4": 10, "RT3": 15, "RT2": 10, "RT1": 0, "GP3": 30, "GP2": 25, "GP1|Plan": 10}},
+    fel2: {h:40, d:{"RT5": 0, "RT4": 10, "RT3": 20, "RT2": 15, "RT1": 0, "GP3": 25, "GP2": 20, "GP1|Plan": 10}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 20, "GP2": 20, "GP1|Plan": 10}},
+    imp: {h:30, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 20, "RT1": 0, "GP3": 15, "GP2": 20, "GP1|Plan": 10}},
+  },
+  "SEG-001": {
+    fel1: {h:24, d:{"RT5": 35, "RT4": 40, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:40, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:60, d:{"RT5": 25, "RT4": 35, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:30, d:{"RT5": 20, "RT4": 30, "RT3": 30, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "SEG-002": {
+    fel1: {h:40, d:{"RT5": 35, "RT4": 40, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 25, "RT4": 35, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 20, "RT4": 30, "RT3": 30, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "SEG-003": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:80, d:{"RT5": 35, "RT4": 40, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:160, d:{"RT5": 30, "RT4": 40, "RT3": 20, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:80, d:{"RT5": 25, "RT4": 35, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "SEG-004": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 40, "RT4": 40, "RT3": 15, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 35, "RT4": 40, "RT3": 20, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 30, "RT4": 35, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEI-001": {
+    fel1: {h:24, d:{"RT5": 30, "RT4": 40, "RT3": 25, "RT2": 5, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:50, d:{"RT5": 25, "RT4": 35, "RT3": 30, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:80, d:{"RT5": 20, "RT4": 30, "RT3": 35, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:40, d:{"RT5": 15, "RT4": 25, "RT3": 40, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "MEI-002": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:60, d:{"RT5": 30, "RT4": 35, "RT3": 25, "RT2": 10, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel3: {h:120, d:{"RT5": 25, "RT4": 30, "RT3": 30, "RT2": 15, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    imp: {h:60, d:{"RT5": 20, "RT4": 25, "RT3": 35, "RT2": 20, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+  },
+  "GES-001": {
+    fel1: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 35, "GP2": 45, "GP1|Plan": 15}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 30, "GP2": 45, "GP1|Plan": 20}},
+    fel3: {h:40, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 25, "GP2": 45, "GP1|Plan": 25}},
+    imp: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 45, "GP1|Plan": 30}},
+  },
+  "GES-002": {
+    fel1: {h:12, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 30, "GP2": 40, "GP1|Plan": 25}},
+    fel2: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 25, "GP2": 40, "GP1|Plan": 30}},
+    fel3: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 40, "GP1|Plan": 35}},
+    imp: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 15, "GP2": 40, "GP1|Plan": 40}},
+  },
+  "GES-003": {
+    fel1: {h:12, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 30, "GP2": 40, "GP1|Plan": 25}},
+    fel2: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 25, "GP2": 40, "GP1|Plan": 30}},
+    fel3: {h:30, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 20, "GP2": 40, "GP1|Plan": 35}},
+    imp: {h:20, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 5, "RT1": 0, "GP3": 15, "GP2": 40, "GP1|Plan": 40}},
+  },
+  "AQU-001": {
+    fel1: {h:20, d:{"RT5": 0, "RT4": 10, "RT3": 20, "RT2": 15, "RT1": 0, "GP3": 10, "GP2": 25, "GP1|Plan": 20}},
+    fel2: {h:40, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 15, "RT1": 0, "GP3": 8, "GP2": 22, "GP1|Plan": 20}},
+    fel3: {h:80, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 20, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 20}},
+    imp: {h:60, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 15, "GP1|Plan": 20}},
+  },
+  "AQU-002": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 20, "RT1": 0, "GP3": 10, "GP2": 30, "GP1|Plan": 20}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 20, "RT1": 0, "GP3": 8, "GP2": 27, "GP1|Plan": 20}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 20}},
+    imp: {h:50, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 30, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 20}},
+  },
+  "AQU-003": {
+    fel1: {h:12, d:{"RT5": 0, "RT4": 5, "RT3": 10, "RT2": 20, "RT1": 0, "GP3": 10, "GP2": 30, "GP1|Plan": 25}},
+    fel2: {h:24, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 20, "RT1": 0, "GP3": 8, "GP2": 27, "GP1|Plan": 25}},
+    fel3: {h:50, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 25}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 30, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 25}},
+  },
+  "AQU-004": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 15, "RT1": 0, "GP3": 10, "GP2": 30, "GP1|Plan": 25}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 15, "RT1": 0, "GP3": 8, "GP2": 27, "GP1|Plan": 25}},
+    fel3: {h:50, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 20, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 25}},
+    imp: {h:40, d:{"RT5": 0, "RT4": 5, "RT3": 20, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 25}},
+  },
+  "AQU-005": {
+    fel1: {h:16, d:{"RT5": 0, "RT4": 10, "RT3": 20, "RT2": 20, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 20}},
+    fel2: {h:30, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 20, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 20}},
+    fel3: {h:60, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 15, "GP1|Plan": 20}},
+    imp: {h:50, d:{"RT5": 0, "RT4": 10, "RT3": 25, "RT2": 30, "RT1": 0, "GP3": 5, "GP2": 10, "GP1|Plan": 20}},
+  },
+  "AQU-006": {
+    fel1: {h:0, d:{"RT5": 0, "RT4": 0, "RT3": 0, "RT2": 0, "RT1": 0, "GP3": 0, "GP2": 0, "GP1|Plan": 0}},
+    fel2: {h:16, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 25, "RT1": 0, "GP3": 5, "GP2": 25, "GP1|Plan": 25}},
+    fel3: {h:30, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 30, "RT1": 0, "GP3": 5, "GP2": 20, "GP1|Plan": 25}},
+    imp: {h:60, d:{"RT5": 0, "RT4": 5, "RT3": 15, "RT2": 35, "RT1": 5, "GP3": 5, "GP2": 15, "GP1|Plan": 20}},
+  },
+  "AUT-007": {
+    fel1: {h:0,  d:{"RT5":0,"RT4":0,"RT3":0,"RT2":0,"RT1":0,"GP3":0,"GP2":0,"GP1|Plan":0}},
+    fel2: {h:60, d:{"RT5":35,"RT4":40,"RT3":20,"RT2":5,"RT1":0,"GP3":0,"GP2":0,"GP1|Plan":0}},
+    fel3: {h:120,d:{"RT5":30,"RT4":40,"RT3":22,"RT2":8,"RT1":0,"GP3":0,"GP2":0,"GP1|Plan":0}},
+    imp:  {h:60, d:{"RT5":25,"RT4":35,"RT3":27,"RT2":13,"RT1":0,"GP3":0,"GP2":0,"GP1|Plan":0}},
+  },
+  "PLA-006": {
+    fel1: {h:8,  d:{"RT5":0,"RT4":0,"RT3":0,"RT2":0,"RT1":0,"GP3":10,"GP2":30,"GP1|Plan":60}},
+    fel2: {h:16, d:{"RT5":0,"RT4":0,"RT3":0,"RT2":0,"RT1":0,"GP3":10,"GP2":30,"GP1|Plan":60}},
+    fel3: {h:30, d:{"RT5":0,"RT4":0,"RT3":0,"RT2":0,"RT1":0,"GP3":10,"GP2":30,"GP1|Plan":60}},
+    imp:  {h:40, d:{"RT5":0,"RT4":0,"RT3":0,"RT2":0,"RT1":0,"GP3":10,"GP2":25,"GP1|Plan":65}},
+  },
+};
+
+// Multiplicadores de cenário
+var CENARIO_MULT = {otimista: 0.75, realista: 1.0, pessimista: 1.4};
+
+var P={
+  tela:0,
+  cenario:null,
+  hCat:{},    // {cod:{RT5:n,RT4:n,...,GP1|Plan:n}} — entregáveis técnicos
+  hAtiv:{},   // {atv_id:{RT5:n,...}} — atividades de suporte
+  infConf:{}, // {cod:{o_0:bool,...}}
+  gest:{pct:10,hExtra:0},
+  reunPart:{}, reunH:{},
+  reunInt:{
+    ri1:{inc:true,qtd:1,part:3,h:4,f:"Por evento"},
+    ri2:{inc:true,qtd:4,part:4,h:2,f:"Quincenal"},
+    ri3:{inc:true,qtd:4,part:3,h:2,f:"Quincenal"},
+    ri4:{inc:false,qtd:1,part:4,h:3,f:"Por evento"}
+  },
+  visRealiza:null, visQtd:1, visPart:2, visDisciplinas:[], visHoras:8,
+  softPropList:[],
+  fornEquipe:2, fornHReun:3,
+  softsP:[],
+  valor:"",obs:"",filt:"Todas",busca:""
+};
+// Inicializar reuniones do owner
+for(var _ri=0;_ri<ESCOPO.reunioes.length;_ri++){
+  var _r=ESCOPO.reunioes[_ri];
+  P.reunPart[_r.id]=2;
+  P.reunH[_r.id]=(_r.h&&_r.h>0)?_r.h:2;
+}
+// Inicializar qtd reuniones internas baseadas na duração do projeto
+(function(){
+  var dur=ESCOPO.dur||16;
+  for(var rid in P.reunInt){
+    var ri=P.reunInt[rid];
+    var w=FW[ri.f]||0;
+    ri.qtd=w>0?Math.max(1,Math.round(dur/w)):1;
+  }
+})();
+
+// ── HELPERS ────────────────────────────────────────────────
+function getSt(cod,nv){
+  if(!ESCOPO.obj) return "NA";
+  var r=ST[cod];
+  return(r&&r[ESCOPO.obj.id]&&r[ESCOPO.obj.id][nv])||"NA";
+}
+function getPredList(){
+  var list=[];
+  var sugNv=NV_OBJ[ESCOPO.obj.id];
+  var sugIdx=NVS.indexOf(sugNv);
+  for(var cod in ESCOPO.sel){
+    var predConts=[];
+    for(var ni=0;ni<sugIdx;ni++){
+      if(getSt(cod,NVS[ni])==="PRED"){
+        var ct=(CONT[cod]&&CONT[cod][NVS[ni]])||"";
+        if(ct&&ct!=="—") predConts.push({nv:NVS[ni],ct:ct});
+      }
+    }
+    if(predConts.length){
+      var e=null;
+      for(var i=0;i<E.length;i++){if(E[i].c===cod){e=E[i];break;}}
+      if(e) list.push({e:e,conts:predConts});
+    }
+  }
+  return list;
+}
+function hTec(){
+  var t=0;
+  for(var cod in P.hCat) for(var c in P.hCat[cod]) t+=P.hCat[cod][c];
+  return t;
+}
+function hGest(){ return Math.round(hTec()*P.gest.pct/100)+(P.gest.hExtra||0); }
+function hReunOwner(){
+  var t=0;
+  for(var i=0;i<ESCOPO.reunioes.length;i++){
+    var r=ESCOPO.reunioes[i];
+    t+=(P.reunPart[r.id]||1)*(P.reunH[r.id]||0);
+  }
+  return t;
+}
+function hReunInt(){
+  var t=0;
+  for(var id in P.reunInt){
+    var ri=P.reunInt[id];
+    if(ri.inc) t+=ri.qtd*(ri.part||1)*ri.h;
+  }
+  return t;
+}
+function hVisitas(){
+  if(!ESCOPO.vis||!ESCOPO.vis.on) return 0;
+  if(ESCOPO.vis.modo==="opcional"&&!P.visRealiza) return 0;
+  return P.visHoras||0;
+}
+function hTotal(){ return hTec()+hGest()+hAtivTotal(); }
+
+// ── DRAWER ─────────────────────────────────────────────────
+var _drwCod=null;
+function openDrw(cod){
+  _drwCod=cod;
+  var e=null; for(var i=0;i<E.length;i++){if(E[i].c===cod){e=E[i];break;}}
+  var inf=INFO[cod]||{o:[],r:[]};
+  var nv=ESCOPO.sel[cod];
+  var conf=P.infConf[cod]||{};
+  var nvIdx=NVS.indexOf(nv);
+  var accLines=[];
+  for(var ai=0;ai<=nvIdx;ai++){
+    var ct=(CONT[cod]&&CONT[cod][NVS[ai]])||"";
+    if(ct&&ct!=="—") accLines.push(ct);
+  }
+  // Predecessoras do entregável
+  var predConts=[];
+  for(var pi=0;pi<nvIdx;pi++){
+    if(getSt(cod,NVS[pi])==="PRED"){
+      var pc=(CONT[cod]&&CONT[cod][NVS[pi]])||"";
+      if(pc&&pc!=="—") predConts.push(pc);
+    }
+  }
+  var dEl=document.getElementById("drw");
+  var h="";
+  h+="<button class='drw-close' onclick='closeDrw()'>✕</button>";
+  h+="<div style='font-size:10px;color:var(--tx3);margin-bottom:3px'>"+e.d+" · "+cod+"</div>";
+  h+="<div style='font-family:Syne,sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4'>"+e.n+"</div>";
+  h+="<span style='font-size:11px;background:var(--vd-bg);color:var(--vd2);border:1px solid var(--vd-bord);padding:2px 10px;border-radius:20px'>Nivel "+nv+"</span>";
+  h+="<div style='background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:12px;margin:12px 0'>";
+  h+="<div style='font-size:10px;font-weight:600;color:var(--px2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px'>Contenido mínimo</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);line-height:1.6'>"+accLines.join(" + ")+"</div></div>";
+  if(predConts.length){
+    h+="<div style='background:var(--az-bg);border:1px solid var(--bord2);border-radius:8px;padding:12px;margin-bottom:12px'>";
+    h+="<div style='font-size:10px;font-weight:600;color:var(--az2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px'>↳ Información predecesora</div>";
+    h+="<div style='font-size:12px;color:var(--tx2);line-height:1.6'>"+predConts.join(" · ")+"</div></div>";
+  }
+  if(inf.o.length){
+    var confObr=0; for(var k in conf){if(k.startsWith("o_")&&conf[k]) confObr++;}
+    h+="<div style='margin-bottom:12px'>";
+    h+="<div style='font-size:10px;font-weight:600;color:var(--vd2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px'>Información obligatoria ("+confObr+"/"+inf.o.length+")</div>";
+    for(var oi=0;oi<inf.o.length;oi++){
+      var chk=(conf["o_"+oi])?"checked":"";
+      h+="<div class='inf-item'><input type='checkbox' class='inf-check' data-tipo='o' data-idx='"+oi+"' "+chk+" onchange='handleInfChk(this)'/>";
+      h+="<span style='font-size:12px;color:"+(conf["o_"+oi]?"var(--vd2)":"var(--tx2)")+";line-height:1.5'>"+inf.o[oi]+"</span></div>";
+    }
+    var pct=Math.round(confObr/inf.o.length*100);
+    h+="<div style='margin-top:8px;height:4px;background:var(--bord);border-radius:2px;overflow:hidden'>";
+    h+="<div style='height:100%;width:"+pct+"%;background:"+(pct===100?"var(--vd)":"var(--am)")+";border-radius:2px'></div></div></div>";
+  }
+  if(inf.r&&inf.r.length){
+    h+="<div><div style='font-size:10px;font-weight:600;color:var(--am2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px'>Información recomendada</div>";
+    for(var ri2=0;ri2<inf.r.length;ri2++){
+      var chk2=(conf["r_"+ri2])?"checked":"";
+      h+="<div class='inf-item'><input type='checkbox' class='inf-check' style='accent-color:var(--am)' data-tipo='r' data-idx='"+ri2+"' "+chk2+" onchange='handleInfChk(this)'/>";
+      h+="<span style='font-size:12px;color:"+(conf["r_"+ri2]?"var(--am2)":"var(--tx2)")+";line-height:1.5'>"+inf.r[ri2]+"</span></div>";
+    }
+    h+="</div>";
+  }
+  dEl.innerHTML=h;
+  document.getElementById("drw-ov").style.display="flex";
+}
+function closeDrw(){document.getElementById("drw-ov").style.display="none";}
+function handleInfChk(el){
+  if(!P.infConf[_drwCod]) P.infConf[_drwCod]={};
+  P.infConf[_drwCod][el.dataset.tipo+"_"+el.dataset.idx]=(el.checked);
+  openDrw(_drwCod);
+}
+function setCatAtiv(el){
+  var aid=el.dataset.a, cat=el.dataset.cat;
+  if(!P.hAtiv[aid]) P.hAtiv[aid]={};
+  P.hAtiv[aid][cat]=+el.value||0;
+  // Atualizar td total da linha em tempo real
+  var tdTot=document.getElementById('hatot-'+aid);
+  if(tdTot){
+    var tot=0; for(var c in P.hAtiv[aid]) tot+=P.hAtiv[aid][c];
+    tdTot.textContent=tot>0?tot+'h':'—';
+    tdTot.style.color=tot>0?'var(--am2)':'var(--tx3)';
+  }
+  updSum();
+}
+function hAtivTotal(){
+  var t=0;
+  for(var aid in P.hAtiv) for(var c in P.hAtiv[aid]) t+=P.hAtiv[aid][c];
+  return t;
+}
+function setCat(el){
+  var cod=el.dataset.c,cat=el.dataset.cat;
+  if(!P.hCat[cod]) P.hCat[cod]={};
+  P.hCat[cod][cat]=+el.value||0;
+  var tot=0; for(var c in P.hCat[cod]) tot+=P.hCat[cod][c];
+  // Atualizar td total da linha em tempo real
+  var tdTot=document.getElementById('htot-'+cod);
+  if(tdTot){
+    tdTot.textContent=tot>0?tot+'h':'—';
+    tdTot.style.color=tot>0?'var(--px2)':'var(--tx3)';
+  }
+  updSum();
+}
+function setD(el){
+  if(!P.hCat[el.dataset.c]) P.hCat[el.dataset.c]={};
+  P._disc=P._disc||{}; P._disc[el.dataset.c]=el.value;
+}
+function buildCatBarsHTML(){
+  var allCats=CATS_TEC.concat(CATS_GEST);
+  var maxH=0;
+  for(var ca=0;ca<allCats.length;ca++){
+    var cv=0; for(var cod in P.hCat){if(P.hCat[cod]&&P.hCat[cod][allCats[ca]])cv+=P.hCat[cod][allCats[ca]];}
+    if(cv>maxH)maxH=cv;
+  }
+  var gestH=hGest(); var gestPerCat=CATS_GEST.length>0?Math.round(gestH/CATS_GEST.length):0;
+  if(gestPerCat>maxH) maxH=gestPerCat;
+  var html='<div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Distribución de horas por categoría</div>';
+  html+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px">';
+  for(var ca2=0;ca2<allCats.length;ca2++){
+    var cat4=allCats[ca2]; var isTec=CATS_TEC.indexOf(cat4)>=0;
+    var catV=0;
+    for(var cod2 in P.hCat){if(P.hCat[cod2]&&P.hCat[cod2][cat4])catV+=P.hCat[cod2][cat4];}
+    for(var aid2 in P.hAtiv){if(P.hAtiv[aid2]&&P.hAtiv[aid2][cat4])catV+=P.hAtiv[aid2][cat4];}
+    if(!isTec) catV+=gestPerCat;
+    var barH=maxH>0?Math.max(4,Math.round(catV/maxH*60)):0;
+    var barC=isTec?'var(--az2)':'var(--px2)';
+    html+='<div style="text-align:center">';
+    html+='<div style="font-size:10px;font-weight:700;color:'+(isTec?'var(--az2)':'var(--px2)')+';margin-bottom:4px">'+cat4+'</div>';
+    html+='<div style="display:flex;align-items:flex-end;justify-content:center;height:64px">';
+    html+='<div style="width:28px;background:'+barC+';border-radius:3px 3px 0 0;height:'+barH+'px;min-height:'+(catV>0?'4px':'0')+'">'+'</div></div>';
+    html+='<div style="font-size:11px;font-weight:700;color:var(--tx)">'+(catV>0?catV+'h':'—')+'</div></div>';
+  }
+  html+='</div>';
+  return html;
+}
+function updSum(){
+  var te=document.getElementById('sum-tec'); if(te) te.textContent=hTec()+'h';
+  var tg=document.getElementById('sum-gest'); if(tg) tg.textContent=hGest()+'h';
+  var tt=document.getElementById('sum-tot'); if(tt) tt.textContent=hTotal()+'h';
+  var cb=document.getElementById('cat-bars'); if(cb) cb.innerHTML=buildCatBarsHTML();
+}
+function setFilt(f){P.filt=f;render();}
+function setBusca(v){P.busca=v;render();}
+function setRP(el){P.reunPart[el.dataset.rid]=+el.value;render();}
+function setRH(el){P.reunH[el.dataset.rid]=+el.value;render();}
+function togRI(id){
+  P.reunInt[id].inc=!P.reunInt[id].inc;
+  if(P.reunInt[id].inc){
+    // Recalcular qtd com base na periodicidade e duração do projeto
+    var f=P.reunInt[id].f;
+    P.reunInt[id].qtd=calcRI(f);
+  }
+  render();
+}
+function setRIQ(el){P.reunInt[el.dataset.rid].qtd=+el.value;render();}
+function setRIPart(el){P.reunInt[el.dataset.rid].part=+el.value;render();}
+function setRIH(el){P.reunInt[el.dataset.rid].h=+el.value;render();}
+function setRIF(el){
+  P.reunInt[el.dataset.rid].f=el.value;
+  P.reunInt[el.dataset.rid].qtd=calcRI(el.value);
+  render();
+}
+
+// ── T0: LOGIN ──────────────────────────────────────────────
+function T0(){
+  return "<div class='login-wrap'><div class='login-box'>"
+    +"<div style='font-family:Syne,sans-serif;font-size:30px;font-weight:800;margin-bottom:6px'>Standard<span style='color:var(--px)'>X</span></div>"
+    +"<div style='font-size:13px;color:var(--tx3);margin-bottom:28px'>Módulo de la Empresa Proponente</div>"
+    +"<input class='inp' type='email' placeholder='Correo corporativo'/>"
+    +"<input class='inp' type='password' placeholder='Contraseña'/>"
+    +"<button class='btn' style='width:100%;padding:13px;font-size:14px' onclick='goT(1)'>Acceder →</button>"
+    +"<div style='margin-top:16px;font-size:11px;color:var(--tx3)'>Acceso provisto por el Owner del proyecto</div>"
+    +"</div></div>";
+}
+
+// ── T1: ESCOPO RECEBIDO ────────────────────────────────────
+function T1(){
+  var o=ESCOPO.obj;
+  var nSel=Object.keys(ESCOPO.sel).length;
+  var nO=0,nOp=0;
+  for(var cod in ESCOPO.sel){
+    var st=getSt(cod,ESCOPO.sel[cod]);
+    if(st==="O") nO++; else nOp++;
+  }
+  var h="";
+  if(_viaLink) h+="<div style='background:var(--vd-bg);border:1px solid var(--vd-bord);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--vd2)'>✓ Alcance cargado vía enlace del Owner</div>";
+  h+="<div class='titulo'>Alcance definido por el Owner</div>";
+  h+="<div class='sub'>Revise todas las configuraciones del proyecto antes de iniciar el dimensionamiento de la propuesta.</div>";
+
+  // Grade de cards resumo
+  h+="<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px'>";
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Objetivo</div>";
+  h+="<div style='font-size:14px;font-weight:600;line-height:1.3;color:var(--tx)'>"+o.l+"</div>";
+  h+="<div style='font-size:12px;color:var(--tx3);margin-top:4px'>"+o.p+"</div></div>";
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Projeto</div>";
+  h+="<div style='font-size:14px;font-weight:600;color:"+(ESCOPO.tipo==="greenfield"?"var(--vd2)":"var(--am2)")+"'>"+(ESCOPO.tipo==="greenfield"?"🌱 Greenfield":"🏭 Brownfield")+"</div>";
+  if(ESCOPO.dur) h+="<div style='font-size:12px;color:var(--tx3);margin-top:6px'>⏱ "+ESCOPO.dur+" semanas</div>";
+  h+="</div>";
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Entregables</div>";
+  h+="<div style='font-family:Syne,sans-serif;font-size:28px;font-weight:800;color:var(--px2)'>"+nSel+"</div>";
+  h+="<div style='font-size:11px;color:var(--tx3);margin-top:2px'>"+nO+" obligatorios · "+nOp+" recomendados</div></div>";
+  h+="</div>";
+
+  // Modelado 3D
+  if(ESCOPO.m3d){
+    h+="<div class='card'><div class='sec-l'>Modelado 3D</div>";
+    h+="<div style='display:flex;gap:20px;flex-wrap:wrap;align-items:center'>";
+    h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Nivel (LOD)</div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:var(--vd2)'>"+(ESCOPO.lod||"No definido")+"</div></div>";
+    if(ESCOPO.defSoft==="owner"&&ESCOPO.softs&&ESCOPO.softs.length){
+      h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Software</div>";
+      h+="<div style='font-size:14px;font-weight:600;color:var(--tx)'>"+ESCOPO.softs.join(", ")+"</div></div>";
+    } else {
+      h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Software</div>";
+      h+="<div style='font-size:13px;color:var(--am2);font-style:italic'>A definir pela proponente</div></div>";
+    }
+    h+="</div></div>";
+  }
+
+  // Visitas técnicas
+  if(ESCOPO.vis&&ESCOPO.vis.on){
+    h+="<div class='card'><div class='sec-l'>Visitas técnicas</div>";
+    h+="<div style='font-size:13px;font-weight:600;color:"+(ESCOPO.vis.modo==="obrigatorio"?"var(--vd2)":"var(--am2)")+"'>"+(ESCOPO.vis.modo==="obrigatorio"?"Obligatorio — el proponente debe realizar":"Opcional — el proponente decide si realiza")+"</div>";
+    h+="<div style='font-size:11px;color:var(--tx3);margin-top:4px'>Quantidade e disciplinas a definir pela proponente</div></div>";
+  }
+
+  // Adquisiciones
+  var aqL={referencia:"📊 Precios de referencia e índices",mercado:"🏪 Ir al mercado para cotizaciones",hibrido:"🔀 Híbrido — referencias + mercado"};
+  h+="<div class='card'><div class='sec-l'>Adquisiciones</div>";
+  h+="<div style='font-size:13px;font-weight:600;color:var(--tx)'>"+aqL[ESCOPO.aqMode]+"</div>";
+  if(ESCOPO.aqMode!=="referencia"&&ESCOPO.aqItens){
+    var itens=[];
+    for(var k in ESCOPO.aqItens){if(ESCOPO.aqItens[k]) itens.push(AQ_LABEL[k]);}
+    if(itens.length) h+="<div style='font-size:11px;color:var(--tx3);margin-top:6px'>"+itens.join(" · ")+"</div>";
+    // BIDs por pacote
+    if(ESCOPO.aqItens){
+      h+="<div style='margin-top:10px;padding-top:10px;border-top:1px solid var(--bord)'>";
+      h+="<div style='font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px'>BIDs por pacote cotado</div>";
+      var aqNB={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+        sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+        sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+      for(var bk in aqNB){
+        if(!ESCOPO.aqItens[bk]) continue;
+        var nBid=(ESCOPO.aqBids&&ESCOPO.aqBids[bk])||1;
+        h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bord)'>";
+        h+="<span style='font-size:12px;color:var(--tx2)'>"+ aqNB[bk]+"</span>";
+        var nFornB=(ESCOPO.aqReun&&ESCOPO.aqReun[bk])||1;
+        h+="<span class='badge' style='background:var(--bg3);color:var(--az2);border:1px solid var(--bord2)'>"+nBid+" lic. × "+nFornB+" forn.</span>";
+        h+="</div>";
+      }
+      h+="</div>";
+    }
+  }
+  h+="</div>";
+
+  // Normas
+  if(ESCOPO.normas&&ESCOPO.normas.length){
+    h+="<div class='card'><div class='sec-l'>Normas y estándares adotados</div>";
+    h+="<div style='display:flex;gap:8px;flex-wrap:wrap'>";
+    for(var ni=0;ni<ESCOPO.normas.length;ni++){
+      h+="<span class='badge' style='background:var(--az-bg);color:var(--az2);border:1px solid var(--bord2);padding:5px 14px;font-size:12px'>"+ NORMAS_LABEL[ESCOPO.normas[ni]]+"</span>";
+    }
+    h+="</div></div>";
+  }
+
+  // Reuniões
+  if(ESCOPO.reunioes&&ESCOPO.reunioes.length){
+    h+="<div class='card'><div class='sec-l'>Reuniones del proyecto</div>";
+    h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:12px'>Reuniones con participación del Owner.</div>";
+    for(var ri=0;ri<ESCOPO.reunioes.length;ri++){
+      var r=ESCOPO.reunioes[ri];
+      if(r.id==="r_forn") continue;
+      h+="<div style='display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<span style='font-size:12px;color:var(--tx2)'>"+ r.t+"</span>";
+      h+="<span style='font-size:12px;color:var(--tx3)'>"+ r.f+"</span></div>";
+    }
+    if(ESCOPO.aqMode&&ESCOPO.aqMode!=="referencia"&&ESCOPO.aqReunForn){
+      h+="<div style='display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<span style='font-size:12px;color:var(--tx2)'>Reunión con proveedores<span style='font-size:10px;margin-left:6px;color:var(--am2);background:var(--am-bg);padding:1px 6px;border-radius:8px'>Adquisiciones</span></span>";
+      h+="<span style='font-size:12px;color:var(--tx3)'>Por evento</span></div>";
+    }
+    h+="</div>";
+  }
+
+  // Entregables por disciplina
+  h+="<div class='card'><div class='sec-l'>Entregables seleccionados por disciplina</div>";
+  var discMap={};
+  for(var cod in ESCOPO.sel){
+    for(var i=0;i<E.length;i++){
+      if(E[i].c===cod){var d=E[i].d;if(!discMap[d])discMap[d]=0;discMap[d]++;break;}
+    }
+  }
+  for(var d in discMap){
+    h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bord)'>";
+    h+="<span style='font-size:12px;color:var(--tx2)'>"+d+"</span>";
+    h+="<span class='badge' style='background:var(--px-bg);color:var(--px2);border:1px solid var(--px-bord)'>"+discMap[d]+"</span></div>";
+  }
+  h+="</div>";
+
+  h+="<div class='fnav'><div></div><button class='btn' onclick='goT(2)'>Ver información predecesora →</button></div>";
+  return h;
+}
+function T2(){
+  var predList=getPredList();
+  var predDisp=ESCOPO.predDisp||{};
+  var h="<div class='titulo'>Información predecesora</div>";
+  h+="<div class='sub'>Contenido de fases anteriores necesario para iniciar los entregables. El Owner indicó el estado de cada item.</div>";
+  if(!predList.length){
+    h+="<div style='text-align:center;padding:40px;background:var(--bg2);border:1px solid var(--bord);border-radius:10px;color:var(--tx3)'>No se identificó información predecesora.</div>";
+  } else {
+    var totP=0,dispP=0;
+    for(var p0=0;p0<predList.length;p0++)
+      for(var c0=0;c0<predList[p0].conts.length;c0++){
+        totP++;
+        var k0=predList[p0].e.c+"_"+predList[p0].conts[c0].nv;
+        if(predDisp[k0]) dispP++;
+      }
+    h+="<div style='display:flex;gap:16px;margin-bottom:16px;align-items:center'>";
+    h+="<div style='flex:1;height:5px;background:var(--bord);border-radius:3px;overflow:hidden'>";
+    h+="<div style='height:100%;width:"+Math.round(dispP/totP*100)+"%;background:"+(dispP===totP?"var(--vd)":"var(--am)")+";border-radius:3px'></div></div>";
+    h+="<span style='font-size:13px;font-weight:700;color:"+(dispP===totP?"var(--vd2)":"var(--am2)")+"'>"+dispP+"/"+totP+" disponibles</span></div>";
+    var byD={};
+    for(var p1=0;p1<predList.length;p1++){var d=predList[p1].e.d;if(!byD[d])byD[d]=[];byD[d].push(predList[p1]);}
+    var tbody="";
+    for(var disc in byD){
+      tbody+="<tr class='tr-disc'><td colspan='4'>"+disc+"</td></tr>";
+      for(var p2=0;p2<byD[disc].length;p2++){
+        var item=byD[disc][p2];
+        var allD=true,anyS=false;
+        for(var cx=0;cx<item.conts.length;cx++){
+          var kx=item.e.c+"_"+item.conts[cx].nv;
+          if(!predDisp[kx]) allD=false;
+          if(predDisp[kx]!==undefined) anyS=true;
+        }
+        var rowBg=allD&&anyS?"var(--vd-bg)":anyS?"var(--vm-bg)":"var(--bg2)";
+        var rowBl=allD&&anyS?"var(--vd2)":anyS?"var(--vm2)":"var(--bord2)";
+        var ctHtml="";
+        for(var c2=0;c2<item.conts.length;c2++){
+          if(c2>0) ctHtml+="<div style='height:3px'></div>";
+          ctHtml+="<div style='font-size:12px;color:var(--tx2);line-height:1.5'>"+item.conts[c2].ct+"</div>";
+        }
+        var badge=allD&&anyS
+          ?"<span class='badge' style='background:var(--vd-bg);color:var(--vd2);border:1px solid var(--vd-bord)'>✓ Disponible</span>"
+          :anyS?"<span class='badge' style='background:var(--vm-bg);color:var(--vm2);border:1px solid var(--vm-bord)'>✗ Pendente</span>"
+          :"<span class='badge' style='background:var(--bg3);color:var(--tx3);border:1px solid var(--bord)'>— No informado</span>";
+        tbody+="<tr style='border-bottom:1px solid var(--bord)'>";
+        tbody+="<td style='padding:10px;font-size:10px;color:var(--tx3);font-weight:600;width:86px;vertical-align:top;border-left:3px solid "+rowBl+";background:"+rowBg+"'>"+item.e.c+"</td>";
+        tbody+="<td style='padding:10px;font-size:12px;color:var(--tx2);font-weight:500;width:175px;vertical-align:top;background:"+rowBg+"'>"+item.e.n+"</td>";
+        tbody+="<td style='padding:10px;vertical-align:top;background:"+rowBg+"'>"+ctHtml+"</td>";
+        tbody+="<td style='padding:10px;vertical-align:middle;text-align:center;width:130px;background:"+rowBg+"'>"+badge+"</td></tr>";
+      }
+    }
+    h+="<div class='tbl-wrap'><table>";
+    h+="<colgroup><col style='width:86px'/><col style='width:175px'/><col/><col style='width:130px'/></colgroup>";
+    h+="<thead><tr>";
+    h+="<th style='text-align:left'>Código</th><th style='text-align:left'>Entregable</th>";
+    h+="<th style='text-align:left'>Contenido necesario</th><th style='text-align:center'>Status</th>";
+    h+="</tr></thead><tbody>"+tbody+"</tbody></table></div>";
+  }
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(1)'>← Volver</button><button class='btn' onclick='goT(3)'>Iniciar dimensionamiento →</button></div>";
+  return h;
+}
+
+// ── T3: DIMENSIONAMENTO DE HORAS ───────────────────────────
+function T4(){
+  var h="<div class='titulo'>Reuniões e atividades</div>";
+  h+="<div class='sub'>Defina su participación en las reuniones con el Owner y las reuniones internas del equipo.</div>";
+
+  // Visitas técnicas (se owner definiu)
+  if(ESCOPO.vis&&ESCOPO.vis.on){
+    h+="<div class='card'><div class='sec-l'>Visitas técnicas</div>";
+    h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:12px'>Owner definiu como: <strong>"+(ESCOPO.vis.modo==="obrigatorio"?"Obligatorio":"Opcional")+"</strong></div>";
+    if(ESCOPO.vis.modo==="opcional"){
+      h+="<div class='gest-row'><span style='font-size:13px;font-weight:500'>Sua empresa realizará as visitas?</span>";
+      h+="<div style='display:flex;gap:8px'>";
+      h+="<button onclick='setVisRealiza(true)' style='padding:7px 16px;border-radius:7px;border:1px solid var(--vd-bord);background:"+(P.visRealiza===true?"var(--vd)":"var(--bg3)")+";color:"+(P.visRealiza===true?"#fff":"var(--vd2)")+";font-size:12px;font-weight:700;cursor:pointer'>Sim</button>";
+      h+="<button onclick='setVisRealiza(false)' style='padding:7px 16px;border-radius:7px;border:1px solid var(--vm-bord);background:"+(P.visRealiza===false?"var(--vm)":"var(--bg3)")+";color:"+(P.visRealiza===false?"#fff":"var(--vm2)")+";font-size:12px;font-weight:700;cursor:pointer'>Não</button>";
+      h+="</div></div>";
+    }
+    if(ESCOPO.vis.modo==="obrigatorio"||(ESCOPO.vis.modo==="opcional"&&P.visRealiza===true)){
+      h+="<div class='gest-row'><div style='flex:1'><div style='font-size:13px;font-weight:500'>Cantidad de visitas</div></div>";
+      h+="<div style='display:flex;align-items:center;gap:6px'><input type='number' class='gest-inp' min='1' value='"+(P.visQtd||1)+"' onchange='P.visQtd=+this.value;render()'/><span style='color:var(--tx3)'>visitas</span></div></div>";
+      h+="<div class='gest-row'><div style='flex:1'><div style='font-size:13px;font-weight:500'>Participantes por visita</div></div>";
+      h+="<div style='display:flex;align-items:center;gap:6px'><input type='number' class='gest-inp' min='1' value='"+(P.visPart||2)+"' onchange='P.visPart=+this.value;render()'/><span style='color:var(--tx3)'>pessoas</span></div></div>";
+      h+="<div style='font-size:13px;font-weight:500;margin-bottom:8px'>Disciplinas participantes</div>";
+      h+="<div style='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px'>";
+      for(var dvi=0;dvi<DV.length;dvi++){
+        var dv=DV[dvi];
+        var dvon=P.visDisciplinas.indexOf(dv)>=0;
+        h+="<div class='"+(dvon?"filtro on":"filtro")+"' data-dv='"+dv+"' onclick='tVisDV(this.dataset.dv)' style='cursor:pointer'>"+dv+"</div>";
+      }
+      h+="</div>";
+      h+="<div class='gest-row'><span style='font-size:13px;font-weight:500'>Horas por visita</span>";
+      h+="<div style='display:flex;align-items:center;gap:6px'><input type='number' class='gest-inp' min='0' value='"+(P.visHoras||8)+"' onchange='P.visHoras=+this.value;render()'/><span style='color:var(--tx3)'>h/visita</span></div></div>";
+      var visTotal=(P.visQtd||1)*(P.visPart||2)*(P.visHoras||8);
+      h+="<div class='gest-row' style='padding-top:6px'><span style='font-size:12px;color:var(--tx3)'>Total: "+(P.visQtd||1)+" × "+(P.visPart||2)+" × "+(P.visHoras||8)+"h</span>";
+      h+="<span style='font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:var(--az2)'>"+visTotal+"h</span></div>";
+    h+="</div>";
+    }
+  h+="</div>";
+  }
+
+  // Software 3D (se owner deixou para proponente definir)
+  if(ESCOPO.m3d&&ESCOPO.defSoft==="proponente"){
+    h+="<div class='card'><div class='sec-l'>Software de modelado 3D</div>";
+    h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:10px'>El Owner dejó la definición del software al proponente.</div>";
+    h+="<div class='chips' style='margin-top:8px'>";
+    for(var ssi=0;ssi<SOFTS.length;ssi++){
+      var ssw=SOFTS[ssi];
+      var sson=P.softPropList&&P.softPropList.indexOf(ssw.id)>=0;
+      h+="<div class='filtro"+(sson?" on":"")+"' data-sid='"+ssw.id+"' onclick='tSoftProp(this.dataset.sid)'>";
+      h+=ssw.l+"<span style='font-size:10px;color:var(--tx3);margin-left:4px'>"+ssw.v+"</span></div>";
+    }
+    h+="</div>";
+    if(!P.softPropList||!P.softPropList.length) h+="<div style='font-size:11px;color:var(--am2);margin-top:6px'>Seleccione al menos un software.</div>";
+    h+="</div>";
+  }
+
+  // Reuniões com owner
+  h+="<div class='card'><div class='sec-l'>Reuniones con el Owner — equipe proponente</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px'>Defina cuántos profesionales de su equipo participarán y las horas por reunión.</div>";
+  var totRO=0;
+  for(var ri=0;ri<ESCOPO.reunioes.length;ri++){
+    var r=ESCOPO.reunioes[ri];
+    if(r.id==="r_forn") continue;
+    var part=P.reunPart[r.id]||1;
+    var rh=P.reunH[r.id]||0;
+    var nRO=(FW[r.f]&&FW[r.f]>0)?Math.max(1,Math.round((ESCOPO.dur||16)/FW[r.f])):1;
+    totRO+=nRO*part*rh;
+    h+="<div class='gest-row'><div style='flex:1'><div style='font-size:13px;font-weight:500'>"+ r.t+"</div>";
+    h+="<div style='font-size:11px;color:var(--tx3)'>"+r.f+" · "+nRO+" reun. × "+part+" rec. × "+rh+"h = "+(nRO*part*rh)+"h</div></div>";
+    h+="<div style='display:flex;align-items:center;gap:8px'>";
+    h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+    h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Recursos</span>";
+    h+="<input type='number' class='gest-inp' style='width:58px' min='1' value='"+part+"' data-rid='"+r.id+"' onchange='setRP(this)'/></div>";
+    h+="<span style='font-size:14px;color:var(--tx3)'>×</span>";
+    h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+    h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Horas/reun.</span>";
+    h+="<div style='width:58px;background:var(--bg3);border:1px solid var(--bord);border-radius:6px;padding:6px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--vd2)'>"+rh+"h</div>";
+    h+="<span style='font-size:8px;color:var(--vd2);opacity:.8'>Owner</span>";
+    h+="</div>";
+    h+="<span style='font-size:11px;color:var(--tx3)'>/reun.</span></div></div>";
+  }
+  // Reunión con proveedores por pacote
+  if(ESCOPO.aqMode&&ESCOPO.aqMode!=="referencia"&&ESCOPO.aqReunForn){
+    var aqNomesP2={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+      sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+      sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+    if(!P.fornEquipe) P.fornEquipe=2;
+    if(!P.fornHReun) P.fornHReun=3;
+    for(var fkp in aqNomesP2){
+      if(!ESCOPO.aqItens||!ESCOPO.aqItens[fkp]) continue;
+      var nFornP=(ESCOPO.aqReun&&ESCOPO.aqReun[fkp])||1;
+      var nBidsP=(ESCOPO.aqBids&&ESCOPO.aqBids[fkp])||1;
+      totRO+=P.fornEquipe*P.fornHReun*nFornP*nBidsP;
+      h+="<div class='gest-row'><div style='flex:1'>";
+      h+="<div style='font-size:13px;font-weight:500'>Reunión c/ proveedores — "+aqNomesP2[fkp]+"</div>";
+      h+="<div style='font-size:11px;color:var(--tx3)'>"+nBidsP+" lic. × "+nFornP+" forn. · total: "+(P.fornEquipe*P.fornHReun*nFornP*nBidsP)+"h</div></div>";
+      h+="<div style='display:flex;align-items:center;gap:8px'>";
+      h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+      h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Recursos</span>";
+      h+="<input type='number' class='gest-inp' style='width:55px' min='1' value='"+P.fornEquipe+"' onchange='P.fornEquipe=+this.value;render()'/></div>";
+      h+="<span style='font-size:14px;color:var(--tx3)'>×</span>";
+      h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+      h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Horas</span>";
+      h+="<input type='number' class='gest-inp' style='width:55px' min='0' value='"+P.fornHReun+"' onchange='P.fornHReun=+this.value;render()'/></div>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>/reun.</span></div></div>";
+    }
+  }
+  h+="<div class='gest-row'><span style='font-size:13px;font-weight:600'>Total reuniones owner</span>";
+  h+="<span style='font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:var(--az2)'>"+totRO+"h</span></div></div>";
+
+  // Reuniões internas
+  h+="<div class='card'><div class='sec-l'>Reuniones internas del equipo</div>";
+  var totRI=0;
+  for(var ii=0;ii<REUN_INT.length;ii++){
+    var ri2=REUN_INT[ii];
+    var rc=P.reunInt[ri2.id];
+    if(rc.inc) totRI+=rc.qtd*(rc.part||1)*rc.h;
+    h+="<div class='rcard"+(rc.inc?" on":"")+"'><div class='rcard-top'>";
+    h+="<div class='tog"+(rc.inc?" on":"")+"' data-rid='"+ri2.id+"' onclick='togRI(this.dataset.rid)'></div>";
+    h+="<div style='flex:1'><div style='font-size:13px;font-weight:500;color:"+(rc.inc?"var(--tx)":"var(--tx3)")+"'>"+ri2.t+"</div></div>";
+    if(rc.inc){
+      h+="<div style='display:flex;align-items:center;gap:6px;flex-wrap:wrap'>";
+      h+="<select class='d-sel' style='width:auto' data-rid='"+ri2.id+"' onchange='setRIF(this)'>";
+      for(var fi=0;fi<FREQS.length;fi++) h+="<option"+(rc.f===FREQS[fi]?" selected":"")+">"+FREQS[fi]+"</option>";
+      h+="</select>";
+      h+="<input type='number' class='gest-inp' style='width:52px' min='1' value='"+rc.qtd+"' data-rid='"+ri2.id+"' onchange='setRIQ(this)' title='Qtd'/>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>reun.";
+      if(FW[rc.f]>0) h+="<span style='font-size:9px;color:var(--vd2);display:block;margin-top:1px'>(calc. "+(ESCOPO.dur||16)+"/"+FW[rc.f]+" sem.)</span>";
+      h+="</span>";
+      h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+      h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Recursos</span>";
+      h+="<input type='number' class='gest-inp' style='width:52px' min='1' value='"+(rc.part||1)+"' data-rid='"+ri2.id+"' onchange='setRIPart(this)'/></div>";
+      h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'>";
+      h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Horas</span>";
+      h+="<input type='number' class='gest-inp' style='width:52px' min='0' value='"+rc.h+"' data-rid='"+ri2.id+"' onchange='setRIH(this)'/></div>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>/reun. = <strong style='color:var(--vd2)'>"+(rc.qtd*(rc.part||1)*rc.h)+"h</strong></span></div>";
+    }
+    h+="</div></div>";
+  }
+  h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bord2);margin-top:4px'>";
+  h+="<span style='font-size:13px;font-weight:600'>Total reuniones internas</span>";
+  h+="<span style='font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:var(--vd2)'>"+totRI+"h</span></div></div>";
+
+  // Resumen total
+  h+="<div style='background:var(--px-bg);border:1px solid var(--px-bord);border-radius:10px;padding:16px 20px'>";
+  h+="<div style='font-size:10px;color:var(--px2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px'>Total de horas da proposta</div>";
+  h+="<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:12px'>";
+  var tots=[["Técnicas",hTec(),"var(--px2)"],["Gestión",hGest(),"var(--am2)"],["Reuniões",totRO+totRI,"var(--az2)"],["Total",hTotal(),"var(--vd2)"]];
+  for(var ti2=0;ti2<tots.length;ti2++){
+    h+="<div style='text-align:center'><div style='font-size:10px;color:var(--tx3);margin-bottom:3px'>"+tots[ti2][0]+"</div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:20px;font-weight:700;color:"+tots[ti2][2]+"'>"+tots[ti2][1]+"h</div></div>";
+  }
+  h+="</div></div>";
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(2)'>← Volver</button><button class='btn' onclick='goT(4)'>Distribución de actividades → →</button></div>";
+  return h;
+}
+function T3b(){
+  var h="<div class='titulo'>Distribución de horas — Actividades de suporte</div>";
+  h+="<div class='sub'>Distribuya las horas de cada actividad entre las categorías de recurso · Gestión, reuniones y visitas</div>";
+
+  // Construir lista de atividades
+  var ativs=[];
+
+  // Gestión
+  var gest_ref=hGest();
+  ativs.push({id:"gestao", grp:"Gestión", l:"Gestión del proyecto", sub:hTec()+"h técnicas × "+P.gest.pct+"%", ref:gest_ref});
+
+  // Reuniones con el Owner
+  for(var ri=0;ri<ESCOPO.reunioes.length;ri++){
+    var r=ESCOPO.reunioes[ri];
+    if(r.id==="r_forn") continue;
+    var part=P.reunPart[r.id]||1, rh=P.reunH[r.id]||0;
+    var nRO2=(FW[r.f]&&FW[r.f]>0)?Math.max(1,Math.round((ESCOPO.dur||16)/FW[r.f])):1;
+    var reun_tot=nRO2*part*rh;
+    ativs.push({id:"reun_"+r.id, grp:"Reuniões com Owner", l:r.t,
+      sub:nRO2+" reun. × "+part+" rec. × "+rh+"h/reun.",
+      ref:reun_tot});
+  }
+  // Reuniões com fornecedores
+  if(ESCOPO.aqMode&&ESCOPO.aqMode!=="referencia"&&ESCOPO.aqReunForn&&ESCOPO.aqItens){
+    var aqNLP={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+      sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+      sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+    for(var fk in aqNLP){
+      if(!ESCOPO.aqItens[fk]) continue;
+      var nB=(ESCOPO.aqBids&&ESCOPO.aqBids[fk])||1;
+      var nF=(ESCOPO.aqReun&&ESCOPO.aqReun[fk])||1;
+      var forn_tot=nB*nF*(P.fornEquipe||1)*P.fornHReun;
+      ativs.push({id:"forn_"+fk, grp:"Reuniões com Proveedores", l:"Reun. forn. — "+aqNLP[fk], sub:nB+" lic. × "+nF+" forn. × "+(P.fornEquipe||1)+" rec. × "+P.fornHReun+"h", ref:forn_tot});
+    }
+  }
+  // Reuniões internas
+  for(var ii=0;ii<REUN_INT.length;ii++){
+    var ri2=REUN_INT[ii]; var rc=P.reunInt[ri2.id];
+    if(!rc.inc) continue;
+    var rint_tot=rc.qtd*(rc.part||1)*rc.h;
+    ativs.push({id:"rint_"+ri2.id, grp:"Reuniões Internas", l:ri2.t, sub:rc.qtd+" reun. × "+(rc.part||1)+" rec. × "+rc.h+"h", ref:rint_tot});
+  }
+  // Visitas
+  var visOk=ESCOPO.vis&&ESCOPO.vis.on&&(ESCOPO.vis.modo==="obrigatorio"||(ESCOPO.vis.modo==="opcional"&&P.visRealiza===true));
+  if(visOk){
+    var vis_tot=(P.visQtd||1)*(P.visPart||2)*(P.visHoras||8);
+    ativs.push({id:"visitas", grp:"Visitas", l:"Visitas técnicas",
+      sub:(P.visQtd||1)+" vis. × "+(P.visPart||2)+" part. × "+(P.visHoras||8)+"h",
+      ref:vis_tot});
+  }
+
+  // ── Tabela (mesma estrutura do T3) ────────────────────────
+  var tbody="";
+  var curGrp="";
+  for(var ai=0;ai<ativs.length;ai++){
+    var atv=ativs[ai];
+    if(atv.grp!==curGrp){
+      curGrp=atv.grp;
+      tbody+="<tr class='tr-disc'><td colspan='"+(3+CATS_TEC.length+CATS_GEST.length)+"'>"+curGrp+"</td></tr>";
+    }
+    if(!P.hAtiv[atv.id]) P.hAtiv[atv.id]={};
+    var aTot=0; for(var c in P.hAtiv[atv.id]) aTot+=P.hAtiv[atv.id][c];
+    var aTotColor=aTot>0?"var(--px2)":"var(--tx3)";
+    tbody+="<tr class='tr-e'>";
+    tbody+="<td style='padding:8px;font-size:12px;font-weight:500;color:var(--tx);vertical-align:top;width:180px'>"+atv.l+"</td>";
+    var refVal=atv.ref!==undefined?atv.ref:"";
+    tbody+="<td style='padding:8px;vertical-align:top;background:var(--bg3);border-left:3px solid var(--bord2)'>";
+    tbody+="<div style='font-size:10px;color:var(--tx3);line-height:1.5;margin-bottom:4px'>"+atv.sub+"</div>";
+    if(refVal!=="") tbody+="<div style='font-family:Syne,sans-serif;font-size:15px;font-weight:700;color:var(--az2)'>"+refVal+"h</div>";
+    tbody+="</td>";
+    for(var ci=0;ci<CATS_TEC.length;ci++){
+      var cat=CATS_TEC[ci], val=P.hAtiv[atv.id][cat]||"";
+      tbody+="<td style='padding:4px;text-align:center;vertical-align:middle;border-left:1px solid var(--bord)'>";
+      tbody+="<input type='number' min='0' value='"+val+"' placeholder='0' class='h-inp' data-a='"+atv.id+"' data-cat='"+cat+"' oninput='setCatAtiv(this)'/></td>";
+    }
+    for(var ci2=0;ci2<CATS_GEST.length;ci2++){
+      var cat2=CATS_GEST[ci2], val2=P.hAtiv[atv.id][cat2]||"";
+      tbody+="<td style='padding:4px;text-align:center;vertical-align:middle;border-left:1px solid var(--bord2);background:rgba(167,139,250,.04)'>";
+      tbody+="<input type='number' min='0' value='"+val2+"' placeholder='0' style='width:52px;background:var(--bg);border:1px solid var(--bord);border-radius:5px;padding:4px 5px;color:var(--px2);font-size:12px;text-align:center' data-a='"+atv.id+"' data-cat='"+cat2+"' oninput='setCatAtiv(this)'/></td>";
+    }
+    tbody+="<td id='hatot-"+atv.id+"' style='padding:6px;text-align:center;vertical-align:middle;border-left:1px solid var(--bord);font-family:Syne,sans-serif;font-weight:700;font-size:14px;color:"+aTotColor+"'>"+(aTot>0?aTot+"h":"—")+"</td>";
+    tbody+="</tr>";
+  }
+
+  h+="<div class='thead-fixed'><table style='table-layout:fixed'>";
+  var thTec2=""; for(var ti=0;ti<CATS_TEC.length;ti++) thTec2+="<th style='text-align:center;width:58px;color:var(--az2);border-left:1px solid var(--bord)'>"+CATS_TEC[ti]+"</th>";
+  var thGest2=""; for(var gi=0;gi<CATS_GEST.length;gi++) thGest2+="<th style='text-align:center;width:60px;color:var(--px2);border-left:1px solid var(--bord2);background:rgba(167,139,250,.06)'>"+CATS_GEST[gi]+"</th>";
+  h+="<thead>";
+  h+="<tr><th colspan='2'></th>";
+  h+="<th colspan='"+CATS_TEC.length+"' style='text-align:center;color:var(--az2);font-size:10px;border-left:1px solid var(--bord);border-bottom:1px solid var(--bord)'>TÉCNICO</th>";
+  h+="<th colspan='"+CATS_GEST.length+"' style='text-align:center;color:var(--px2);font-size:10px;border-left:1px solid var(--bord2);background:rgba(167,139,250,.06);border-bottom:1px solid var(--bord)'>GESTIÓN</th>";
+  h+="<th style='border-bottom:1px solid var(--bord)'></th></tr>";
+  h+="<tr>";
+  h+="<th style='text-align:left;width:180px'>Atividade</th>";
+  h+="<th style='text-align:left'>Alcance / referencia</th>";
+  h+=thTec2+thGest2;
+  h+="<th style='text-align:center;width:70px;color:var(--px2)'>Total</th>";
+  h+="</tr></thead></table></div>";
+  h+="<div class='tbody-scroll'><table style='table-layout:fixed'><tbody>"+tbody+"</tbody></table></div>";
+
+  // Sumário
+  h+="<div class='sumario'>";
+  h+="<div style='text-align:center'><div class='sum-n' style='color:var(--am2)'>"+hAtivTotal()+"h</div><div class='sum-l'>Horas atividades</div></div>";
+  h+="<div style='text-align:center'><div class='sum-n' style='color:var(--vd2)'>"+hTotal()+"h</div><div class='sum-l'>Total general</div></div>";
+  h+="<div style='margin-left:auto'><button class='btn' onclick='goT(5)'>Dimensionamiento de entregables →</button></div>";
+  h+="</div></div>";
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(3)'>← Volver</button></div>";
+  return h;
+}
+
+function T3(){
+  var h="<div class='titulo'>Distribución de horas — Entregables</div>";
+  var cenarioLabel=P.cenario?{otimista:"🟢 Escenario Optimista",realista:"🔵 Escenario Realista",pessimista:"🟡 Escenario Pesimista"}[P.cenario]:"";
+  var subMsg=P.cenario?"Ajuste las horas por categoría si es necesario":"Seleccione un escenario arriba para distribuir las horas automáticamente.";
+  h+="<div class='sub'>"+(cenarioLabel?cenarioLabel+" — ":"")+subMsg+"</div>";
+  var sel=ESCOPO.sel;
+  var busca=P.busca.toLowerCase();
+  // Botões de cenário
+  var cenarios=[
+    {id:"otimista", l:"Optimista", desc:"×0.75", c:"var(--vd2)", bg:"var(--vd-bg)", bord:"var(--vd-bord)"},
+    {id:"realista", l:"Realista", desc:"×1.00", c:"var(--az2)", bg:"var(--az-bg)", bord:"var(--bord2)"},
+    {id:"pessimista", l:"Pesimista", desc:"×1.40", c:"var(--am2)", bg:"var(--am-bg)", bord:"var(--am-bord)"}
+  ];
+  h+="<div style='display:flex;gap:10px;margin-bottom:16px;align-items:stretch'>";
+  for(var sci=0;sci<cenarios.length;sci++){
+    var sc=cenarios[sci];
+    var isOn=P.cenario===sc.id;
+    h+="<button onclick='aplicarCenario(\"" + sc.id + "\")' style='flex:1;padding:12px 10px;border-radius:10px;border:2px solid "+(isOn?sc.bord:"var(--bord)")+";background:"+(isOn?sc.bg:"var(--bg3)")+";cursor:pointer;text-align:center'>";
+    h+="<div style='font-size:12px;font-weight:700;color:"+(isOn?sc.c:"var(--tx3)")+";margin-bottom:3px'>"+sc.l+"</div>";
+    h+="<div style='font-size:10px;color:"+(isOn?sc.c:"var(--tx3)")+";opacity:.8'>"+sc.desc+" de las horas base</div>";
+    h+="</button>";
+  }
+  h+="</div>";
+  var filtHtml="";
+  var filtList=["Todas"].concat(DISCS);
+  for(var fi=0;fi<filtList.length;fi++){
+    var fd=filtList[fi];
+    filtHtml+="<div class='filtro"+(P.filt===fd?" on":"")+"' data-f='"+fd+"' onclick='setFilt(this.dataset.f)'>"+(fd==="Todas"?"Todas":fd)+"</div>";
+  }
+  var tbody="";
+  for(var di=0;di<DISCS.length;di++){
+    var disc=DISCS[di];
+    if(P.filt!=="Todas"&&disc!==P.filt) continue;
+    var items=[];
+    for(var ei=0;ei<E.length;ei++){
+      if(E[ei].d!==disc||!sel[E[ei].c]) continue;
+      if(busca&&E[ei].n.toLowerCase().indexOf(busca)<0&&E[ei].c.toLowerCase().indexOf(busca)<0) continue;
+      items.push(E[ei]);
+    }
+    if(!items.length) continue;
+    tbody+="<tr class='tr-disc'><td colspan='"+(4+CATS_ALL.length)+"'>"+disc+"</td></tr>";
+    for(var ii=0;ii<items.length;ii++){
+      var e2=items[ii];
+      var nv=sel[e2.c];
+      var nvIdx=NVS.indexOf(nv);
+      var accLines=[];
+      for(var ai=0;ai<=nvIdx;ai++){
+        var ct=(CONT[e2.c]&&CONT[e2.c][NVS[ai]])||"";
+        if(ct&&ct!=="—") accLines.push(ct);
+      }
+      var ctHtml=accLines.length?accLines.join("<br>"):"<span style='opacity:.3'>—</span>";
+      var hCod=P.hCat[e2.c]||{};
+      var hTot=0; for(var cc in hCod) hTot+=hCod[cc];
+      var inf2=INFO[e2.c]||{o:[]};
+      var conf2=P.infConf[e2.c]||{};
+      var confObr2=0; for(var k2 in conf2){if(k2.startsWith("o_")&&conf2[k2]) confObr2++;}
+      var prontPct=inf2.o.length>0?Math.round(confObr2/inf2.o.length*100):100;
+      var prontColor=prontPct===100?"var(--vd2)":prontPct>50?"var(--am2)":"var(--vm2)";
+      tbody+="<tr class='tr-e'>";
+      tbody+="<td style='padding:8px;font-size:10px;color:var(--tx3);font-weight:600;width:80px;vertical-align:top'>"+e2.c+"</td>";
+      tbody+="<td style='padding:8px;font-size:12px;color:var(--tx2);width:155px;vertical-align:top;cursor:pointer' data-c='"+e2.c+"' onclick='openDrw(this.dataset.c)'>"+e2.n
+        +"<br><span style='font-size:10px;color:"+prontColor+"'>"+prontPct+"% listo</span>"
+        +(hTot>0?"<br><span style='font-size:10px;color:var(--px2);font-weight:600'>"+hTot+"h</span>":"")+"</td>";
+      tbody+="<td style='padding:6px 8px;font-size:11px;color:var(--tx2);line-height:1.4;background:var(--vd-bg);border-left:3px solid var(--vd2);vertical-align:top'>"
+        +"<div style='font-size:9px;font-weight:700;color:var(--vd2);margin-bottom:3px'>NIV. "+nv+"</div>"+ctHtml+"</td>";
+      // Técnicas
+      for(var ci=0;ci<CATS_TEC.length;ci++){
+        var cat=CATS_TEC[ci];
+        var val=hCod[cat]||"";
+        tbody+="<td style='padding:4px;text-align:center;vertical-align:middle;border-left:1px solid var(--bord)'>";
+        tbody+="<input type='number' min='0' value='"+val+"' placeholder='0' class='h-inp' data-c='"+e2.c+"' data-cat='"+cat+"' oninput='setCat(this)'/></td>";
+      }
+      // Gestión
+      for(var ci2=0;ci2<CATS_GEST.length;ci2++){
+        var cat2=CATS_GEST[ci2];
+        var val2=hCod[cat2]||"";
+        tbody+="<td style='padding:4px;text-align:center;vertical-align:middle;border-left:1px solid var(--bord2);background:rgba(167,139,250,.04)'>";
+        tbody+="<input type='number' min='0' value='"+val2+"' placeholder='0' style='width:52px;background:var(--bg);border:1px solid var(--bord);border-radius:5px;padding:4px 5px;color:var(--px2);font-size:12px;text-align:center' data-c='"+e2.c+"' data-cat='"+cat2+"' oninput='setCat(this)'/></td>";
+      }
+      var htotColor=hTot>0?"var(--px2)":"var(--tx3)";
+      var htotVal=hTot>0?hTot+"h":"\u2014";
+      tbody+="<td id='htot-"+e2.c+"' style=\"text-align:center;padding:6px;border-left:1px solid var(--bord);font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:"+htotColor+"\">"+ htotVal+"</td>";
+      tbody+="</tr>";
+    }
+  }
+  h+="<input class='search' placeholder='Buscar...' value='"+P.busca+"' oninput='setBusca(this.value)'/>";
+  h+="<div class='filtros'>"+filtHtml+"</div>";
+    h+="<div class='thead-fixed'><table style='table-layout:fixed'>";
+var thTec=""; for(var ti=0;ti<CATS_TEC.length;ti++) thTec+="<th style='text-align:center;width:58px;color:var(--az2);border-left:1px solid var(--bord)'>"+CATS_TEC[ti]+"</th>";
+  var thGest=""; for(var gi=0;gi<CATS_GEST.length;gi++) thGest+="<th style='text-align:center;width:60px;color:var(--px2);border-left:1px solid var(--bord2);background:rgba(167,139,250,.06)'>"+CATS_GEST[gi]+"</th>";
+  h+="<thead>";
+  h+="<tr><th colspan='3'></th>";
+  h+="<th colspan='"+CATS_TEC.length+"' style='text-align:center;color:var(--az2);font-size:10px;border-left:1px solid var(--bord);border-bottom:1px solid var(--bord)'>TÉCNICO</th>";
+  h+="<th colspan='"+CATS_GEST.length+"' style='text-align:center;color:var(--px2);font-size:10px;border-left:1px solid var(--bord2);background:rgba(167,139,250,.06);border-bottom:1px solid var(--bord)'>GESTIÓN</th>";
+  h+="<th style='border-bottom:1px solid var(--bord)'></th></tr>";
+  h+="<tr>";
+  h+="<th style='text-align:left;width:80px'>Cód.</th>";
+  h+="<th style='text-align:left;width:155px'>Entregable</th>";
+  h+="<th style='text-align:left'>Contenido</th>";
+  h+=thTec+thGest;
+  h+="<th style='text-align:center;width:80px;color:var(--px2)'>Total h</th>";
+  h+="</tr></thead></table></div>";
+  h+="<div class='tbody-scroll'><table style='table-layout:fixed'>";
+  tbody+=totCatRow;
+  h+="<tbody>"+tbody+"</tbody></table></div>";
+  // Linha de totais por categoria
+  var totCatRow="";
+  totCatRow+="<tr style='background:var(--bg3);font-weight:700;border-top:2px solid var(--bord2)'>";
+  totCatRow+="<td colspan='3' style='padding:8px 10px;font-size:11px;color:var(--tx2);font-weight:600'>TOTAIS POR CATEGORIA</td>";
+  for(var tci=0;tci<CATS_TEC.length;tci++){
+    var cat=CATS_TEC[tci]; var tot=0;
+    for(var cod in P.hCat){tot+=(P.hCat[cod][cat]||0);}
+    totCatRow+="<td style='padding:8px 4px;text-align:center;font-family:Syne,sans-serif;font-size:12px;color:var(--az2);border-left:1px solid var(--bord)'>"+(tot||"—")+"</td>";
+  }
+  for(var tgi=0;tgi<CATS_GEST.length;tgi++){
+    var catg=CATS_GEST[tgi]; var totg=0;
+    for(var cod in P.hCat){totg+=(P.hCat[cod][catg]||0);}
+    totCatRow+="<td style='padding:8px 4px;text-align:center;font-family:Syne,sans-serif;font-size:12px;color:var(--px2);border-left:1px solid var(--bord2);background:rgba(167,139,250,.06)'>"+(totg||"—")+"</td>";
+  }
+  var totAll=0; for(var cod in P.hCat){for(var c in P.hCat[cod]) totAll+=P.hCat[cod][c];}
+  totCatRow+="<td style='padding:8px 4px;text-align:center;font-family:Syne,sans-serif;font-size:13px;font-weight:800;color:var(--px2);border-left:1px solid var(--bord)'>"+totAll+"h</td>";
+  totCatRow+="</tr>";
+  // Gráfico de distribuição por categoria
+
+  h+="<div class='sumario'>";
+
+  h+="<div style='text-align:center'><div class='sum-n' style='color:var(--px2)' id='sum-tec'>"+hTec()+"h</div><div class='sum-l'>Horas técnicas</div></div>";
+  h+="<div style='text-align:center'><div class='sum-n' style='color:var(--am2)'>"+hGest()+"h</div><div class='sum-l'>Gestión (est.)</div></div>";
+  h+="<div style='text-align:center'><div class='sum-n' id='sum-tot'>"+hTotal()+"h</div><div class='sum-l'>Total estimado</div></div>";
+    h+="<div class='fnav'><button class='btn-s' onclick='goT(4)'>← Volver</button><button class='btn' onclick='goT(6)'>Resumen →</button></div>";
+  return h;
+}
+
+
+
+// ── T3b: DISTRIBUIÇÃO ACTIVIDADS ────────────────────────
+function T6(){
+  var h="<div class='titulo'>Resumen</div>";
+  h+="<div class='sub'>Consolidado de horas, distribución por categoría y disponibilidad de información</div>";
+
+  // ── Gráfico barras por categoria (técnicas + atividades) ───────────
+  h+="<div class='card'><div class='sec-l'>Distribución de horas por categoría de recurso</div>";
+  var allCats=CATS_TEC.concat(CATS_GEST);
+  var catTots={};
+  for(var ci=0;ci<allCats.length;ci++) catTots[allCats[ci]]=0;
+  // Entregables técnicos
+  for(var cod in P.hCat) for(var c in P.hCat[cod]) if(catTots[c]!==undefined) catTots[c]+=P.hCat[cod][c];
+  // Actividades
+  for(var aid in P.hAtiv) for(var c2 in P.hAtiv[aid]) if(catTots[c2]!==undefined) catTots[c2]+=P.hAtiv[aid][c2];
+  var maxCat=0; for(var c3 in catTots) if(catTots[c3]>maxCat) maxCat=catTots[c3];
+  h+="<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin-bottom:14px'>";
+  for(var ci2=0;ci2<allCats.length;ci2++){
+    var cat=allCats[ci2]; var isTec=CATS_TEC.indexOf(cat)>=0;
+    var val=catTots[cat]||0;
+    var barH=maxCat>0?Math.max(val>0?4:0,Math.round(val/maxCat*80)):0;
+    var barC=isTec?"var(--az2)":"var(--px2)";
+    var pct=hTotal()>0?Math.round(val/hTotal()*100):0;
+    h+="<div style='text-align:center;background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:10px 6px'>";
+    h+="<div style='font-size:10px;font-weight:700;color:"+barC+";margin-bottom:8px'>"+cat+"</div>";
+    h+="<div style='display:flex;align-items:flex-end;justify-content:center;height:80px;margin-bottom:6px'>";
+    h+="<div style='width:32px;background:"+barC+";border-radius:4px 4px 0 0;height:"+barH+"px;min-height:"+(val>0?"4px":"0")+"'></div></div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:15px;font-weight:700;color:var(--tx)'>"+(val>0?val+"h":"—")+"</div>";
+    h+="<div style='font-size:10px;color:var(--tx3);margin-top:2px'>"+(pct>0?pct+"%":"")+"</div></div>";
+  }
+  h+="</div></div>";
+
+  // ── Totais por bloco ───────────────────────────────────────────────
+  h+="<div class='card'><div class='sec-l'>Consolidado de horas</div>";
+  var blocks=[
+    ["Entregables técnicos", hTec(), "var(--px2)"],
+    ["Gestión", hGest(), "var(--am2)"],
+    ["Reuniões com Owner", hReunOwner(), "var(--az2)"],
+    ["Reuniões internas", hReunInt(), "var(--vd2)"],
+    ["Visitas técnicas", hVisitas(), "var(--bord2)"],
+    ["Actividades (alocadas)", hAtivTotal(), "var(--px2)"]
+  ];
+  var grandTotal=hTotal();
+  for(var bi=0;bi<blocks.length;bi++){
+    var blk=blocks[bi];
+    if(blk[1]===0) continue;
+    var pctBlk=grandTotal>0?Math.round(blk[1]/grandTotal*100):0;
+    h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bord)'>";
+    h+="<span style='font-size:13px;color:var(--tx2)'>"+blk[0]+"</span>";
+    h+="<div style='display:flex;align-items:center;gap:10px'>";
+    h+="<div style='width:80px;height:5px;background:var(--bord);border-radius:3px;overflow:hidden'>";
+    h+="<div style='height:100%;width:"+pctBlk+"%;background:"+blk[2]+";border-radius:3px'></div></div>";
+    h+="<span style='font-size:12px;color:var(--tx3);min-width:30px;text-align:right'>"+pctBlk+"%</span>";
+    h+="<span style='font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:"+blk[2]+";min-width:55px;text-align:right'>"+blk[1]+"h</span>";
+    h+="</div></div>";
+  }
+  h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:2px solid var(--bord2);margin-top:4px'>";
+  h+="<span style='font-size:14px;font-weight:700;color:var(--tx)'>Total general</span>";
+  h+="<span style='font-family:Syne,sans-serif;font-size:22px;font-weight:800;color:var(--vd2)'>"+grandTotal+"h</span></div>";
+  h+="</div>";
+
+  // ── Top 10 entregáveis por horas ──────────────────────────────────
+  var entHoras=[];
+  for(var cod2 in P.hCat){
+    var ht=0; for(var cx in P.hCat[cod2]) ht+=P.hCat[cod2][cx];
+    if(ht>0){
+      var en=null; for(var ei=0;ei<E.length;ei++){if(E[ei].c===cod2){en=E[ei];break;}}
+      if(en) entHoras.push({cod:cod2,n:en.n,h:ht});
+    }
+  }
+  entHoras.sort(function(a,b){return b.h-a.h;});
+  if(entHoras.length){
+    var maxH=entHoras[0].h;
+    h+="<div class='card'><div class='sec-l'>Top "+Math.min(entHoras.length,15)+" entregáveis por horas</div>";
+    for(var ei2=0;ei2<Math.min(entHoras.length,15);ei2++){
+      var en2=entHoras[ei2];
+      var bw=Math.round(en2.h/maxH*100);
+      h+="<div style='margin-bottom:8px'>";
+      h+="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:3px'>";
+      h+="<span style='font-size:11px;color:var(--tx2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%'>"+en2.cod+" — "+en2.n+"</span>";
+      h+="<span style='font-size:11px;font-weight:700;color:var(--px2);margin-left:8px'>"+en2.h+"h</span></div>";
+      h+="<div style='height:5px;background:var(--bord);border-radius:3px;overflow:hidden'>";
+      h+="<div style='height:100%;width:"+bw+"%;background:var(--px);border-radius:3px'></div></div></div>";
+    }
+    h+="</div>";
+  }
+
+  // ── Prontidão informações ─────────────────────────────────────────
+  var totalObr=0,totalConf=0;
+  for(var cod3 in ESCOPO.sel){
+    var inf3=INFO[cod3]||{o:[]};
+    totalObr+=inf3.o.length;
+    var conf3=P.infConf[cod3]||{};
+    for(var k3 in conf3){if(k3.startsWith("o_")&&conf3[k3]) totalConf++;}
+  }
+  var prontGeral=totalObr>0?Math.round(totalConf/totalObr*100):100;
+  h+="<div class='card'><div class='sec-l'>Disponibilidad de información de entrada</div>";
+  h+="<div style='display:flex;align-items:center;gap:12px;margin-bottom:8px'>";
+  h+="<div style='flex:1;height:8px;background:var(--bord);border-radius:4px;overflow:hidden'>";
+  h+="<div style='height:100%;width:"+prontGeral+"%;background:"+(prontGeral===100?"var(--vd)":prontGeral>60?"var(--am)":"var(--vm)")+";border-radius:4px'></div></div>";
+  h+="<span style='font-family:Syne,sans-serif;font-size:20px;font-weight:700;color:"+(prontGeral===100?"var(--vd2)":prontGeral>60?"var(--am2)":"var(--vm2)")+"'>"+prontGeral+"%</span></div>";
+  h+="<div style='font-size:12px;color:var(--tx3)'>"+totalConf+"/"+totalObr+" ítems obligatorios confirmados</div>";
+  if(prontGeral<100) h+="<div style='margin-top:10px;font-size:12px;color:var(--am2);background:var(--am-bg);border:1px solid var(--am-bord);border-radius:6px;padding:8px 12px'>⚠ Verifique la información predecesora pendiente antes de finalizar.</div>";
+  h+="</div>";
+
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(5)'>← Volver</button><button class='btn btn-g' onclick='goT(7)'>Armar propuesta →</button></div>";
+  return h;
+}
+
+function T5(){
+  // Calcular totais de reuniones (igual ao T4)
+  var totRO=0;
+  for(var ri=0;ri<ESCOPO.reunioes.length;ri++){
+    var r2=ESCOPO.reunioes[ri]; if(r2.id==="r_forn") continue;
+    var nRO_t5=(FW[r2.f]&&FW[r2.f]>0)?Math.max(1,Math.round((ESCOPO.dur||16)/FW[r2.f])):1;
+    totRO+=nRO_t5*(P.reunPart[r2.id]||1)*(P.reunH[r2.id]||0);
+  }
+  if(ESCOPO.aqMode&&ESCOPO.aqMode!=="referencia"&&ESCOPO.aqReunForn&&ESCOPO.aqItens){
+    for(var fkx in ESCOPO.aqItens){
+      if(!ESCOPO.aqItens[fkx]) continue;
+      totRO+=(P.fornEquipe||1)*(P.fornHReun||0)*((ESCOPO.aqReun&&ESCOPO.aqReun[fkx])||1)*((ESCOPO.aqBids&&ESCOPO.aqBids[fkx])||1);
+    }
+  }
+  var totRI=0;
+  for(var ii2=0;ii2<REUN_INT.length;ii2++){
+    var rc2=P.reunInt[REUN_INT[ii2].id];
+    if(rc2.inc) totRI+=rc2.qtd*(rc2.part||1)*rc2.h;
+  }
+  var totalObr=0,totalConf=0;
+  for(var cod in ESCOPO.sel){
+    var inf3=INFO[cod]||{o:[]};
+    totalObr+=inf3.o.length;
+    var conf3=P.infConf[cod]||{};
+    for(var k3 in conf3){if(k3.startsWith("o_")&&conf3[k3]) totalConf++;}
+  }
+  var prontGeral=totalObr>0?Math.round(totalConf/totalObr*100):100;
+  var discMap={};
+  for(var cod2 in ESCOPO.sel){
+    var h2=(P.hCat[cod2]&&(function(c){var t=0;for(var x in P.hCat[c])t+=P.hCat[c][x];return t;})(cod2))||0;
+    var d2=(P._disc&&P._disc[cod2])||"No definida";
+    if(!discMap[d2]) discMap[d2]=0;
+    discMap[d2]+=h2;
+  }
+  var h="<div class='titulo'>Propuesta técnica y comercial</div>";
+  h+="<div class='sub'>Revise el dimensionamiento, ingrese el valor y exporte la propuesta</div>";
+  // Horas
+  h+="<div class='card'><div class='sec-l'>Resumen de horas</div>";
+  h+="<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px'>";
+  var hItems=[["Técnicas",hTec(),"var(--px2)"],["Gestión",hGest(),"var(--am2)"],["Reuniões",hReunOwner()+hReunInt(),"var(--az2)"],["Total",hTotal(),"var(--vd2)"]];
+  for(var i=0;i<hItems.length;i++){
+    h+="<div style='background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:14px;text-align:center'>";
+    h+="<div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px'>"+hItems[i][0]+"</div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:22px;font-weight:700;color:"+hItems[i][2]+"'>"+hItems[i][1]+"h</div></div>";
+  }
+  h+="</div>";
+  for(var d3 in discMap){
+    var pct3=hTec()>0?Math.round(discMap[d3]/hTec()*100):0;
+    h+="<div class='prop-row'><span style='font-size:12px;color:var(--tx2)'>"+d3+"</span>";
+    h+="<div style='display:flex;align-items:center;gap:10px'>";
+    h+="<div class='pbar'><div class='pbar-f' style='width:"+pct3+"%;background:var(--px)'></div></div>";
+    h+="<span style='font-size:12px;color:var(--px2);min-width:48px;text-align:right'>"+discMap[d3]+"h</span></div></div>";
+  }
+  h+="</div>";
+  // Gráfico de horas por categoria
+  h+="<div class='card'><div class='sec-l'>Distribución de horas por categoría de recurso</div>";
+  var catTotals={}; for(var ci=0;ci<CATS_ALL.length;ci++) catTotals[CATS_ALL[ci]]=0;
+  for(var cod in P.hCat){ for(var cat in P.hCat[cod]) if(catTotals[cat]!==undefined) catTotals[cat]+=P.hCat[cod][cat]; }
+  var hTecTotal=hTec(); var maxCat=0;
+  for(var c in catTotals) if(catTotals[c]>maxCat) maxCat=catTotals[c];
+  h+="<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px'>";
+  for(var ci2=0;ci2<CATS_ALL.length;ci2++){
+    var cat3=CATS_ALL[ci2];
+    var val3=catTotals[cat3]||0;
+    var pct3=hTecTotal>0?Math.round(val3/hTecTotal*100):0;
+    var isTec=CATS_TEC.indexOf(cat3)>=0;
+    var barColor=isTec?"var(--az2)":"var(--px2)";
+    h+="<div style='background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:12px;text-align:center'>";
+    h+="<div style='font-size:11px;font-weight:700;color:"+(isTec?"var(--az2)":"var(--px2)")+";margin-bottom:8px'>"+cat3+"</div>";
+    h+="<div style='height:80px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px'>";
+    h+="<div style='width:32px;background:"+barColor+";border-radius:4px 4px 0 0;height:"+(maxCat>0?Math.round(val3/maxCat*80):0)+"px;min-height:"+(val3>0?"4px":"0")+";transition:height .3s'></div></div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:var(--tx)'>"+(val3>0?val3+"h":"—")+"</div>";
+    h+="<div style='font-size:10px;color:var(--tx3);margin-top:2px'>"+(pct3>0?pct3+"%":"")+"</div></div>";
+  }
+  h+="</div>";
+  // Horas por entregável — top 10
+  var entHoras=[]; for(var cod3 in P.hCat){var ht3=0;for(var c3 in P.hCat[cod3])ht3+=P.hCat[cod3][c3];if(ht3>0){var en3=null;for(var ei3=0;ei3<E.length;ei3++){if(E[ei3].c===cod3){en3=E[ei3];break;}}if(en3)entHoras.push({cod:cod3,n:en3.n,h:ht3,d:en3.d});}}
+  entHoras.sort(function(a,b){return b.h-a.h;});
+  if(entHoras.length){
+    var maxH=entHoras[0].h;
+    h+="<div class='sec-l' style='margin-top:4px'>Horas por entregável (top "+Math.min(entHoras.length,15)+")</div>";
+    for(var ei4=0;ei4<Math.min(entHoras.length,15);ei4++){
+      var en4=entHoras[ei4];
+      var barW=Math.round(en4.h/maxH*100);
+      h+="<div style='margin-bottom:6px'>";
+      h+="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:3px'>";
+      h+="<span style='font-size:11px;color:var(--tx2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%'>"+en4.cod+" — "+en4.n+"</span>";
+      h+="<span style='font-size:11px;font-weight:700;color:var(--px2);margin-left:8px'>"+en4.h+"h</span></div>";
+      h+="<div style='height:6px;background:var(--bord);border-radius:3px;overflow:hidden'>";
+      h+="<div style='height:100%;width:"+barW+"%;background:var(--px);border-radius:3px'></div></div></div>";
+    }
+  }
+  h+="</div>";
+  // Prontidão
+  // Gráfico de participação por categoria
+  h+="<div class='card'><div class='sec-l'>Distribución de horas por categoría</div>";
+  var catData=[];
+  for(var ci=0;ci<CATS_ALL.length;ci++){
+    var cat=CATS_ALL[ci]; var tot=0;
+    for(var cod in P.hCat) tot+=(P.hCat[cod][cat]||0);
+    if(tot>0) catData.push({cat:cat,tot:tot});
+  }
+  var hTecTot=hTec();
+  if(catData.length&&hTecTot>0){
+    var colors={RT5:"#5B97FF",RT4:"#4ade80",RT3:"#fbbf24",RT2:"#f97316",RT1:"#ef4444",GP3:"#A78BFA",GP2:"#c084fc","GP1|Plan":"#e879f9"};
+    h+="<div style='margin-bottom:14px'>";
+    // Barra empilhada
+    h+="<div style='display:flex;height:32px;border-radius:8px;overflow:hidden;margin-bottom:10px'>";
+    for(var bi=0;bi<catData.length;bi++){
+      var pct=Math.round(catData[bi].tot/hTecTot*100);
+      var col=colors[catData[bi].cat]||"#94A3B8";
+      h+="<div style='width:"+pct+"%;background:"+col+";position:relative' title='"+catData[bi].cat+": "+catData[bi].tot+"h ("+pct+"%)'>";
+      if(pct>5) h+="<span style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff'>"+pct+"%</span>";
+      h+="</div>";
+    }
+    h+="</div>";
+    // Legenda
+    h+="<div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px'>";
+    for(var li=0;li<catData.length;li++){
+      var col2=colors[catData[li].cat]||"#94A3B8";
+      var pct2=Math.round(catData[li].tot/hTecTot*100);
+      h+="<div style='display:flex;align-items:center;gap:5px'>";
+      h+="<div style='width:12px;height:12px;border-radius:3px;background:"+col2+";flex-shrink:0'></div>";
+      h+="<span style='font-size:11px;color:var(--tx2)'>"+catData[li].cat+" — "+catData[li].tot+"h ("+pct2+"%)</span></div>";
+    }
+    h+="</div></div>";
+  } else {
+    h+="<div style='font-size:12px;color:var(--tx3);padding:12px 0'>Complete las horas en la pantalla de dimensionamiento para ver la distribución.</div>";
+  }
+  // Horas por entregável (top 10)
+  var entHoras=[];
+  for(var cod in ESCOPO.sel){
+    var hc=P.hCat[cod]||{}; var htot=0; for(var c in hc) htot+=hc[c];
+    if(htot>0){
+      var en=null; for(var ei=0;ei<E.length;ei++){if(E[ei].c===cod){en=E[ei];break;}}
+      if(en) entHoras.push({cod:cod,n:en.n,d:en.d,h:htot});
+    }
+  }
+  entHoras.sort(function(a,b){return b.h-a.h;});
+  if(entHoras.length){
+    var maxH=entHoras[0].h;
+    h+="<div class='sec-l' style='margin-top:16px'>Horas por entregável</div>";
+    h+="<div style='max-height:280px;overflow-y:auto'>";
+    for(var ei2=0;ei2<entHoras.length;ei2++){
+      var pctE=Math.round(entHoras[ei2].h/maxH*100);
+      h+="<div style='display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<div style='width:80px;flex-shrink:0;font-size:10px;color:var(--tx3)'>"+ entHoras[ei2].cod+"</div>";
+      h+="<div style='flex:1;font-size:11px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>"+ entHoras[ei2].n+"</div>";
+      h+="<div style='width:120px;flex-shrink:0'>";
+      h+="<div style='height:6px;background:var(--bord);border-radius:3px;overflow:hidden;margin-bottom:2px'>";
+      h+="<div style='height:100%;width:"+pctE+"%;background:var(--px);border-radius:3px'></div></div>";
+      h+="<div style='font-size:11px;color:var(--px2);font-weight:600;text-align:right'>"+entHoras[ei2].h+"h</div></div></div>";
+    }
+    h+="</div>";
+  }
+  h+="</div>";
+  h+="<div class='card'><div class='sec-l'>Disponibilidad de información de entrada</div>";
+  h+="<div style='display:flex;align-items:center;gap:12px;margin-bottom:8px'>";
+  h+="<div style='flex:1;height:8px;background:var(--bord);border-radius:4px;overflow:hidden'>";
+  h+="<div style='height:100%;width:"+prontGeral+"%;background:"+(prontGeral===100?"var(--vd)":prontGeral>60?"var(--am)":"var(--vm)")+";border-radius:4px'></div></div>";
+  h+="<span style='font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:"+(prontGeral===100?"var(--vd2)":prontGeral>60?"var(--am2)":"var(--vm2)")+"'>"+prontGeral+"%</span></div>";
+  h+="<div style='font-size:12px;color:var(--tx3)'>"+totalConf+"/"+totalObr+" ítems obligatorios confirmados</div>";
+  if(prontGeral<100) h+="<div style='margin-top:10px;font-size:12px;color:var(--am2);background:var(--am-bg);border:1px solid var(--am-bord);border-radius:6px;padding:8px 12px'>⚠ Verifique la información predecesora pendiente con el Owner antes de iniciar.</div>";
+  h+="</div>";
+  // Valor
+  h+="<div class='card'><div class='sec-l'>Valor comercial</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px'>Ingrese el valor total incluyendo impuestos y BDI.</div>";
+  h+="<input type='text' style='background:var(--bg);border:1px solid var(--bord);border-radius:8px;padding:12px 16px;color:var(--tx);font-size:16px;font-family:Syne,sans-serif;font-weight:700;width:100%;outline:none' placeholder='R$ 0,00' value='"+P.valor+"' oninput='P.valor=this.value'/></div>";
+  // Obs
+  h+="<div class='card'><div class='sec-l'>Observaciones y premisas</div>";
+  h+="<textarea style='background:var(--bg);border:1px solid var(--bord);border-radius:8px;padding:12px 14px;color:var(--tx);font-size:13px;font-family:DM Sans,sans-serif;width:100%;min-height:90px;outline:none;resize:vertical' placeholder='Premisas, exclusiones, condicionantes...'>"+P.obs+"</textarea></div>";
+  h+="<div style='display:flex;gap:12px;justify-content:center'>";
+  h+="<button class='btn btn-g' style='font-size:14px;padding:13px 28px'>⬇ Exportar proposta (.docx)</button>";
+  h+="<button class='btn-s' onclick='goT(6)' style='padding:13px 20px'>← Revisar</button></div>";
+  // Reunión con proveedores
+  if(ESCOPO.aqMode!=="referencia"&&ESCOPO.aqReunForn){
+    if(!P.reunH["r_forn"]) P.reunH["r_forn"]=2;
+    if(!P.reunPart["r_forn"]) P.reunPart["r_forn"]=1;
+    if(!P.fornPacote) P.fornPacote={};
+    var rfP=P.reunPart["r_forn"]||1, rfH=P.reunH["r_forn"]||2;
+    totRO+=rfP*rfH;
+    var aqNomes={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+    var pacotes=[];
+    if(ESCOPO.aqItens) for(var pk in ESCOPO.aqItens){if(ESCOPO.aqItens[pk]) pacotes.push({id:pk,l:aqNomes[pk]});}
+    h+="<div style='background:var(--am-bg);border:1px solid var(--am-bord);border-radius:8px;padding:14px;margin-bottom:8px'>";
+    h+="<div style='font-size:13px;font-weight:600;color:var(--am2);margin-bottom:10px'>📋 Reunión con proveedores</div>";
+    h+="<div class='gest-row'><div style='flex:1'><div style='font-size:13px;font-weight:500'>Equipe proponente</div><div style='font-size:11px;color:var(--tx3)'>Total: "+(rfP*rfH)+"h</div></div>";
+    h+="<div style='display:flex;align-items:center;gap:8px'>";
+    h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'><span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Recursos</span>";
+    h+="<input type='number' class='gest-inp' style='width:58px' min='1' value='"+(P.reunPart["r_forn"]||1)+"' data-rid='r_forn' onchange='setRP(this)'/></div>";
+    h+="<span style='font-size:14px;color:var(--tx3)'>×</span>";
+    h+="<div style='display:flex;flex-direction:column;align-items:center;gap:2px'><span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px'>Horas</span>";
+    h+="<input type='number' class='gest-inp' style='width:58px' min='0' value='"+(P.reunH["r_forn"]||2)+"' data-rid='r_forn' onchange='setRH(this)'/></div>";
+    h+="<span style='font-size:11px;color:var(--tx3)'>/reun.</span></div></div>";
+    if(pacotes.length){
+      h+="<div style='font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 8px'>Proveedores por pacote</div>";
+      for(var pi=0;pi<pacotes.length;pi++){
+        var pac=pacotes[pi];
+        h+="<div class='gest-row'><span style='font-size:12px;color:var(--tx2)'>"+ pac.l+"</span>";
+        h+="<div style='display:flex;align-items:center;gap:6px'>";
+        h+="<input type='number' class='gest-inp' style='width:58px' min='1' value='"+(P.fornPacote[pac.id]||(ESCOPO.aqForn||3))+"' data-pid='"+ pac.id+"' onchange='setFornPacote(this)'/>";
+        h+="<span style='font-size:11px;color:var(--tx3)'>fornecedores</span></div></div>";
+      }
+    }
+    h+="</div>";
+  }
+  h+="<div style='display:flex;gap:12px;margin-top:24px;flex-wrap:wrap'>";
+  h+="<button onclick='gerarProposta()' style='flex:1;min-width:180px;background:var(--vd);color:#07090F;border:none;border-radius:10px;padding:16px;font-size:14px;font-weight:700;cursor:pointer'>📄 Gerar Proposta (PDF)</button>";
+  h+="</div>";
+  return h;
+}
+
+
+function gerarProposta(){
+  var doc=gerarHTMLProposta();
+  var w=window.open("","_blank");
+  if(!w){alert("Permita popups para gerar a proposta.");return;}
+  w.document.write(doc);
+  w.document.close();
+  setTimeout(function(){w.print();},600);
+}
+function gerarHTMLProposta(){
+  var o=ESCOPO.obj;
+  var cenarioLabel={otimista:"Optimista (×0.75)",realista:"Realista (×1.00)",pessimista:"Pesimista (×1.40)"}[P.cenario]||"—";
+  var dt=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  var CATS_ALL=CATS_TEC.concat(CATS_GEST);
+
+  var h="<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'/>";
+  h+="<title>Proposta — "+o.l+"</title>";
+  h+="<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;font-size:9.5pt;color:#111}";
+  h+="@page{size:A4 landscape;margin:14mm 12mm}@media print{.no-print{display:none}}";
+  h+=".pg{max-width:277mm;margin:0 auto;padding:14mm 12mm}";
+  h+="h1{font-size:17pt;font-weight:700;color:#0D1F3C;margin-bottom:4px}";
+  h+="h2{font-size:11pt;font-weight:700;color:#0D1F3C;border-bottom:2px solid #0D1F3C;padding-bottom:3px;margin:18px 0 8px}";
+  h+="h3{font-size:9.5pt;font-weight:700;color:#1E3A6E;margin:10px 0 3px}";
+  h+="table{width:100%;border-collapse:collapse;font-size:8pt;margin-bottom:8px}";
+  h+="th{background:#0D1F3C;color:#fff;padding:5px 6px;text-align:center;font-size:7.5pt}";
+  h+="th.left{text-align:left}td{padding:3px 6px;border-bottom:1px solid #E2E8F0}";
+  h+="td.num{text-align:center;font-family:monospace}";
+  h+="tr:nth-child(even) td{background:#F8FAFC}";
+  h+=".tr-disc td{background:#EFF6FF;font-weight:700;color:#1E3A6E;padding:5px 6px}";
+  h+=".header{border-bottom:3px solid #0D1F3C;padding-bottom:10px;margin-bottom:16px}";
+  h+=".sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}";
+  h+=".sum-box{background:#F0F4FF;border-radius:5px;padding:8px;text-align:center}";
+  h+=".sum-n{font-size:18pt;font-weight:700}";
+  h+=".sum-l{font-size:7.5pt;color:#666;margin-top:1px}";
+  h+=".footer{margin-top:20px;padding-top:8px;border-top:1px solid #E2E8F0;font-size:8pt;color:#666;text-align:center}";
+  h+="</style></head><body><div class='pg'>";
+
+  // Cabeçalho
+  h+="<div class='header'>";
+  h+="<div style='font-size:8pt;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px'>Propuesta Técnica y Comercial — StandardX</div>";
+  h+="<h1>"+o.l+"</h1>";
+  h+="<div style='font-size:9.5pt;color:#1E3A6E;margin-bottom:4px'>"+o.p+"</div>";
+  h+="<div style='font-size:8pt;color:#666'>"+dt+" &nbsp;|&nbsp; Plazo: "+(ESCOPO.dur||16)+" sem. &nbsp;|&nbsp; "+(ESCOPO.tipo==="greenfield"?"Greenfield":"Brownfield")+" &nbsp;|&nbsp; Escenario: "+cenarioLabel+"</div>";
+  h+="</div>";
+
+  // Resumen de horas
+  h+="<h2>1. Resumen de Horas</h2>";
+  h+="<div class='sum-grid'>";
+  var hItems=[["Técnicas",hTec(),"#1E3A6E"],["Gestión",hGest(),"#92400E"],["Actividades",hAtivTotal(),"#065F46"],["Total General",hTotal(),"#0D4F2E"]];
+  for(var i=0;i<hItems.length;i++){
+    h+="<div class='sum-box'><div class='sum-n' style='color:"+hItems[i][2]+"'>"+hItems[i][1]+"h</div><div class='sum-l'>"+hItems[i][0]+"</div></div>";
+  }
+  h+="</div>";
+  if(P.valor) h+="<div style='background:#FFFBEB;border:1px solid #D97706;border-radius:5px;padding:8px 12px;margin-bottom:12px'><span style='font-size:8.5pt;color:#666'>Valor proposto: </span><strong style='font-size:13pt;color:#92400E'>"+P.valor+"</strong></div>";
+
+  // Distribución por categoría
+  h+="<h2>2. Distribución de Horas por Categoría</h2>";
+  h+="<table><tr>";
+  var catTots={};
+  for(var ci=0;ci<CATS_ALL.length;ci++){
+    catTots[CATS_ALL[ci]]=0;
+    var isTec=CATS_TEC.indexOf(CATS_ALL[ci])>=0;
+    h+="<th style='background:"+(isTec?"#1E3A6E":"#4C1D95")+"'>"+CATS_ALL[ci]+"</th>";
+  }
+  h+="<th>Total</th></tr><tr>";
+  for(var cod in P.hCat) for(var c in P.hCat[cod]) if(catTots[c]!==undefined) catTots[c]+=P.hCat[cod][c];
+  for(var aid in P.hAtiv) for(var c2 in P.hAtiv[aid]) if(catTots[c2]!==undefined) catTots[c2]+=P.hAtiv[aid][c2];
+  var gtot=0;
+  for(var ci2=0;ci2<CATS_ALL.length;ci2++){var v=catTots[CATS_ALL[ci2]]||0;h+="<td class='num'>"+(v||"—")+"</td>";gtot+=v;}
+  h+="<td class='num' style='font-weight:700'>"+gtot+"h</td></tr></table>";
+
+  // Horas por entregável
+  h+="<h2>3. Horas por Entregable</h2>";
+  h+="<table><tr><th class='left' style='width:70px'>Cód.</th><th class='left'>Entregable</th>";
+  for(var ci3=0;ci3<CATS_ALL.length;ci3++){
+    var isTec2=CATS_TEC.indexOf(CATS_ALL[ci3])>=0;
+    h+="<th style='background:"+(isTec2?"#1E3A6E":"#4C1D95")+"'>"+CATS_ALL[ci3]+"</th>";
+  }
+  h+="<th>Total</th></tr>";
+  var curDisc="";
+  for(var ei=0;ei<E.length;ei++){
+    var e2=E[ei]; if(!ESCOPO.sel[e2.c]) continue;
+    if(e2.d!==curDisc){curDisc=e2.d;h+="<tr class='tr-disc'><td colspan='"+(3+CATS_ALL.length)+"'>"+curDisc+"</td></tr>";}
+    var cats=P.hCat[e2.c]||{}; var eTot=0; for(var c3 in cats) eTot+=cats[c3];
+    h+="<tr><td style='font-family:monospace;font-size:7.5pt'>"+e2.c+"</td><td>"+e2.n+"</td>";
+    for(var ci4=0;ci4<CATS_ALL.length;ci4++){var cv=cats[CATS_ALL[ci4]]||0;h+="<td class='num'>"+(cv||"—")+"</td>";}
+    h+="<td class='num' style='font-weight:700'>"+(eTot||"—")+"</td></tr>";
+  }
+  h+="</table>";
+
+  // Horas por atividade
+  var hasAtiv=false; for(var a in P.hAtiv){var t2=0;for(var c4 in P.hAtiv[a])t2+=P.hAtiv[a][c4];if(t2>0){hasAtiv=true;break;}}
+  if(hasAtiv){
+    h+="<h2>4. Horas por Actividad de Soporte</h2>";
+    h+="<table><tr><th class='left'>Atividade</th>";
+    for(var ci5=0;ci5<CATS_ALL.length;ci5++){
+      var isTec3=CATS_TEC.indexOf(CATS_ALL[ci5])>=0;
+      h+="<th style='background:"+(isTec3?"#1E3A6E":"#4C1D95")+"'>"+CATS_ALL[ci5]+"</th>";
+    }
+    h+="<th>Total</th></tr>";
+    var aLabels={gestao:"Gestión"};
+    for(var ri=0;ri<ESCOPO.reunioes.length;ri++) aLabels["reun_"+ESCOPO.reunioes[ri].id]=ESCOPO.reunioes[ri].t;
+    for(var ii=0;ii<REUN_INT.length;ii++) aLabels["rint_"+REUN_INT[ii].id]=REUN_INT[ii].t;
+    aLabels["visitas"]="Visitas técnicas";
+    for(var aid2 in P.hAtiv){
+      var acat=P.hAtiv[aid2]; var aT=0; for(var c5 in acat) aT+=acat[c5];
+      if(!aT) continue;
+      h+="<tr><td>"+(aLabels[aid2]||aid2)+"</td>";
+      for(var ci6=0;ci6<CATS_ALL.length;ci6++){var av=acat[CATS_ALL[ci6]]||0;h+="<td class='num'>"+(av||"—")+"</td>";}
+      h+="<td class='num' style='font-weight:700'>"+aT+"h</td></tr>";
+    }
+    h+="</table>";
+  }
+
+  if(P.obs) h+="<h2>5. Observaciones</h2><p style='line-height:1.7;white-space:pre-wrap'>"+P.obs+"</p>";
+
+  h+="<div class='footer'>StandardX · Proposta Técnica e Comercial · "+dt+"</div></div>";
+  h+="<div class='no-print' style='text-align:center;padding:18px;background:#f5f5f5'>";
+  h+="<button onclick='window.print()' style='background:#0D1F3C;color:#fff;border:none;padding:11px 26px;border-radius:8px;font-size:14px;cursor:pointer;margin-right:10px'>🖨️ Imprimir / Guardar PDF</button>";
+  h+="<button onclick='window.close()' style='background:#eee;border:none;padding:11px 18px;border-radius:8px;font-size:14px;cursor:pointer'>Cerrar</button></div>";
+  h+="</body></html>";
+  return h;
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+var Ts=[T0,T1,T2,T4,T3b,T3,T6,T5];
+function render(){
+  var _sc=0, _el=document.querySelector('.tbl-wrap');
+  if(_el) _sc=_el.scrollTop;
+  var sHtml="";
+  for(var i=1;i<8;i++){
+    var cls=i<P.tela?"done":i===P.tela?"cur":"";
+    var clk=i<P.tela?"onclick='goT("+i+")'":"";
+    sHtml+="<div class='stp"+(" "+cls).trim()+"' "+clk+"></div>";
+  }
+  document.getElementById("steps").innerHTML=sHtml;
+  var sc=document.getElementById("scr");
+  sc.className="scr fade";
+  sc.innerHTML=Ts[P.tela]();
+  void sc.offsetWidth;
+  if(_sc>0){var _el2=document.querySelector('.tbl-wrap');if(_el2)_el2.scrollTop=_sc;}
+}
+function setVisRealiza(v){P.visRealiza=v;render();}
+function tSoftProp(id){if(!P.softPropList)P.softPropList=[];var i=P.softPropList.indexOf(id);if(i>=0)P.softPropList.splice(i,1);else P.softPropList.push(id);render();}
+function setFornPac(el){if(!P.fornPac)P.fornPac={};P.fornPac[el.dataset.fk]=+el.value;render();}
+function setFornH(el){if(!P.fornH)P.fornH={};P.fornH[el.dataset.fk]=+el.value;render();}
+function calcRI(f){
+  var dur=ESCOPO.dur||16;
+  var w=FW[f]||0;
+  if(!w) return 1; // Por evento = 1
+  return Math.max(1,Math.round(dur/w));
+}
+
+function aplicarCenario(c){
+  P.cenario=c;
+  var rawId=ESCOPO.obj&&ESCOPO.obj.id||"fel2";
+  // Mapear id do objetivo para chave da tabela HORAS_REF
+  var felKey={fel1:"fel1",fel2:"fel2",fel3:"fel3",imp:"imp",implantacao:"imp"}[rawId]||"fel2";
+  var mult={otimista:0.75,realista:1.0,pessimista:1.4}[c]||1.0;
+  // Prefixos de disciplinas técnicas vs gestão
+  var GEST_PREFIX=["GES","PLA","INV","AQU"];
+  var CATS_TEC_LIST=["RT5","RT4","RT3","RT2","RT1"];
+  var CATS_GEST_LIST=["GP3","GP2","GP1|Plan"];
+  for(var cod in ESCOPO.sel){
+    var refAll=HORAS_REF[cod];
+    if(!refAll) continue;
+    var ref=refAll[felKey];
+    if(!ref||ref.h===0) continue; // entregável não aplicável neste objetivo
+    var totalH=Math.round(ref.h * mult);
+    if(!P.hCat[cod]) P.hCat[cod]={};
+    // Zerar todas as categorias primeiro
+    var allCats=CATS_TEC_LIST.concat(CATS_GEST_LIST);
+    for(var zc=0;zc<allCats.length;zc++) P.hCat[cod][allCats[zc]]=0;
+    // Determinar se é entregável de gestão pelo prefixo
+    var prefix=cod.substring(0,3);
+    var isGest=GEST_PREFIX.indexOf(prefix)>=0;
+    var activeCats=isGest?CATS_GEST_LIST:CATS_TEC_LIST;
+    // Pegar apenas as distribuições das categorias ativas
+    var dist=ref.d;
+    var totalPct=0;
+    for(var ai=0;ai<activeCats.length;ai++) totalPct+=(dist[activeCats[ai]]||0);
+    if(totalPct===0){
+      // Distribuir igualmente se não há percentuais definidos
+      var eq=Math.round(totalH/activeCats.length);
+      for(var ai2=0;ai2<activeCats.length;ai2++) P.hCat[cod][activeCats[ai2]]=eq;
+      P.hCat[cod][activeCats[activeCats.length-1]]=Math.max(0,totalH-eq*(activeCats.length-1));
+    } else {
+      var allocated=0;
+      for(var ai3=0;ai3<activeCats.length-1;ai3++){
+        var cat=activeCats[ai3];
+        var pct=(dist[cat]||0)/totalPct;
+        P.hCat[cod][cat]=Math.round(totalH*pct);
+        allocated+=P.hCat[cod][cat];
+      }
+      // Última categoria absorve arredondamento
+      P.hCat[cod][activeCats[activeCats.length-1]]=Math.max(0,totalH-allocated);
+    }
+  }
+  render();
+}
+
+function goT(t){P.tela=t;render();}
+function setFornPacote(el){if(!P.fornPacote)P.fornPacote={};P.fornPacote[el.dataset.pid]=+el.value;render();}
+function tSoftP(id){if(!P.softsP)P.softsP=[];var i=P.softsP.indexOf(id);if(i>=0)P.softsP.splice(i,1);else P.softsP.push(id);render();}
+function setVisRealiza(v){P.visRealiza=v;render();}
+function tVisDV(dv){var i=P.visDisciplinas.indexOf(dv);if(i>=0)P.visDisciplinas.splice(i,1);else P.visDisciplinas.push(dv);render();}
+render();
+</script>
+</body>
+</html>

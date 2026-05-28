@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>StandardX — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090F;--bg2:#0F1520;--bg3:#141E2E;
+  --bord:#1B2840;--bord2:#243352;
+  --az:#3B7BF6;--az2:#5B97FF;
+  --vd:#0FB981;--vd2:#16D98A;--vd-bg:#031a0e;--vd-bord:#084D26;
+  --am:#F5A623;--am2:#FFBA45;--am-bg:#1a0f00;--am-bord:#4A2D00;
+  --vm:#EF4444;--vm2:#FF6B6B;--vm-bg:#180404;--vm-bord:#5C1414;
+  --tx:#EEF2FF;--tx2:#94A3B8;--tx3:#475569;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px}
+body{min-height:100vh;display:flex;justify-content:center}
+.shell{width:100%;max-width:1200px;padding:24px 20px;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--bord);margin-bottom:24px}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.logo em{color:var(--az);font-style:normal}
+.tag{font-size:11px;color:var(--tx3);background:var(--bg2);border:1px solid var(--bord);border-radius:20px;padding:3px 10px}
+.steps{display:flex;gap:6px;margin-left:auto;align-items:center}
+.stp{width:8px;height:8px;border-radius:50%;background:var(--bord2);transition:all .3s}
+.stp.cur{background:var(--az);width:24px;border-radius:4px}
+.stp.done{background:var(--vd);cursor:pointer}
+.scr{flex:1}
+.titulo{font-family:'Syne',sans-serif;font-size:23px;font-weight:700;margin-bottom:5px;letter-spacing:-.3px}
+.sub{color:var(--tx2);font-size:13px;margin-bottom:22px;line-height:1.6}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--bord)}
+.btn{background:var(--az);color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s}
+.btn:hover{background:var(--az2);transform:translateY(-1px)}
+.btn:disabled{background:var(--bg3);color:var(--tx3);cursor:not-allowed;transform:none}
+.btn-g{background:var(--vd)}.btn-g:hover{background:var(--vd2)}
+.btn-s{background:transparent;color:var(--tx2);border:1px solid var(--bord);border-radius:8px;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s}
+.btn-s:hover{border-color:var(--az);color:var(--az)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.obj{background:var(--bg2);border:1.5px solid var(--bord);border-radius:12px;padding:20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.obj:hover{border-color:var(--bord2);transform:translateY(-2px)}
+.obj.sel{border-color:var(--az);background:#0A1528}
+.card{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.sec-l{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--bg3);border:1px solid var(--bord);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--tx2);cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--az);color:var(--az2)}
+.chip.on{background:#0A1528;border-color:var(--az);color:var(--az2)}
+.chip.on-g{background:var(--vd-bg);border-color:var(--vd-bord);color:var(--vd2)}
+.warn{background:var(--am-bg);border:1px solid var(--am-bord);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--am);margin-top:8px}
+.tog{width:40px;height:22px;border-radius:11px;background:var(--bord2);position:relative;transition:all .2s;cursor:pointer;flex-shrink:0}
+.tog::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:all .2s}
+.tog.on{background:var(--vd)}.tog.on::after{left:21px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--bord);border-radius:8px;padding:12px 16px}
+.calc-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+.rcard{background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:14px;margin-bottom:8px}
+.rcard.on{border-color:var(--bord2);background:var(--bg2)}
+.rcard-top{display:flex;align-items:center;gap:10px}
+.rcard-cfg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bord)}
+.sel-i{background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:7px 10px;color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;width:100%}
+.atas-tag{background:#0A1528;border:1px solid var(--bord2);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--az2);text-align:center}
+/* Tabela de entregáveis */
+.tbl-wrap{border:1px solid var(--bord);border-radius:var(--r);overflow:auto;max-height:500px}
+.tbl-wrap::-webkit-scrollbar{width:5px;height:5px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+table th{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--tx2);border-bottom:2px solid var(--bord2);white-space:nowrap}
+.th-cod{text-align:left;width:90px}
+.th-nome{text-align:left;width:200px}
+.th-nv{text-align:center;min-width:170px}
+.tr-disc td{background:var(--bg3);padding:7px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);border-top:2px solid var(--bord2)}
+.tr-e{border-bottom:1px solid var(--bord)}
+.tr-e:hover td{filter:brightness(1.08)}
+.td-cod{padding:10px 10px;font-size:10px;color:var(--tx3);font-weight:600;vertical-align:top;white-space:nowrap}
+.td-nome{padding:10px 10px;font-size:12px;color:var(--tx2);vertical-align:top;line-height:1.4;cursor:pointer}
+.td-nome:hover{color:var(--az2)}
+.td-nv{padding:8px 10px;vertical-align:top;cursor:pointer;min-width:170px;transition:filter .15s}
+.td-nv:hover{filter:brightness(1.2)}
+/* Sumário */
+.sumario{background:var(--bg2);border-top:1px solid var(--bord2);padding:10px 16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-radius:0 0 var(--r) var(--r)}
+.sum-item{text-align:center}
+.sum-n{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1}
+.sum-l{font-size:10px;color:var(--tx3);margin-top:2px}
+/* Legenda */
+.leg{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--tx2)}
+.leg-d{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+/* Busca e filtros */
+.search{background:var(--bg2);border:1px solid var(--bord);border-radius:8px;padding:9px 14px;color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:100%;margin-bottom:10px;outline:none}
+.search:focus{border-color:var(--az)}.search::placeholder{color:var(--tx3)}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtro{background:var(--bg2);border:1px solid var(--bord);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--tx3);cursor:pointer;transition:all .18s;white-space:nowrap}
+.filtro:hover,.filtro.on{background:#0A1528;border-color:var(--az);color:var(--az2)}
+/* Revisão */
+.res-r{display:flex;justify-content:space-between;align-items:center;padding:8px 16px}
+.pbar{height:4px;background:var(--bord);border-radius:2px;overflow:hidden;width:80px}
+.pbar-f{height:100%;border-radius:2px}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+/* Drawer */
+.drw-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:flex;justify-content:flex-end}
+.drw{background:var(--bg2);border-left:1px solid var(--bord);width:380px;max-width:100vw;height:100%;overflow-y:auto;padding:24px}
+.drw::-webkit-scrollbar{width:4px}
+.drw::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:2px}
+.drw-close{width:30px;height:30px;background:var(--bg3);border:1px solid var(--bord);border-radius:6px;color:var(--tx2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'DM Sans',sans-serif}
+.inf-item{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--bord)}
+.inf-item:last-child{border-bottom:none}
+.inf-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+/* Cards finais */
+.fim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:520px;margin:0 auto 28px}
+.fim-card{background:var(--bg2);border:1px solid var(--bord);border-radius:10px;padding:16px}
+input[type=number]{background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:5px 10px;color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:68px;text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--az)}
+.fade{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.login-overlay{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center}
+.login-box{background:var(--bg2);border:1px solid var(--bord);border-radius:16px;padding:40px 36px;max-width:360px;width:100%;text-align:center}
+.login-logo{font-family:Syne,sans-serif;font-size:26px;font-weight:800;color:var(--px2);margin-bottom:4px}
+.login-sub{font-size:12px;color:var(--tx3);margin-bottom:28px}
+.login-inp{width:100%;background:var(--bg3);border:1px solid var(--bord);border-radius:8px;padding:12px;color:var(--tx);font-size:15px;text-align:center;letter-spacing:3px;outline:none;margin-bottom:12px}
+.login-btn{width:100%;background:var(--px);color:#07090F;border:none;border-radius:8px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.login-err{font-size:12px;color:#F87171;min-height:18px;margin-top:4px}
+.watermark{position:fixed;bottom:10px;right:14px;font-size:10px;color:rgba(255,255,255,.1);pointer-events:none;z-index:998;font-family:Syne,sans-serif;user-select:none}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="logo">Standard<em>X</em></div>
+    <div class="tag">Owner</div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="scr fade" id="scr"></div>
+</div>
+<div class="drw-ov" id="drw-ov" style="display:none" onclick="closeDrw()">
+  <div class="drw" onclick="event.stopPropagation()" id="drw"></div>
+</div>
+<script>
+// ── DADOS (gerados automaticamente) ────────────────────────
+const E=[
+  {c:"PRO-001",d:"Proceso",n:"BFD — Block flow diagram"},
+  {c:"PRO-002",d:"Proceso",n:"PFD — Process flow diagram"},
+  {c:"PRO-003",d:"Proceso",n:"P&amp;ID — Piping &amp; instrumentation diagram"},
+  {c:"PRO-004",d:"Proceso",n:"Balance de masa y energía"},
+  {c:"PRO-005",d:"Proceso",n:"Filosofía de operación"},
+  {c:"PRO-006",d:"Proceso",n:"Lista de fluidos de processo"},
+  {c:"PRO-007",d:"Proceso",n:"Simulación de proceso"},
+  {c:"PRO-008",d:"Proceso",n:"Criterios de diseño de proceso"},
+  {c:"MEC-001",d:"Mecánica",n:"Lista de equipos"},
+  {c:"MEC-002",d:"Mecánica",n:"Datasheet de equipos"},
+  {c:"MEC-003",d:"Mecánica",n:"Especificación técnica de equipos"},
+  {c:"MEC-004",d:"Mecánica",n:"Arreglo general de equipos (layout)"},
+  {c:"MEC-005",d:"Mecánica",n:"Memoria de cálculo — sizing"},
+  {c:"MEC-006",d:"Mecánica",n:"Plan de inspección y mantenimiento"},
+  {c:"MEC-007",d:"Mecánica",n:"Requisición de materiales — equipos"},
+  {c:"TUB-001",d:"Tuberías",n:"Especificación de tuberías (pipe class)"},
+  {c:"TUB-002",d:"Tuberías",n:"Lista de líneas"},
+  {c:"TUB-003",d:"Tuberías",n:"Arreglo de tuberías (plant layout)"},
+  {c:"TUB-004",d:"Tuberías",n:"Estudio de flexibilidad"},
+  {c:"TUB-005",d:"Tuberías",n:"Especificación de válvulas y accesorios"},
+  {c:"TUB-006",d:"Tuberías",n:"Cálculo hidráulico"},
+  {c:"TUB-007",d:"Tuberías",n:"Requisición de materiales — tuberías"},
+  {c:"ELE-001",d:"Eléctrica",n:"Diagrama unifilar general"},
+  {c:"ELE-002",d:"Eléctrica",n:"Balance de carga (load list)"},
+  {c:"ELE-003",d:"Eléctrica",n:"Estudio de cortocircuito"},
+  {c:"ELE-004",d:"Eléctrica",n:"Especificación de equipos eléctricos"},
+  {c:"ELE-007",d:"Eléctrica",n:"Clasificación de áreas (hazardous area)"},
+  {c:"AUT-001",d:"Automatización / Instrumentación",n:"Filosofía de control y automatización"},
+  {c:"AUT-002",d:"Automatización / Instrumentación",n:"Lista de instrumentos (instrument index)"},
+  {c:"AUT-003",d:"Automatización / Instrumentación",n:"Datasheet de instrumentos"},
+  {c:"AUT-004",d:"Automatización / Instrumentación",n:"Arquitectura do sistema de controle"},
+  {c:"AUT-005",d:"Automatización / Instrumentación",n:"Diagramas lógicos / cause &amp; effect"},
+  {c:"AUT-007",d:"Automatización / Instrumentación",n:"SIL / análisis LOPA"},
+  {c:"EST-001",d:"Estructuras",n:"Criterios de diseño estructural"},
+  {c:"EST-002",d:"Estructuras",n:"Sondeo y estudio geotécnico"},
+  {c:"EST-003",d:"Estructuras",n:"Concepción estructural"},
+  {c:"EST-004",d:"Estructuras",n:"Fundaciones"},
+  {c:"EST-005",d:"Estructuras",n:"Estructuras metálicas / concreto"},
+  {c:"ARQ-001",d:"Arquitectura",n:"Programa arquitectónico"},
+  {c:"ARQ-002",d:"Arquitectura",n:"Planta de situación e implantación"},
+  {c:"ARQ-003",d:"Arquitectura",n:"Plantas baixas"},
+  {c:"PLA-001",d:"Planificación",n:"Cronograma do projeto"},
+  {c:"PLA-002",d:"Planificación",n:"Plan de ejecución del proyecto (PEP)"},
+  {c:"PLA-003",d:"Planificación",n:"Estrategia de contratación"},
+  {c:"PLA-005",d:"Planificación",n:"Plano de gerenciamento de riscos"},
+  {c:"PLA-006",d:"Planificación",n:"Curva S do projeto"},
+  {c:"INV-001",d:"Estimación de Inversiones",n:"Estimativa de custos do projeto"},
+  {c:"INV-002",d:"Estimación de Inversiones",n:"Breakdown do investimento (CAPEX)"},
+  {c:"INV-003",d:"Estimación de Inversiones",n:"Análisis económico (VPN / TIR / Payback)"},
+  {c:"INV-004",d:"Estimación de Inversiones",n:"Estimativa de OPEX"},
+  {c:"INV-005",d:"Estimación de Inversiones",n:"Bases de estimación"},
+  {c:"SEG-001",d:"Seguridad de Proceso",n:"Filosofía de seguridad de proceso"},
+  {c:"SEG-002",d:"Seguridad de Proceso",n:"HAZID"},
+  {c:"SEG-003",d:"Seguridad de Proceso",n:"HAZOP"},
+  {c:"SEG-004",d:"Seguridad de Proceso",n:"Estudio de dispersión y explosión"},
+  {c:"MEI-001",d:"Medio Ambiente",n:"Diagnóstico ambiental"},
+  {c:"MEI-002",d:"Medio Ambiente",n:"EIA/RIMA (cuando aplique)"},
+  {c:"GES-001",d:"Gestión de Proyectos",n:"Escopo do projeto"},
+  {c:"GES-002",d:"Gestión de Proyectos",n:"WBS"},
+  {c:"GES-003",d:"Gestión de Proyectos",n:"Matriz de responsabilidades (RACI)"},
+  {c:"AQU-001",d:"Adquisiciones",n:"Análisis técnico de propuestas de proveedores"},
+  {c:"AQU-002",d:"Adquisiciones",n:"Comparativo técnico-comercial de propuestas"},
+  {c:"AQU-003",d:"Adquisiciones",n:"Informe de equalización de propuestas"},
+  {c:"AQU-004",d:"Adquisiciones",n:"Recomendación técnica de proveedor"},
+  {c:"AQU-005",d:"Adquisiciones",n:"Seguimiento de fabricación (FAT/expediting)"},
+  {c:"AQU-006",d:"Adquisiciones",n:"Inspección técnica en fábrica (ITP)"},
+];
+const DISCS=["Proceso","Mecánica","Tuberías","Eléctrica","Automatización / Instrumentación","Estructuras","Arquitectura","Planificación","Estimación de Inversiones","Seguridad de Proceso","Medio Ambiente","Gestión de Proyectos","Adquisiciones"];
+const ST={
+  "PRO-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PRO-008":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEC-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-001":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "TUB-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-001":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ELE-007":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AUT-007":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-003":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "EST-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-001":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-002":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "ARQ-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-003":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "PLA-006":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-002":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "INV-003":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "INV-004":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "INV-005":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "SEG-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEI-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "MEI-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"Op"},
+  },
+  "GES-001":{
+    "fel1":{"A":"O","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "GES-002":{
+    "fel1":{"A":"Op","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "GES-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"O","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-001":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-002":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-003":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-004":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"Op","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"O","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-005":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+  "AQU-006":{
+    "fel1":{"A":"NA","B":"NA","C":"NA","D":"NA"},
+    "fel2":{"A":"PRED","B":"NA","C":"NA","D":"NA"},
+    "fel3":{"A":"PRED","B":"PRED","C":"Op","D":"NA"},
+    "det":{"A":"PRED","B":"PRED","C":"PRED","D":"O"},
+  },
+};
+const CONT={
+  "PRO-001":{A:"Bloques principales y flujo macro del proceso",B:"Corrientes principales identificadas entre los bloques",C:"Balance de masa simplificado por corriente",D:"Balance completo con composiciones y propiedades fisicoquímicas"},
+  "PRO-002":{A:"Equipos principales y flujo general",B:"Instrumentación primaria de control indicada",C:"Corrientes numeradas con datos de proceso",D:"Datos completos de ingeniería por corriente y equipo"},
+  "PRO-003":{A:"—",B:"Esbozo preliminar de P&ID",C:"P&ID básico con tags de equipos e instrumentos",D:"P&ID completo revisado y aprobado para construcción"},
+  "PRO-004":{A:"Estimación de orden de magnitud de los caudales",B:"Balance por área de proceso con datos principales",C:"Balance consolidado por unidad de proceso",D:"Balance completo con variaciones operacionales"},
+  "PRO-005":{A:"Concepto operacional general y modos de operación",B:"Modos de operación identificados y descritos",C:"Descripción detallada de operación por sistema",D:"Procedimientos operacionales básicos por modo de operación"},
+  "PRO-006":{A:"—",B:"Fluidos principales con propiedades básicas",C:"Propiedades fisicoquímicas principales por fluido",D:"Datasheet completo de todos los fluidos del proceso"},
+  "PRO-007":{A:"—",B:"Simulación conceptual en régimen permanente",C:"Simulación validada con casos de diseño",D:"Simulación completa con casos transitorios y variaciones"},
+  "PRO-008":{A:"Premisas generales y objetivo del proceso",B:"Parámetros de diseño por sistema",C:"Criterios completos por equipo y sistema",D:"Criterios detallados con bases de cálculo documentadas"},
+  "MEC-001":{A:"Equipos principales listados con tipo y función",B:"Capacidad y datos de proceso por equipo",C:"Tag, especificación resumida y datos de proceso",D:"Datasheet completo aprobado por el fabricante"},
+  "MEC-002":{A:"—",B:"Datasheet conceptual con datos principales",C:"Datasheet básico con condiciones de operación y diseño",D:"Datasheet completo con requisición de compra aprobada"},
+  "MEC-003":{A:"Requisitos generales de proceso y seguridad",B:"Especificación preliminar con datos principales",C:"Especificación básica con materiales y normas",D:"Especificación ejecutiva completa para adquisición"},
+  "MEC-004":{A:"Arreglo conceptual — posicionamiento relativo",B:"Dimensiones principales de los equipos indicadas",C:"Posicionamiento con cotas generales y accesos",D:"Detalle completo de instalación y mantenimiento"},
+  "MEC-005":{A:"—",B:"Sizing conceptual por método simplificado",C:"Cálculo básico de dimensionamiento según normas",D:"Cálculo detallado completo según normas aplicables"},
+  "MEC-006":{A:"—",B:"—",C:"Requisitos generales de mantenimiento por equipo",D:"Plan detallado con periodicidad y recursos"},
+  "MEC-007":{A:"—",B:"—",C:"Requisición preliminar para cotización de precio",D:"Requisición ejecutiva completa para compra"},
+  "TUB-001":{A:"Clases de tuberías identificadas por servicio",B:"Pipe class conceptual con materiales básicos",C:"Pipe class básica por clase de presión y temperatura",D:"Pipe class completa con todos los componentes"},
+  "TUB-002":{A:"—",B:"Líneas principales con servicio y diámetro estimado",C:"Lista de líneas com dados de processo e pipe class",D:"Lista completa con especificación, aislamiento y trazado"},
+  "TUB-003":{A:"Rutas principales identificadas conceptualmente",B:"Layout conceptual con ruteo de las líneas principales",C:"Layout básico con interferencias resueltas",D:"Isométricos y detalles completos de instalación"},
+  "TUB-004":{A:"—",B:"—",C:"Análisis cualitativo de las líneas críticas",D:"Análisis computacional completo (Caesar II o similar)"},
+  "TUB-005":{A:"Tipos principales de válvulas por servicio",B:"Especificación por servicio con materiales básicos",C:"Especificación básica con tag y condiciones de diseño",D:"Especificación ejecutiva completa con datasheet"},
+  "TUB-006":{A:"Estimación de pérdidas de carga por sistema",B:"Cálculo simplificado por sistema de proceso",C:"Cálculo básico de las líneas principales",D:"Cálculo detallado completo de todas las líneas"},
+  "TUB-007":{A:"—",B:"—",C:"Estimación de materiales a granel para presupuesto",D:"Requisición ejecutiva completa con MTO detallado"},
+  "ELE-001":{A:"Diagrama unifilar conceptual con tensiones principales",B:"Niveles de tensión, potencia instalada y topología",C:"Protecciones, seccionamientos y datos de cortocircuito",D:"Diagrama unifilar completo y detallado para construcción"},
+  "ELE-002":{A:"Estimación de demanda total de energía eléctrica",B:"Load list preliminar por área con factores de demanda",C:"Load list básica por centro de control (MCC)",D:"Load list completa con factor de demanda y potencia"},
+  "ELE-003":{A:"—",B:"Estimación de nivel de cortocircuito",C:"Estudio preliminar para especificación de equipos",D:"Estudio completo con coordinación y selectividad"},
+  "ELE-004":{A:"—",B:"Especificación por tipo con datos básicos",C:"Especificación básica con tag y condiciones de instalación",D:"Especificación ejecutiva completa con datasheet"},
+  "ELE-007":{A:"Áreas críticas con gases inflamables identificadas",B:"Clasificación preliminar por zona y grupo",C:"Documento de clasificación completo por zona",D:"Planos de clasificación aprobados para construcción"},
+  "AUT-001":{A:"Concepto general de automatización y nivel definido",B:"Filosofia de controle por sistema de processo",C:"Filosofía detallada con estrategias de control",D:"Filosofía ejecutiva completa con lógicas de control"},
+  "AUT-002":{A:"Estimación de cantidad de instrumentos por tipo",B:"Lista preliminar con tag y función",C:"Lista básica con tag, función y condiciones de proceso",D:"Lista completa con especificación técnica"},
+  "AUT-003":{A:"—",B:"Datasheet conceitual por tipo de instrumento",C:"Datasheet básico con condiciones de proceso",D:"Datasheet completo aprovado para compra"},
+  "AUT-004":{A:"Concepto de plataforma de control definido",B:"Arquitectura conceitual (DCS / SCADA / CLP)",C:"Arquitectura básica com hardware e quantidade de I/O",D:"Proyecto ejecutivo completo del sistema de control"},
+  "AUT-005":{A:"—",B:"Matriz C&E preliminar con interlocks principales",C:"Matriz C&E básica con todos los interlocks",D:"Diagramas lógicos completos aprobados para construcción"},
+  "AUT-007":{A:"—",B:"Identificación de los loops que requieren SIL",C:"Determinación de los niveles SIL requeridos",D:"Verificación de SIL con proyecto detallado"},
+  "EST-001":{A:"Normas estructurales aplicables y cargas generales",B:"Criterios de diseño por tipo de estructura",C:"Criterios completos con combinaciones de carga",D:"Bases de cálculo detalladas con memoria de cálculo"},
+  "EST-002":{A:"Datos geológicos o estimación de capacidad de carga",B:"Campaña de sondeo definida",C:"Informe geotécnico básico con caracterización del suelo",D:"Informe completo con recomendaciones de fundación"},
+  "EST-003":{A:"Concepto del sistema estructural definido",B:"Predimensionamiento con secciones estimadas",C:"Anteproyecto estructural con planos generales",D:"Proyecto estructural ejecutivo completo para construcción"},
+  "EST-004":{A:"Tipo de fundación indicado preliminarmente",B:"Estimación de capacidad de carga y tipo",C:"Proyecto básico de fundaciones con dimensionamiento",D:"Proyecto ejecutivo completo de fundaciones"},
+  "EST-005":{A:"—",B:"Predimensionamiento de secciones principales",C:"Proyecto básico con planos generales",D:"Proyecto ejecutivo con detalles de montaje y fabricación"},
+  "ARQ-001":{A:"Necesidades funcionales y áreas estimadas",B:"Programa detallado con requisitos por ambiente",C:"Programa aprobado con flujograma de circulación",D:"Programa ejecutivo completo con todos los requisitos"},
+  "ARQ-002":{A:"Ubicación conceptual en el área del emprendimiento",B:"Implantación con áreas principales y accesos",C:"Planta de implantación con cotas generales y orientación",D:"Planta de implantación ejecutiva completa"},
+  "ARQ-003":{A:"—",B:"Planta baja esquemática con zonificación",C:"Planta básica con dimensiones y layout",D:"Plantas ejecutivas completas para construcción"},
+  "PLA-001":{A:"Cronograma de hitos principales (milestones)",B:"Cronograma nivel 2 por fase con duraciones",C:"Cronograma nivel 3 por disciplina con recursos",D:"Cronograma nivel 4 detallado con baseline aprobado"},
+  "PLA-002":{A:"Concepto de ejecución y estrategia general",B:"PEP preliminar con estrategia de ejecución",C:"PEP básico con organigrama y planes subsidiarios",D:"PEP completo con todos los planes de gestión"},
+  "PLA-003":{A:"Concepto make-or-buy por paquete principal",B:"Paquetes de contratación identificados",C:"Estrategia de contratación detalhada por pacote",D:"Plan de adquisiciones completo con cronograma de compras"},
+  "PLA-005":{A:"Riesgos principales del proyecto identificados",B:"Matriz de riesgos preliminar con probabilidad e impacto",C:"Plan de gestión con respuestas definidas",D:"Registro de riesgos completo actualizado"},
+  "PLA-006":{A:"Estimación de curva S basada en proyectos similares",B:"Curva S preliminar por fase del proyecto",C:"Curva S por disciplina con baseline físico",D:"Curva S detallada con baseline de costo y físico"},
+  "INV-001":{A:"Estimación de orden de magnitud ±40% (factorial)",B:"Estimación factorial ±25% con curvas de Lang / Hand",C:"Estimación de presupuesto ±15% con cuantificaciones básicas",D:"Estimación definitiva ±10% con cuantificaciones detalladas"},
+  "INV-002":{A:"CAPEX total estimado por analogía",B:"CAPEX por área de proceso o sistema",C:"CAPEX por disciplina y paquete de contratación",D:"CAPEX detallado por cuenta de control y paquete"},
+  "INV-003":{A:"Análisis de viabilidad macro con indicadores estimados",B:"Análisis económico preliminar con VPN, TIR y Payback",C:"Análisis económico básico con sensibilidades principales",D:"Análisis económico completo con múltiples escenarios"},
+  "INV-004":{A:"OPEX estimado por analogía con plantas similares",B:"OPEX por categoría (utilidades, mano de obra, mantenimiento)",C:"OPEX básico por sistema con memoria de cálculo",D:"OPEX detallado con memoria de cálculo completa"},
+  "INV-005":{A:"Premisas generales y metodología de estimación",B:"Bases de estimación preliminares com índices utilizados",C:"Bases de estimación básicas com dados de referencia",D:"Documento completo de bases de estimación aprobado"},
+  "SEG-001":{A:"Concepto general de seguridad y normas aplicables",B:"Filosofía preliminar de PSM con requisitos principales",C:"Filosofía básica por sistema con criterios de diseño",D:"Filosofía ejecutiva completa con todos los programas PSM"},
+  "SEG-002":{A:"—",B:"HAZID conceptual con escenarios de peligro identificados",C:"HAZID completo por área con recomendaciones",D:"HAZID detallado con todas las acciones implementadas"},
+  "SEG-003":{A:"—",B:"—",C:"HAZOP preliminar de los nodos críticos del proceso",D:"HAZOP completo con planillas aprobadas y acciones cerradas"},
+  "SEG-004":{A:"—",B:"Estudio cualitativo de dispersión y explosión",C:"Estudio cuantitativo simplificado de los escenarios críticos",D:"Modelado completo con QRA/FERA aprobado"},
+  "MEI-001":{A:"Identificación de pasivos ambientales potenciales",B:"Diagnóstico ambiental preliminar con datos secundarios",C:"Diagnóstico básico completo con datos primarios",D:"Diagnóstico ejecutivo con estudios de campo detallados"},
+  "MEI-002":{A:"Necesidad de EIA/RIMA identificada",B:"Alcance del EIA definido con términos de referencia",C:"EIA en elaboración con estudios complementarios",D:"EIA/RIMA completo presentado ante el organismo ambiental"},
+  "GES-001":{A:"Alcance conceptual con objetivo y premisas",B:"Alcance preliminar con exclusiones y restricciones",C:"Alcance básico aprobado con WBS de alto nivel",D:"Alcance ejecutivo completo con WBS detallada"},
+  "GES-002":{A:"WBS con 2 niveles (fase y área)",B:"WBS con 3 niveles (fase, área y disciplina)",C:"WBS con 4 niveles por disciplina y paquete",D:"WBS completa con diccionario de paquetes de trabajo"},
+  "GES-003":{A:"—",B:"RACI por fase y disciplina con responsables",C:"RACI básico completo por entregable y función",D:"RACI detallado por entregable con matriz de aprobación"},
+  "AQU-001":{A:"—",B:"Análisis técnico conceptual de las alternativas",C:"Análisis técnico completo con matriz de criterios",D:"Análisis completo con recomendación documentada"},
+  "AQU-002":{A:"—",B:"Comparativo conceptual con criterios básicos",C:"Comparativo técnico-comercial con equalización de alcance",D:"Comparativo completo equalizado para toma de decisión"},
+  "AQU-003":{A:"—",B:"Equalización conceptual con premisas básicas",C:"Equalización técnica con alcance y condiciones alineados",D:"Informe completo de equalización aprobado"},
+  "AQU-004":{A:"—",B:"Recomendación preliminar con justificativa técnica",C:"Recomendación técnica fundamentada con análisis de riesgo",D:"Recomendación técnica completa aprobada para contratación"},
+  "AQU-005":{A:"—",B:"—",C:"Seguimiento básico de hitos de fabricación",D:"Expediting completo con informes periódicos y FAT"},
+  "AQU-006":{A:"—",B:"—",C:"Inspección básica en puntos de hold del ITP",D:"Inspección completa según ITP aprobado con informe final"},
+};
+const INFO={
+  "PRO-001":{o:["Definición del concepto y objetivo del proceso","Capacidad de producción y throughput esperado","Materias primas y productos principales","Restricciones y premisas del proceso"],r:["Estudios de viabilidad económica","Dados de processos similares existentes"]},
+  "PRO-002":{o:["BFD aprobado con flujo macro definido","Capacidad nominal y turndown ratio","Condiciones operacionales principales (T, P, caudal)","Criterios de diseño de proceso"],r:["Datos de simulación conceptual","Propiedades de los fluidos principales"]},
+  "PRO-003":{o:["PFD aprobado con corrientes numeradas","Balance de masa y energía por sistema","Filosofía de control y automatización","Lista de fluidos con propiedades fisicoquímicas"],r:["Resultados de simulación de proceso","Normas aplicables (ISA, IEC 61511)"]},
+  "PRO-004":{o:["PFD con corrientes y equipos identificados","Composición de las corrientes de alimentación","Condiciones operacionales por sistema","Capacidad nominal de diseño"],r:["Datos cinéticos y termodinámicos","Variaciones operacionales previstas"]},
+  "PRO-005":{o:["Conceito e objetivo do processo definido","Modos de operación previstos","Requisitos de seguridad operacional"],r:["Experiencia operacional en plantas similares"]},
+  "PRO-006":{o:["PFD con todas las corrientes identificadas","Balance de masa con composición por corriente","Datos fisicoquímicos de los componentes"],r:["Resultados de simulación de proceso"]},
+  "PRO-007":{o:["PFD aprobado","Composición y condiciones de las corrientes","Datos termodinámicos y cinéticos"],r:["Licencias de paquetes de simulación (Aspen, HYSYS)"]},
+  "PRO-008":{o:["Objetivo e capacidade do processo","Datos del sitio del proyecto","Normas y códigos aplicables"],r:["Datos históricos de plantas similares"]},
+  "MEC-001":{o:["PFD con todos los equipos identificados","Balance de masa y energía por equipamento","Capacidad nominal de diseño"],r:["Dados de simulação de processo"]},
+  "MEC-002":{o:["Lista de equipos aprovada","Condiciones de operación y diseño","Lista de fluidos com propriedades","Normas de projeto (ASME, API)"],r:["Datos de equipos similares en operación"]},
+  "MEC-003":{o:["Datasheets aprovados","Normas técnicas aplicables (ASME, API, NR-13)","Requisitos de material"],r:["Memoria de cálculo de sizing"]},
+  "MEC-004":{o:["Lista de equipos com dimensões e pesos","Planta de situación e implantación","Requisitos de acceso para operación y mantenimiento","Clasificación de áreas"],r:["Concepto estructural preliminar"]},
+  "MEC-005":{o:["Lista de equipos com dados de processo","Balance de masa y energía","Normas de dimensionamento"],r:["Catálogos y curvas de proveedores"]},
+  "MEC-006":{o:["Especificaciones técnicas de los equipos","Normas de inspección (API 510, 570, 653, NR-13)"],r:["Historial de mantenimiento de equipos similares"]},
+  "MEC-007":{o:["Especificación técnica aprobada","Datasheet completo","Plazo de entrega requerido"],r:["Lista de fornecedores aprovados"]},
+  "TUB-001":{o:["Lista de fluidos con presión, temperatura y composición","Criterios de diseño de proceso","Normas aplicables (ASME B31.3)"],r:["Datos de corrosión de los fluidos"]},
+  "TUB-002":{o:["P&ID aprobado con todas las líneas","Pipe class definida por servicio","Condiciones operacionales y de diseño por línea"],r:["Layout de equipos aprobado"]},
+  "TUB-003":{o:["Layout de equipos aprobado con cotas","Lista de líneas completa","Concepción estructural com posições de suportes"],r:["Estudio de flexibilidad preliminar"]},
+  "TUB-004":{o:["Arreglo de tuberías con ruteo definido","Temperaturas de operación y diseño","Cargas admisibles en las boquillas de los equipos"],r:["Datos de vibración y cargas dinámicas"]},
+  "TUB-005":{o:["Pipe class por serviço","P&ID con tipos de válvulas identificados","Lista de fluidos com propriedades"],r:["Requisitos de actuación (manual, eléctrica, neumática)"]},
+  "TUB-006":{o:["Lista de líneas com diâmetros e comprimentos","Balance de masa con caudales por línea","Curvas características de bombas y compresores"],r:["Coeficientes de pérdida de carga de válvulas"]},
+  "TUB-007":{o:["Arreglo de tuberías aprobado","Especificación de válvulas aprobada","MTO extraído del modelo"],r:["Lista de fornecedores aprovados"]},
+  "ELE-001":{o:["Lista de equipos com potências instaladas","Datos de la empresa distribuidora de energía","Normas aplicables (NBR 14039, IEC 61936)"],r:["Requisitos de confiabilidad y redundancia"]},
+  "ELE-002":{o:["Lista de equipos com potências elétricas","Lista de instrumentos com consumos","Factores de demanda y servicio"],r:["Proyección de expansión futura"]},
+  "ELE-003":{o:["Diagrama unifilar aprobado","Impedancias de transformadores y generadores","Datos de la distribuidora"],r:["Requisitos de selectividad y coordinación"]},
+  "ELE-004":{o:["Balance de carga aprobado","Clasificación de áreas","Estudio de cortocircuito","Normas (IEC, NBR, ATEX/IECEx)"],r:["Requisitos de eficiencia energética"]},
+  "ELE-007":{o:["P&ID con fuentes de fuga identificadas","Lista de fluidos com ponto de fulgor, LIE e LSE","Tasa de ventilación de las áreas"],r:["Datos meteorológicos locales"]},
+  "AUT-001":{o:["Conceito e objetivo do processo","Criterios de diseño de proceso","Requisitos de seguridad operacional","Nivel de automatización deseado"],r:["Normas aplicables (ISA-5.1, IEC 61511)"]},
+  "AUT-002":{o:["P&ID aprobado con todos los tags","Filosofía de control y automatización","Lista de fluidos de processo"],r:["Requisitos de comunicación (protocolos industriales)"]},
+  "AUT-003":{o:["Lista de instrumentos completa","Lista de fluidos com propriedades","Condiciones de operación por instrumento","Clasificación de áreas"],r:["Requisitos de SIL para loops críticos"]},
+  "AUT-004":{o:["Filosofía de control aprobada","Lista de instrumentos com contagem de I/O","Requisitos de redundancia"],r:["Política del cliente para plataformas (DCS, SCADA, PLC)"]},
+  "AUT-005":{o:["P&ID aprobado con interlocks","Filosofía de control con estrategias de shutdown","Estados seguros de los equipos"],r:["Requisitos de SIL para funciones de seguridad"]},
+  "AUT-007":{o:["P&ID aprobado","Diagramas de causa y efecto aprobados","Frecuencias de eventos iniciadores"],r:["Resultados completos del HAZOP"]},
+  "EST-001":{o:["Datos del sitio (viento, sismo, altitud)","Normas estructurales aplicables","Cargas de processo previstas"],r:["Datos climáticos históricos de la región"]},
+  "EST-002":{o:["Planta de situación e implantación aprobada","Normas de sondagem (NBR 6484, NBR 6502)","Profundidad estimada de fundación"],r:["Datos geológicos regionales disponibles"]},
+  "EST-003":{o:["Layout de equipos con dimensiones y pesos","Criterios de diseño estructural aprovados","Resultado del estudio geotécnico"],r:["Arreglo de tuberías preliminar"]},
+  "EST-004":{o:["Informe geotécnico completo","Concepción estructural com cargas de projeto","Pesos y dimensiones de los equipos"],r:["Datos de interferencias subterráneas"]},
+  "EST-005":{o:["Concepción estructural aprovada","Fundaciones aprovadas","Cargas de diseño completas","Normas de cálculo estructural"],r:["Requisitos de protección contra incendios"]},
+  "ARQ-001":{o:["Requisitos funcionales por ambiente","Flujos de personal y materiales","Normas de accesibilidad y seguridad (NRs, ABNT)"],r:["Política del cliente para estándares de acabado"]},
+  "ARQ-002":{o:["Levantamiento topográfico del terreno","Legislación municipal de uso y ocupación del suelo","Retiros legales obligatorios"],r:["Datos de vientos predominantes"]},
+  "ARQ-003":{o:["Programa arquitectónico aprovado","Planta de implantación aprobada","Dimensiones mínimas por ambiente"],r:["Requisitos de instalaciones edilicias"]},
+  "PLA-001":{o:["Alcance del proyecto con lista de entregables","Duraciones estimadas por disciplina","Hitos contractuales y fechas obligatorias"],r:["Lead times de equipos críticos"]},
+  "PLA-002":{o:["Alcance del proyecto aprobado","Organigrama del equipo de proyecto","Estrategia de contratación definida"],r:["Requisitos de reporte al cliente"]},
+  "PLA-003":{o:["Alcance del proyecto con WBS definida","Estimación de costos por paquete","Calendario de contrataciones requerido"],r:["Lead times críticos de adquisición"]},
+  "PLA-005":{o:["Alcance del proyecto definido","Identificación preliminar de riesgos","Lecciones aprendidas de proyectos similares"],r:["Apetito al riesgo del cliente"]},
+  "PLA-006":{o:["Cronograma físico aprobado","Estimación de costos por período","Distribución de horas por disciplina y fase"],r:["Condiciones de pago contractuales"]},
+  "INV-001":{o:["Lista de equipos com tamanho e capacidade","Bases de estimación definidas","Índices de costo de mercado actualizados"],r:["Datos de proyectos similares concluidos"]},
+  "INV-002":{o:["Estimación de costos total aprobada","WBS con cuentas de control","Estrategia de contratación com pacotes definidos"],r:["Cronograma de desembolso previsto"]},
+  "INV-003":{o:["Estimación de CAPEX aprobada","Estimación de OPEX aprobada","Tasa mínima de atractivo (TMA)"],r:["Escenarios de sensibilidad definidos"]},
+  "INV-004":{o:["Lista de equipos com consumo de utilidades","Filosofía de operación (operadores, turnos)","Datos de costo de utilidades"],r:["Historial de OPEX de plantas similares"]},
+  "INV-005":{o:["Objetivo e escopo do projeto definidos","Metodología de estimación adoptada","Datos de referencia utilizados"],r:["Premisas de tipo de cambio e inflación"]},
+  "SEG-001":{o:["Conceito e objetivo do processo","Criterios de diseño de proceso","Normas aplicables (NR-13, API RP, IEC 61511)"],r:["Datos de peligrosidad de fluidos (FISPQ/SDS)"]},
+  "SEG-002":{o:["PFD aprobado con sistemas identificados","Filosofía de seguridad de proceso","Lista de equipos e fluidos perigosos","Equipo multidisciplinario disponible"],r:["Layout preliminar de equipos"]},
+  "SEG-003":{o:["P&ID completo y aprobado","Filosofía de operación aprovada","Resultados del HAZID","Equipo multidisciplinario con facilitador certificado"],r:["Normas de HAZOP aplicables (IEC 61882)"]},
+  "SEG-004":{o:["Lista de fluidos con propiedades de dispersión","Clasificación de áreas com zonas definidas","Layout de equipos con cotas","Datos meteorológicos locales"],r:["Software de modelado (Phast, SAFETI, ALOHA)"]},
+  "MEI-001":{o:["Planta de implantación del emprendimiento","Legislación ambiental aplicable","Datos secundarios disponibles (IBGE, INPE, ANA)"],r:["Estudios ambientales anteriores en el área"]},
+  "MEI-002":{o:["Diagnóstico ambiental completo","PFD con datos de emisiones y efluentes","Términos de referencia del organismo ambiental"],r:["Estudios de impacto de proyectos similares"]},
+  "GES-001":{o:["BFD ou conceito do processo aprovado","Requisitos y expectativas del cliente","Premisas y exclusiones acordadas"],r:["Lecciones aprendidas de proyectos similares"]},
+  "GES-002":{o:["Alcance del proyecto con todos los entregables","Estrategia de ejecución y contratación definida"],r:["Templates de WBS de la empresa"]},
+  "GES-003":{o:["Alcance del proyecto aprobado","Organigrama del equipo de proyecto","Roles y responsabilidades de cada función"],r:["Requisitos contractuales de responsabilidad"]},
+  "AQU-001":{o:["Requisición de compra o especificación emitida","Propuestas técnicas recibidas","Criterios de evaluación técnica definidos"],r:["Historial de proveedores homologados"]},
+  "AQU-002":{o:["Análisis técnico de cada propuesta concluido","Propostas comerciais recebidas","Matriz de criterios definida"],r:["Condiciones de pago y plazo por proveedor"]},
+  "AQU-003":{o:["Análisis técnico y comparativo comercial realizados","Condiciones equalizadas (impuestos, flete, Incoterm)"],r:["Datos de lead time por proveedor"]},
+  "AQU-004":{o:["Informe de equalización aprobado","Criterios de selección definidos y aprobados"],r:["Historial de desempeño de los proveedores candidatos"]},
+  "AQU-005":{o:["Orden de compra emitida y aceptada","Plan de fabricación aprobado por el proveedor","ITP aprobado"],r:["Cronograma de hitos de fabricación"]},
+  "AQU-006":{o:["ITP aprobado","Procedimientos de prueba e inspección del proveedor","Certificaciones y calificaciones requeridas"],r:["Normas de inspección aplicables (API, ASME, AWS)"]},
+};
+
+// ── LOD 3D ─────────────────────────────────────────────────
+var NORMAS=[
+  {id:"abnt",l:"ABNT",desc:"Asociación Brasileña de Normas Técnicas — normas nacionales brasileñas"},
+  {id:"asme",l:"ASME / API / IEEE",desc:"Normas americanas de ingeniería mecánica, petróleo y eléctricas"},
+  {id:"iso",l:"ISO",desc:"International Organization for Standardization — normas internacionais"},
+  {id:"en",l:"EN (Europeo)",desc:"European Norm — normas europeas armonizadas"},
+  {id:"nr",l:"Normas Regulamentadoras (NR)",desc:"Normas del Ministerio de Trabajo — salud y seguridad ocupacional"}
+];
+var LODS=["LOD 100","LOD 200","LOD 300","LOD 400"];
+var LOD_CONT={
+  "LOD 100":"Modelo esquemático con posicionamiento conceptual de los principales sistemas y equipos. Geometría simplificada (bloques), sin detalle constructivo. Suficiente para estudios de layout macro y análisis de conflictos de espacio.",
+  "LOD 200":"Modelo con geometría aproximada de los sistemas principales: equipos, estructuras y tuberías representados con dimensiones estimadas y posicionamiento preliminar. Permite revisiones de layout, análisis de acceso e interferencias gruesas.",
+  "LOD 300":"Modelo con geometría precisa y posicionamiento definitivo de todos los sistemas: tuberías según P&ID, equipos con dimensiones reales, estructuras con secciones definidas. Permite extracción de cuantificaciones, clash detection y revisión de ingeniería.",
+  "LOD 400":"Modelo completo con nivel de detalle para fabricación y montaje: soportes de tuberías, detalles de conexión, especificaciones de materiales, spool drawings e información de instalación. Base para construcción y montaje en campo."
+};
+// ── CONSTANTES ─────────────────────────────────────────────
+var OBJS=[
+  {id:"fel1",l:"Estudio de Viabilidad",p:"Estimación de Inversión ±40%",ic:"🔍",nv:"A",n:26},
+  {id:"fel2",l:"Desarrollo de Alcance y Selección de Alternativas",p:"Estimación de Inversión ±25%",ic:"⚖️",nv:"B",n:46},
+  {id:"fel3",l:"Planificación de Ejecución",p:"Estimación de Inversión ±10%",ic:"📊",nv:"C",n:76},
+  {id:"det",l:"Implementación",p:"",ic:"🏗️",nv:"D",n:87}
+];
+var NVS=["A","B","C","D"];
+var NV_OBJ={fel1:"A",fel2:"B",fel3:"C",det:"D"};
+var DUR={fel1:10,fel2:16,fel3:22,det:36};
+var FW={"Semanal":1,"Quincenal":2,"Mensual":4,"Por evento":0,"Por emisión":0};
+var SOFTS=[
+  {id:"e3d",l:"E3D",v:"Aveva"},{id:"p3d",l:"Plant 3D",v:"Aveva"},{id:"pdms",l:"PDMS",v:"Aveva"},
+  {id:"rvt",l:"Revit",v:"Autodesk"},{id:"nvs",l:"Navisworks",v:"Autodesk"},{id:"op",l:"OpenPlant",v:"Bentley"}
+];
+var DV=["Proceso","Mecánica","Tuberías","Eléctrica","Automatización e Instrumentación",
+        "Estructuras","Arquitectura","Planificación","Estimación de Inversiones","Seguridad de Proceso"];
+var REUN=[
+  {id:"r1",t:"Kick-off",df:"Por evento"},
+  {id:"r2",t:"Coordinación técnica",df:"Quincenal"},
+  {id:"r3",t:"Reunión de avance",df:"Quincenal"},
+  {id:"r4",t:"Project Review",df:"Mensual",req3d:true},
+  {id:"r5",t:"Steering committee",df:"Mensual"},
+  {id:"r6",t:"Lessons Learned",df:"Por evento"}
+];
+// ── ESTADO ─────────────────────────────────────────────────
+var S={
+  tela:0,obj:null,tipo:"greenfield",
+  vis:{on:false,modo:"obrigatorio"},dur:0,
+  m3d:false,defSoft:"owner",softs:[],lod:null,
+  normas:[],
+  aqMode:"referencia",aqForn:3,aqReunForn:true,aqBids:{},aqReun:{},aqItens:{eq_princ:false,eq_aux:false,mat:false,
+    sv_terra:false,sv_infra:false,sv_civil:false,sv_mec:false,sv_elet:false},
+  reun:{},sel:{},filt:"Todas",busca:"",tab2:"ent",predDisp:{}
+};
+// Inicializar reuniones
+for(var ri=0;ri<REUN.length;ri++){
+  S.reun[REUN[ri].id]={inc:true,f:REUN[ri].df};
+}
+// ── HELPERS ────────────────────────────────────────────────
+// Retorna lista de entregáveis com status PRED no objetivo atual
+function getPredList(){
+  if(!S.obj) return [];
+  var list=[];
+  var sugNv=NV_OBJ[S.obj.id]; // nível do objetivo (ex: "B" para fel2)
+  var sugIdx=NVS.indexOf(sugNv);
+  for(var i=0;i<E.length;i++){
+    var e=E[i];
+    if(!S.sel[e.c]) continue; // apenas entregables seleccionados
+    // Predecessoras = níveis ABAIXO do objetivo que existiam antes (PRED)
+    var predConts=[];
+    for(var ni=0;ni<sugIdx;ni++){ // apenas níveis anteriores ao objetivo
+      var st=getSt(e.c,NVS[ni]);
+      if(st==="PRED"){
+        var ct=(CONT[e.c]&&CONT[e.c][NVS[ni]])||"";
+        if(ct&&ct!=="—") predConts.push({nv:NVS[ni],ct:ct});
+      }
+    }
+    if(predConts.length){
+      list.push({e:e,conts:predConts});
+    }
+  }
+  return list;
+}
+// Verifica se o entregavel está selecionado
+function ESCOPO_SEL(cod){ return !!S.sel[cod]; }
+function getSt(cod,nv){
+  if(!S.obj||!nv)return"NA";
+  var r=ST[cod];
+  return(r&&r[S.obj.id]&&r[S.obj.id][nv])||"NA";
+}
+function initSel(){
+  S.sel={};
+  if(!S.obj)return;
+  var sugNv=NV_OBJ[S.obj.id];
+  for(var i=0;i<E.length;i++){
+    var st=getSt(E[i].c,sugNv);
+    if(st==="O") S.sel[E[i].c]=sugNv; // apenas obligatorios — Op fica a critério do owner
+  }
+}
+function calcA(f){
+  var w=FW[f]||0;
+  if(!w)return(f==="Por evento")?1:0;
+  var durSem=(S.dur&&S.dur>0)?S.dur:(S.obj?DUR[S.obj.id]:16);
+  return Math.max(1,Math.round(durSem/w));
+}
+function reunInc(){
+  var r=[];
+  for(var i=0;i<REUN.length;i++){if(S.reun[REUN[i].id].inc) r.push(REUN[i]);}
+  return r;
+}
+function totAtas(){
+  var t=0;
+  for(var i=0;i<REUN.length;i++){
+    var c=S.reun[REUN[i].id];
+    if(!c.inc)continue;
+    var a=calcA(c.f);
+    t+=(typeof a==="number")?a:(a==="1"?1:0);
+  }
+  return t;
+}
+
+function toggleNv(cod,nv){
+  if(S.sel[cod]===nv) delete S.sel[cod];
+  else S.sel[cod]=nv;
+  render();
+}
+// ── DRAWER ─────────────────────────────────────────────────
+function openDrw(cod){
+  var e=null;
+  for(var i=0;i<E.length;i++){if(E[i].c===cod){e=E[i];break;}}
+  var inf=INFO[cod]||{o:[],r:[]};
+  var selNv=S.sel[cod]||null;
+  var sugNv=S.obj?NV_OBJ[S.obj.id]:null;
+  var h="";
+  h+="<button class='drw-close' onclick='closeDrw()'>✕</button>";
+  h+="<div style='margin-bottom:16px'>";
+  h+="<div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px'>"+e.d+" · "+cod+"</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4'>"+e.n+"</div>";
+  h+="<div style='font-size:12px;color:"+(selNv?"var(--vd2)":"var(--tx3)")+"'>"+(selNv?"✓ Incluído — Nivel "+selNv:"✗ Não incluído")+"</div>";
+  h+="</div>";
+  // Contenido por nível — clicável
+  h+="<div style='margin-bottom:18px'>";
+  h+="<div style='font-size:10px;font-weight:600;color:var(--az2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px'>Contenido mínimo por nivel</div>";
+  for(var ni=0;ni<NVS.length;ni++){
+    var nv=NVS[ni];
+    var stNv=getSt(cod,nv);
+    var isSel=selNv===nv;
+    var isSug=(sugNv===nv&&!selNv);
+    var bgC={O:"var(--vd-bg)",Op:"var(--am-bg)",NA:"var(--vm-bg)",PRED:"var(--bg3)"};
+    var txC={O:"var(--vd2)",Op:"var(--am2)",NA:"var(--vm2)",PRED:"var(--tx3)"};
+    // conteúdo acumulado
+    var lines=[];
+    for(var ai=0;ai<=ni;ai++){
+      var ct=(CONT[cod]&&CONT[cod][NVS[ai]])||"";
+      if(ct&&ct!=="—") lines.push({nv:NVS[ai],txt:ct});
+    }
+    var ctHtml="";
+    for(var li=0;li<lines.length;li++){
+      ctHtml+="<div style='margin-bottom:"+(li<lines.length-1?"5px":"0")+";padding-bottom:"+(li<lines.length-1?"5px":"0")+";border-bottom:"+(li<lines.length-1?"1px solid rgba(255,255,255,.06)":"none")+"'>";
+      ctHtml+="<span style='font-size:9px;opacity:.5;display:block'>Nivel "+lines[li].nv+"</span>";
+      ctHtml+="<span style='font-size:12px'>"+lines[li].txt+"</span></div>";
+    }
+    if(!ctHtml) ctHtml="<span style='opacity:.3;font-style:italic'>—</span>";
+    h+="<div style='padding:10px 12px;margin-bottom:6px;border-radius:8px;cursor:pointer;";
+    h+="background:"+(isSel?"#0d2a4a":(bgC[stNv]||"var(--bg3)"))+";";
+    h+="border:"+(isSel?"2px solid #fff":"1px solid var(--bord)")+"' ";
+    h+="onclick='toggleNv(\""+cod+"\",\""+nv+"\");openDrw(\""+cod+"\")'>";
+    h+="<div style='display:flex;align-items:center;gap:8px;margin-bottom:6px'>";
+    h+="<span style='font-size:11px;font-weight:700;color:var(--tx)'>Nivel "+nv+"</span>";
+    h+="<span style='font-size:10px;font-weight:600;color:"+(txC[stNv]||"var(--tx3)")+"'>";
+    h+=({O:"Obrigatório",Op:"Opcional",NA:"N/A",PRED:"Predecessor"}[stNv]||"N/A")+"</span>";
+    if(isSug) h+="<span style='font-size:9px;background:#1a2a1a;color:var(--vd2);padding:1px 6px;border-radius:4px'>● sugerido</span>";
+    if(isSel) h+="<span style='font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:1px 6px;border-radius:4px'>✓ selecionado</span>";
+    h+="</div>";
+    h+="<div style='font-size:11px;color:var(--tx2);line-height:1.5'>"+ctHtml+"</div></div>";
+  }
+  h+="</div>";
+  // Informações de entrada
+  if(inf.o.length){
+    h+="<div style='margin-bottom:14px'>";
+    h+="<div style='font-size:10px;font-weight:600;color:var(--vd2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px'>Información obligatoria de entrada</div>";
+    for(var oi=0;oi<inf.o.length;oi++){
+      h+="<div class='inf-item'><div class='inf-dot' style='background:var(--vd2)'></div>";
+      h+="<span style='font-size:12px;color:var(--tx2);line-height:1.5'>"+inf.o[oi]+"</span></div>";
+    }
+    h+="</div>";
+  }
+  if(inf.r&&inf.r.length){
+    h+="<div>";
+    h+="<div style='font-size:10px;font-weight:600;color:var(--am2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px'>Información recomendada</div>";
+    for(var ri2=0;ri2<inf.r.length;ri2++){
+      h+="<div class='inf-item'><div class='inf-dot' style='background:var(--am2)'></div>";
+      h+="<span style='font-size:12px;color:var(--tx3);line-height:1.5'>"+inf.r[ri2]+"</span></div>";
+    }
+    h+="</div>";
+  }
+  h+="<div style='margin-top:16px;padding-top:12px;border-top:1px solid var(--bord);font-size:11px;color:var(--tx3);text-align:center;line-height:1.6'>La información puede ser provista por el Owner, obtenida de estudios anteriores o relevada en campo.</div>";
+  document.getElementById("drw").innerHTML=h;
+  document.getElementById("drw-ov").style.display="flex";
+}
+function closeDrw(){document.getElementById("drw-ov").style.display="none";}
+// ── TELAS ──────────────────────────────────────────────────
+function T0(){
+  var h="<div class='titulo'>¿Cuál es el objetivo del proyecto?</div>";
+  h+="<div class='sub'>Seleccione el objetivo — la plataforma sugiere los entregables y el nivel de desarrollo. Todo puede ajustarse libremente.</div>";
+  h+="<div class='grid2'>";
+  for(var i=0;i<OBJS.length;i++){
+    var o=OBJS[i];
+    var sel=(S.obj&&S.obj.id===o.id)?" sel":"";
+    h+="<div class='obj"+sel+"' onclick='selObjAdv(\""+o.id+"\")'>";
+    h+="<div style='font-size:26px;margin-bottom:12px'>"+o.ic+"</div>";
+    h+="<div style='font-family:\"Syne\",sans-serif;font-size:16px;font-weight:700;margin-bottom:8px'>"+o.l+"</div>";
+    h+="<div style='font-size:12px;color:var(--tx2);background:var(--bg);padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:10px'>"+o.p+"</div>";
+    h+="<div style='font-size:11px;color:var(--tx3)'>"+o.n+" entregables sugeridos</div>";
+    h+="</div>";
+  }
+  h+="</div>";
+  return h;
+}
+function T1(){
+  var o=S.obj;
+  var h="<div class='titulo'>Configuraciones del proyecto</div>";
+  h+="<div class='sub'>Tipo de proyecto, visitas técnicas, modelado 3D, adquisiciones, reuniones y normas</div>";
+
+  // Tipo de proyecto
+  h+="<div class='card'><div class='sec-l'>Tipo de proyecto</div><div class='chips'>";
+  h+="<div class='chip"+(S.tipo==="greenfield"?" on":"")+"' onclick='S.tipo=\"greenfield\";render()'>🌱 Greenfield — nueva instalación</div>";
+  h+="<div class='chip"+(S.tipo==="brownfield"?" on":"")+"' onclick='S.tipo=\"brownfield\";render()'>🏭 Brownfield — instalación existente</div>";
+  h+="</div></div>";
+
+  // Plazo estimado del proyecto
+  var durPadrao=S.obj?DUR[S.obj.id]:16;
+  var durAtual=(S.dur&&S.dur>0)?S.dur:durPadrao;
+  h+="<div class='card'><div class='sec-l'>Plazo estimado del proyecto</div>";
+  h+="<div style='display:flex;align-items:center;gap:16px'>";
+  h+="<div style='flex:1;font-size:12px;color:var(--tx2)'>Plazo de referencia para la fase seleccionada. Ajuste según las necesidades del proyecto — se usará para estimar el número de reuniones.</div>";
+  h+="<div style='display:flex;align-items:center;gap:8px;flex-shrink:0'>";
+  h+="<input type='number' min='1' max='200' value='"+durAtual+"' ";
+  h+="style='width:70px;background:var(--bg);border:1px solid var(--bord);border-radius:8px;padding:8px;color:var(--tx);font-size:16px;font-family:Syne,sans-serif;font-weight:700;text-align:center' ";
+  h+="onchange='S.dur=+this.value;render()'/>";
+  h+="<span style='font-size:13px;color:var(--tx3)'>semanas</span></div></div>";
+  if(durAtual!==durPadrao) h+="<div style='margin-top:8px;font-size:11px;color:var(--am2)'>Predeterminado: "+durPadrao+" semanas. <span style='cursor:pointer;text-decoration:underline' onclick='S.dur=0;render()'>Restaurar</span></div>";
+  h+="</div>";
+
+  // Visitas técnicas
+  h+="<div class='card'>";
+  h+="<div style='display:flex;align-items:center;gap:10px;margin-bottom:14px'>";
+  h+="<div style='flex:1'><div style='font-size:13px;font-weight:500'>Visitas técnicas al sitio</div>";
+  h+="<div style='font-size:11px;color:var(--tx3);margin-top:2px'>El proponente definirá disciplinas y cantidad de horas</div></div>";
+  h+="<div class='tog"+(S.vis.on?" on":"")+"' onclick='S.vis.on=!S.vis.on;render()'></div></div>";
+  if(S.vis.on){
+    h+="<div style='padding-top:12px;border-top:1px solid var(--bord)'>";
+    h+="<div class='sec-l'>Aplicación</div><div class='chips' style='margin-bottom:0'>";
+    h+="<div class='chip"+(S.vis.modo==="obrigatorio"?" on":"")+"' onclick='S.vis.modo=\"obrigatorio\";render()'>Obligatorio — el proponente debe realizar</div>";
+    h+="<div class='chip"+(S.vis.modo==="opcional"?" on":"")+"' onclick='S.vis.modo=\"opcional\";render()'>Opcional — el proponente decide si realiza</div>";
+    h+="</div></div>";
+  }
+  h+="</div>";
+
+  // Modelado 3D
+  h+="<div class='card'>";
+  h+="<div style='display:flex;align-items:center;gap:10px;margin-bottom:"+(S.m3d?"14px":"0")+"'>";
+  h+="<div style='flex:1'><div style='font-size:13px;font-weight:500'>Modelado 3D</div>";
+  h+="<div style='font-size:11px;color:var(--tx3);margin-top:2px'>LOD y software — también habilita la reunión de Project Review</div></div>";
+  h+="<div class='tog"+(S.m3d?" on":"")+"' onclick='S.m3d=!S.m3d;if(!S.m3d){S.lod=null;}render()'></div></div>";
+  if(S.m3d){
+    h+="<div style='padding-top:12px;border-top:1px solid var(--bord)'>";
+    // Software: owner define ou proponente define
+    h+="<div class='sec-l'>Definición del software</div><div class='chips' style='margin-bottom:14px'>";
+    h+="<div class='chip"+(S.defSoft==="owner"?" on":"")+"' onclick='S.defSoft=\"owner\";render()'>El Owner define el software</div>";
+    h+="<div class='chip"+(S.defSoft==="proponente"?" on":"")+"' onclick='S.defSoft=\"proponente\";render()'>El proponente define el software</div>";
+    h+="</div>";
+    if(S.defSoft==="owner"){
+      h+="<div class='sec-l'>Software de modelado</div><div class='chips' style='margin-bottom:14px'>";
+      for(var si=0;si<SOFTS.length;si++){
+        var sw=SOFTS[si];
+        var swon=S.softs.indexOf(sw.id)>=0?" on":"";
+        h+="<div class='chip"+swon+"' onclick='tSoft(\""+sw.id+"\")'>";
+        h+=sw.l+"<span style='font-size:10px;color:var(--tx3);margin-left:4px'>"+sw.v+"</span></div>";
+      }
+      h+="</div>";
+      if(!S.softs.length) h+="<div class='warn' style='margin-bottom:12px'>Seleccione al menos un software.</div>";
+    } else {
+      h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px;padding:8px 12px;background:var(--bg3);border-radius:8px'>El proponente indicará el software que utilizará en la propuesta.</div>";
+    }
+    // LOD
+    h+="<div class='sec-l'>Nivel de desenvolvimento do modelo (LOD)</div>";
+    h+="<div style='border:1px solid var(--bord);border-radius:8px;overflow:hidden'>";
+    for(var li=0;li<LODS.length;li++){
+      var lv=LODS[li];
+      var isSel=(S.lod===lv);
+      var accCt="";
+      for(var ai=0;ai<=li;ai++){
+        var ct=LOD_CONT[LODS[ai]]||"";
+        if(ct){
+          var isLast=(ai===li);
+          accCt+="<div style='margin-bottom:"+(isLast?"0":"6px")+";padding-bottom:"+(isLast?"0":"6px")+";border-bottom:"+(isLast?"none":"1px solid rgba(255,255,255,.06)")+"'>";
+          accCt+="<span style='font-size:12px;opacity:1'>"+ct+"</span></div>";
+        }
+      }
+      var bg=isSel?"var(--vd-bg)":"var(--bg)";
+      var bord=isSel?"border-left:3px solid var(--vd2)":"border-left:3px solid transparent";
+      var selLbl=isSel?"<span style='font-size:10px;font-weight:700;color:var(--vd2);margin-left:8px'>✓ SELECCIONADO</span>":"";
+      h+="<div style='padding:12px 14px;cursor:pointer;background:"+bg+";"+bord+";border-bottom:"+(li<LODS.length-1?"1px solid var(--bord)":"none")+"' onclick='S.lod=\""+lv+"\";render()'>";
+      h+="<div style='display:flex;align-items:center;margin-bottom:6px'>";
+      h+="<span style='font-family:\"Syne\",sans-serif;font-size:13px;font-weight:700;color:"+(isSel?"var(--vd2)":"var(--tx)")+"'>"+lv+"</span>"+selLbl+"</div>";
+      h+="<div style='font-size:12px;color:var(--tx2);line-height:1.5'>"+accCt+"</div></div>";
+    }
+    h+="</div></div>";
+  }
+  h+="</div>";
+
+  // Adquisiciones
+  h+="<div class='card'><div class='sec-l'>Adquisiciones</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:12px'>Defina cómo el proponente deberá tratar los precios en la estimación de inversión</div>";
+  h+="<div class='chips' style='margin-bottom:"+(S.aqMode!=="referencia"?"14px":"0")+"'>";
+  h+="<div class='chip"+(S.aqMode==="referencia"?" on":"")+"' onclick='S.aqMode=\"referencia\";render()'>📊 Referencias e índices</div>";
+  h+="<div class='chip"+(S.aqMode==="mercado"?" on":"")+"' onclick='S.aqMode=\"mercado\";render()'>🏪 Ir al mercado</div>";
+  h+="<div class='chip"+(S.aqMode==="hibrido"?" on":"")+"' onclick='S.aqMode=\"hibrido\";render()'>🔀 Híbrido</div>";
+  h+="</div>";
+  if(S.aqMode==="mercado"||S.aqMode==="hibrido"){
+    h+="<div style='font-size:11px;color:var(--tx3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:600'>Seleccione qué se cotizará</div>";
+    var aqItens=[
+      {id:"eq_princ",l:"Sistemas / Equipamentos principais"},
+      {id:"eq_aux",l:"Sistemas / Equipamentos auxiliares"},
+      {id:"mat",l:"Materiales"},
+      {id:"sv_terra",l:"Serviços — Movimiento de tierras"},
+      {id:"sv_infra",l:"Serviços — Infraestructura"},
+      {id:"sv_civil",l:"Serviços — Construcción civil"},
+      {id:"sv_mec",l:"Servicios — Montaje mecánico"},
+      {id:"sv_elet",l:"Servicios — Montaje eléctrico / Automatización"}
+    ];
+    for(var ai2=0;ai2<aqItens.length;ai2++){
+      var aq=aqItens[ai2];
+      var aon=S.aqItens[aq.id];
+      if(!S.aqBids[aq.id]) S.aqBids[aq.id]=1;
+      if(!S.aqReun[aq.id]) S.aqReun[aq.id]=3;
+      var nTotReun=S.aqBids[aq.id]*(S.aqReun[aq.id]||1);
+      h+="<div style='display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<div class='tog"+(aon?" on":"")+"' style='width:32px;height:18px' onclick='S.aqItens[\""+aq.id+"\"]=!S.aqItens[\""+aq.id+"\"];render()'></div>";
+      h+="<span style='font-size:12px;color:"+(aon?"var(--tx)":"var(--tx3)")+";flex:1'>"+aq.l+"</span>";
+      if(aon){
+        h+="<div style='display:flex;align-items:center;gap:8px;flex-shrink:0'>";
+        h+="<div style='display:flex;flex-direction:column;align-items:center;gap:1px'>";
+        h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px'>Licitaciones</span>";
+        h+="<input type='number' min='1' max='10' value='"+S.aqBids[aq.id]+"' data-aid='"+aq.id+"' onchange='setAqBids(this)' style='width:46px;background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:4px;color:var(--tx);font-size:13px;font-weight:700;text-align:center'/>";
+        h+="</div>";
+        h+="<span style='font-size:12px;color:var(--tx3)'>×</span>";
+        h+="<div style='display:flex;flex-direction:column;align-items:center;gap:1px'>";
+        h+="<span style='font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px'>Proveedores</span>";
+        h+="<input type='number' min='1' max='20' value='"+S.aqReun[aq.id]+"' data-aid='"+aq.id+"' onchange='setAqReun(this)' style='width:46px;background:var(--bg);border:1px solid var(--bord);border-radius:6px;padding:4px;color:var(--tx);font-size:13px;font-weight:700;text-align:center'/>";
+        h+="</div>";
+        h+="<div style='display:flex;flex-direction:column;align-items:center;gap:1px'>";
+        h+="<span style='font-size:9px;color:var(--az2);text-transform:uppercase;letter-spacing:.4px'>Reuniões</span>";
+        h+="<span style='font-size:13px;font-weight:700;color:var(--az2);width:42px;text-align:center'>"+nTotReun+"</span>";
+        h+="</div>";
+        h+="</div>";
+      }
+      h+="</div>";
+    }
+  }
+
+  h+="</div>";
+
+  // Reuniões
+  h+="<div class='card'><div class='sec-l'>Reuniones del proyecto</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px'>Seleccione los tipos de reunión y la periodicidad. Las horas serán dimensionadas por el proponente.</div>";
+  for(var ri=0;ri<REUN.length;ri++){
+    var r=REUN[ri];
+    // Project Review só aparece se 3D ativo
+    if(r.req3d&&!S.m3d) continue;
+    var rc=S.reun[r.id];
+    if(!rc) rc={inc:r.req3d&&S.m3d,f:r.df,h:2}; if(!rc.h) rc.h=2; S.reun[r.id]=rc;
+    h+="<div class='rcard"+(rc.inc?" on":"")+"'><div class='rcard-top'>";
+    h+="<div class='tog"+(rc.inc?" on":"")+"' onclick='tR(\""+r.id+"\")'></div>";
+    h+="<div style='flex:1'>";
+    h+="<div style='font-size:13px;font-weight:500;color:"+(rc.inc?"var(--tx)":"var(--tx3)")+"'>"+r.t;
+    if(r.req3d) h+="<span style='font-size:10px;margin-left:8px;color:var(--vd2);background:var(--vd-bg);padding:2px 7px;border-radius:10px'>3D</span>";
+    h+="</div></div>";
+    if(rc.inc){
+      h+="<div style='display:flex;align-items:center;gap:8px'>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>Periodicidad:</span>";
+      h+="<select class='sel-i' style='width:auto' onchange='uR(\""+r.id+"\",\"f\",this.value)'>";
+      var freqs=["Semanal","Quincenal","Mensual","Por evento"];
+      for(var fi=0;fi<freqs.length;fi++){
+        h+="<option"+(rc.f===freqs[fi]?" selected":"")+">"+freqs[fi]+"</option>";
+      }
+      h+="</select>";
+      h+="<span style='font-size:11px;color:var(--tx3);margin-left:10px'>Horas/reun.:</span>";
+      h+="<input type='number' min='1' max='24' value='"+(rc.h||2)+"' class='gest-inp' style='width:52px' data-rid='"+r.id+"' onchange='uR(this.dataset.rid,\"h\",+this.value)'/>";
+      h+="<span style='color:var(--tx3);font-size:12px'>h</span>";
+      h+="</div>";
+    }
+    h+="</div></div>";
+  }
+  // Reunión con proveedores (aparece quando há cotação de mercado)
+  if(S.aqMode!=="referencia"){
+    if(!S.reun["r_forn"]) S.reun["r_forn"]={inc:true,f:"Por evento"};
+    var rforn=S.reun["r_forn"];
+    h+="<div class='rcard"+(rforn.inc?" on":"")+"'><div class='rcard-top'>";
+    h+="<div class='tog"+(rforn.inc?" on":"")+"'  onclick='tR(\"r_forn\")' ></div>";
+    h+="<div style='flex:1'><div style='font-size:13px;font-weight:500;color:"+(rforn.inc?"var(--tx)":"var(--tx3)")+"'>";
+    h+="Reunión con proveedores";
+    h+="<span style='font-size:10px;margin-left:8px;color:var(--am2);background:var(--am-bg);padding:2px 7px;border-radius:10px'>Adquisiciones</span></div></div>";
+    if(rforn.inc){
+      h+="<div style='display:flex;align-items:center;gap:8px'>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>Periodicidad:</span>";
+      h+="<select class='sel-i' style='width:auto' onchange='uR(\"r_forn\",\"f\",this.value)'>";
+      var freqsF=["Semanal","Quincenal","Mensual","Por evento"];
+      for(var ffi=0;ffi<freqsF.length;ffi++) h+="<option"+(rforn.f===freqsF[ffi]?" selected":"")+">"+freqsF[ffi]+"</option>";
+      h+="</select></div>";
+    }
+    h+="</div></div>";
+  }
+  h+="</div>";
+
+  // Normas y estándares
+  h+="<div class='card'><div class='sec-l'>Normas y estándares</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px'>Seleccione los conjuntos de normas que regirán los entregables del proyecto. El proponente deberá seguir las normas seleccionadas.</div>";
+  for(var ni=0;ni<NORMAS.length;ni++){
+    var nr=NORMAS[ni];
+    var nron=S.normas.indexOf(nr.id)>=0;
+    h+="<div style='display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bord)'>";
+    h+="<div class='tog"+(nron?" on":"")+"' onclick='tNorma(\""+nr.id+"\")'></div>";
+    h+="<div><div style='font-size:13px;font-weight:500;color:"+(nron?"var(--tx)":"var(--tx3)")+"'>"+nr.l+"</div>";
+    h+="<div style='font-size:11px;color:var(--tx3);margin-top:2px'>"+nr.desc+"</div></div></div>";
+  }
+
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(0)'>← Volver</button><button class='btn' onclick='goT(2)'>Definir entregables →</button></div>";
+  return h;
+}
+
+function T2(){
+  var sugNv=S.obj?NV_OBJ[S.obj.id]:"A";
+  var incCount=Object.keys(S.sel).length;
+  var busca=S.busca.toLowerCase();
+
+  // Filtros
+  var filtHtml="";
+  var filtList=["Todas"].concat(DISCS);
+  for(var fi=0;fi<filtList.length;fi++){
+    var fd=filtList[fi];
+    filtHtml+="<div class='filtro"+(S.filt===fd?" on":"")+"' onclick='S.filt=\""+fd+"\";render()'>"+(fd==="Todas"?"Todas las disciplinas":fd)+"</div>";
+  }
+
+  // Linhas da tabela
+  var tbody="";
+  var discList=[];
+  for(var di=0;di<DISCS.length;di++){
+    if(S.filt==="Todas"||DISCS[di]===S.filt) discList.push(DISCS[di]);
+  }
+  for(var di2=0;di2<discList.length;di2++){
+    var disc=discList[di2];
+    var items=[];
+    for(var ei=0;ei<E.length;ei++){
+      var e=E[ei];
+      if(e.d!==disc) continue;
+      if(busca&&e.n.toLowerCase().indexOf(busca)<0&&e.c.toLowerCase().indexOf(busca)<0) continue;
+      items.push(e);
+    }
+    if(!items.length) continue;
+    tbody+="<tr class='tr-disc'><td colspan='6'>"+disc+"</td></tr>";
+    for(var ii=0;ii<items.length;ii++){
+      var e2=items[ii];
+      var selNv=S.sel[e2.c]||null;
+      var cells="";
+      for(var ni=0;ni<NVS.length;ni++){
+        var nv=NVS[ni];
+        var stNv=getSt(e2.c,nv);
+        var isSel=(selNv===nv);
+
+        // Contenido acumulado — sem labels de nível nos níveis B,C,D
+        var accLines=[];
+        for(var ai=0;ai<=ni;ai++){
+          var ct=(CONT[e2.c]&&CONT[e2.c][NVS[ai]])||"";
+          if(ct&&ct!=="—") accLines.push({nv:NVS[ai],txt:ct,isNew:(ai===ni)});
+        }
+        var ctHtml="";
+        for(var li=0;li<accLines.length;li++){
+          var ln=accLines[li];
+          var isLast=(li===accLines.length-1);
+          ctHtml+="<div style='margin-bottom:"+(isLast?"0":"5px")+";padding-bottom:"+(isLast?"0":"5px")+";border-bottom:"+(isLast?"none":"1px solid rgba(255,255,255,.06)")+"'>";
+          // Nivel A: mostra label. Níveis B,C,D: só texto, sem label
+          if(ni===0){
+            ctHtml+="<span style='font-size:11px'>"+ln.txt+"</span>";
+          } else {
+            // sem label de nível
+            ctHtml+="<span style='font-size:11px;opacity:1'>"+ln.txt+"</span>";
+          }
+          ctHtml+="</div>";
+        }
+        if(!ctHtml) ctHtml="<span style='opacity:.2;font-style:italic'>—</span>";
+
+        // Visual: selecionado = verde vibrante + SELECIONADO
+        // Não selecionado = cor metodológica mas opaca
+        var bg,opacity,borderL,ctColor,selLabel="";
+        // Cor base pelo status metodológico
+        if(stNv==="O")         {bg="var(--vd-bg)";ctColor="var(--vd2)";borderL="3px solid var(--vd2)";}
+        else if(stNv==="Op")   {bg="var(--am-bg)";ctColor="var(--am2)";borderL="3px solid var(--am2)";}
+        else if(stNv==="NA")   {bg="var(--vm-bg)";ctColor="var(--vm2)";borderL="3px solid var(--vm2)";}
+        else if(stNv==="PRED") {bg="#070f1e";ctColor="var(--az2)";borderL="3px solid var(--az2)";}
+        else                   {bg="var(--bg3)";ctColor="var(--tx3)";borderL="1px solid var(--bord)";}
+        if(isSel){
+          // Selecionado: sempre verde independente de O ou Op
+          bg="var(--vd-bg)";
+          ctColor="var(--vd2)";
+          borderL="3px solid var(--vd2)";
+          opacity="1";
+          selLabel="<div style='font-size:9px;font-weight:700;color:var(--vd2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px'>✓ SELECCIONADO</div>";
+        } else if(stNv==="Op"){
+          // Recomendado não selecionado — amarelo com label RECOMENDADO
+          opacity="0.75";
+          selLabel="<div style='font-size:9px;font-weight:700;color:var(--am2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px'>★ RECOMENDADO</div>";
+        } else {
+          opacity="0.35";
+          borderL="1px solid transparent";
+        }
+
+        cells+="<td class='td-nv' style='background:"+bg+";border-left:"+borderL+";opacity:"+opacity+"' onclick='toggleNv(\""+e2.c+"\",\""+nv+"\")'>";
+        cells+=selLabel;
+        cells+="<div style='font-size:11px;color:"+ctColor+";line-height:1.5'>"+ctHtml+"</div></td>";
+      }
+      tbody+="<tr class='tr-e'>";
+      tbody+="<td class='td-cod'>"+e2.c+"</td>";
+      tbody+="<td class='td-nome' onclick='openDrw(\""+e2.c+"\")'>"+e2.n+"<br><span style='font-size:10px;opacity:.35'>ⓘ información</span></td>";
+      tbody+=cells+"</tr>";
+    }
+  }
+
+  // Sumário por nível
+  var nvSum="";
+  var nvColors={A:"#5b97ff",B:"#fbbf24",C:"#4ade80",D:"#c084fc"};
+  for(var ni2=0;ni2<NVS.length;ni2++){
+    var nvx=NVS[ni2];
+    var cnt=0;
+    for(var cod in S.sel){if(S.sel[cod]===nvx) cnt++;}
+    if(cnt>0) nvSum+="<div class='sum-item'><div class='sum-n' style='color:"+nvColors[nvx]+"'>"+cnt+"</div><div class='sum-l'>Nivel "+nvx+"</div></div>";
+  }
+
+  var h="<div class='titulo'>Definición de entregables y niveles</div>";
+  h+="<div class='sub'>Haga clic en una celda para seleccionar el nivel deseado. Las celdas seleccionadas se resaltan en verde. Haga clic en el nombre del entregable para ver detalles e información de entrada.</div>";
+  h+="<div style='display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap;align-items:center'>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:18px;font-weight:700;color:var(--vd2)'>"+incCount+" entregables seleccionados</div>";
+  h+="<div style='font-size:12px;color:var(--tx3)'>Objetivo: <strong style='color:var(--tx2)'>"+S.obj.l+"</strong></div>";
+  h+="<div style='margin-left:auto'><button class='btn-s' style='font-size:11px;padding:5px 14px' onclick='initSel();render()'>↺ Restaurar sugerencia</button></div></div>";
+  h+="<input class='search' placeholder='Buscar entregable o código...' value='"+S.busca+"' oninput='S.busca=this.value;render()'/>";
+  h+="<div class='filtros'>"+filtHtml+"</div>";
+  h+="<div class='tbl-wrap'><table>";
+  h+="<colgroup><col style='width:90px'/><col style='width:190px'/><col/><col/><col/><col/></colgroup>";
+  h+="<thead>";
+  h+="<tr><th colspan='2' style='border-bottom:none'></th>";
+  h+="<th colspan='4' style='text-align:center;font-size:11px;font-weight:700;color:var(--az2);letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--bord2)'>Nivel de desarrollo de los entregables</th></tr>";
+  h+="<tr>";
+  h+="<th class='th-cod'>Código</th><th class='th-nome'>Entregable</th>";
+  h+="<th class='th-nv'>A</th><th class='th-nv'>B</th><th class='th-nv'>C</th><th class='th-nv'>D</th>";
+  h+="</tr></thead><tbody>"+tbody+"</tbody></table>";
+  h+="<div class='sumario'>";
+  h+="<div class='sum-item'><div class='sum-n' style='color:var(--vd2)'>"+incCount+"</div><div class='sum-l'>Selecionados</div></div>";
+  h+=nvSum;
+  h+="<div style='margin-left:auto'><button class='btn' onclick='goT(3)'>Revisar y aprobar →</button></div>";
+  h+="</div></div>";
+  h+="<div class='fnav'><button class='btn-s' onclick='goT(1)'>← Volver</button></div>";
+  return h;
+}
+
+function TPRED(){
+  var predList=getPredList();
+  var h="<div class='titulo'>Información predecesora</div>";
+  h+="<div class='sub'>Indique qué información de fases anteriores ya está disponible para el proponente.</div>";
+  if(!predList.length){
+    h+="<div style='text-align:center;padding:40px;background:var(--bg2);border:1px solid var(--bord);border-radius:10px;color:var(--tx3)'>No se identificó información predecesora para los entregables seleccionados en este objetivo.</div>";
+  } else {
+    var totP=0,dispP=0;
+    for(var p0=0;p0<predList.length;p0++)
+      for(var c0=0;c0<predList[p0].conts.length;c0++){
+        totP++;
+        if(S.predDisp[predList[p0].e.c+"_"+predList[p0].conts[c0].nv]) dispP++;
+      }
+    // Barra de progresso
+    h+="<div style='display:flex;gap:16px;margin-bottom:12px;align-items:center'>";
+    h+="<div style='flex:1;height:5px;background:var(--bord);border-radius:3px;overflow:hidden'>";
+    h+="<div style='height:100%;width:"+Math.round(dispP/totP*100)+"%;background:"+(dispP===totP?"var(--vd)":"var(--am)")+";border-radius:3px;transition:width .3s'></div></div>";
+    h+="<span style='font-size:13px;font-weight:700;color:"+(dispP===totP?"var(--vd2)":"var(--am2)")+"'>"+dispP+"/"+totP+" disponibles</span>";
+    h+="</div>";
+    // Botões globais
+    h+="<div style='display:flex;gap:10px;margin-bottom:14px'>";
+    h+="<button onclick='setPredAll(true)' style='padding:7px 16px;border-radius:8px;border:1px solid var(--vd-bord);background:var(--vd-bg);color:var(--vd2);font-size:12px;font-weight:700;cursor:pointer'>✓ Marcar todos como disponible</button>";
+    h+="<button onclick='setPredAll(false)' style='padding:7px 16px;border-radius:8px;border:1px solid var(--vm-bord);background:var(--vm-bg);color:var(--vm2);font-size:12px;font-weight:700;cursor:pointer'>✗ Marcar todos como pendiente</button>";
+    h+="</div>";
+    // Tabela estilo entregáveis
+    var byD={};
+    for(var p1=0;p1<predList.length;p1++){
+      var d=predList[p1].e.d;
+      if(!byD[d]) byD[d]=[];
+      byD[d].push(predList[p1]);
+    }
+    var tbody="";
+    for(var disc in byD){
+      tbody+="<tr class='tr-disc'><td colspan='4'>"+disc+"</td></tr>";
+      for(var p2=0;p2<byD[disc].length;p2++){
+        var item=byD[disc][p2];
+        // Status do item
+        var allDisp=true,anySet=false;
+        for(var cx=0;cx<item.conts.length;cx++){
+          var kx=item.e.c+"_"+item.conts[cx].nv;
+          if(!S.predDisp[kx]) allDisp=false;
+          if(S.predDisp[kx]!==undefined) anySet=true;
+        }
+        var rowBg=allDisp&&anySet?"var(--vd-bg)":anySet?"var(--vm-bg)":"var(--bg2)";
+        var rowBord=allDisp&&anySet?"var(--vd2)":anySet?"var(--vm2)":"var(--bord2)";
+        var statusBadge=allDisp&&anySet
+          ?"<span class='badge' style='background:var(--vd-bg);color:var(--vd2);border:1px solid var(--vd-bord)'>✓ Disponible</span>"
+          :anySet
+          ?"<span class='badge' style='background:var(--vm-bg);color:var(--vm2);border:1px solid var(--vm-bord)'>✗ Pendente</span>"
+          :"<span class='badge' style='background:var(--bg3);color:var(--tx3);border:1px solid var(--bord)'>— No informado</span>";
+        // Contenido: juntar múltiplos com separador
+        var ctHtml="";
+        for(var c2=0;c2<item.conts.length;c2++){
+          if(c2>0) ctHtml+="<div style='height:4px'></div>";
+          ctHtml+="<div style='font-size:12px;color:var(--tx2);line-height:1.5'>"+item.conts[c2].ct+"</div>";
+        }
+        tbody+="<tr style='border-bottom:1px solid var(--bord)'>";
+        tbody+="<td style='padding:10px;font-size:10px;color:var(--tx3);font-weight:600;vertical-align:top;width:86px;border-left:3px solid "+rowBord+";background:"+rowBg+"'>"+item.e.c+"</td>";
+        tbody+="<td style='padding:10px;font-size:12px;color:var(--tx2);font-weight:500;vertical-align:top;width:180px;background:"+rowBg+"'>"+item.e.n+"</td>";
+        tbody+="<td style='padding:10px;vertical-align:top;background:"+rowBg+"'>"+ctHtml+"</td>";
+        tbody+="<td style='padding:10px;vertical-align:middle;text-align:center;width:150px;background:"+rowBg+"'>";
+        tbody+="<div style='display:flex;flex-direction:column;gap:6px;align-items:center'>";
+        tbody+=statusBadge;
+        tbody+="<div style='display:flex;gap:5px'>";
+        tbody+="<button data-cod='"+item.e.c+"' onclick='setPredByCod(this.dataset.cod,true)' style='padding:4px 10px;border-radius:5px;border:1px solid var(--vd-bord);background:"+(allDisp&&anySet?"var(--vd)":"var(--bg3)")+";color:"+(allDisp&&anySet?"#fff":"var(--vd2)")+";font-size:11px;font-weight:700;cursor:pointer'>✓</button>";
+        tbody+="<button data-cod='"+item.e.c+"' onclick='setPredByCod(this.dataset.cod,false)' style='padding:4px 10px;border-radius:5px;border:1px solid var(--vm-bord);background:"+(anySet&&!allDisp?"var(--vm)":"var(--bg3)")+";color:"+(anySet&&!allDisp?"#fff":"var(--vm2)")+";font-size:11px;font-weight:700;cursor:pointer'>✗</button>";
+        tbody+="</div></div></td></tr>";
+      }
+    }
+    h+="<div class='tbl-wrap'><table>";
+    h+="<colgroup><col style='width:86px'/><col style='width:180px'/><col/><col style='width:150px'/></colgroup>";
+    h+="<thead><tr>";
+    h+="<th class='th-cod'>Código</th><th class='th-nome'>Entregable predecessor</th>";
+    h+="<th style='text-align:left;padding:10px;font-size:11px;color:var(--tx2)'>Contenido necesario</th>";
+    h+="<th style='text-align:center;padding:10px;font-size:11px;color:var(--tx2)'>Disponibilidade</th>";
+    h+="</tr></thead><tbody>"+tbody+"</tbody></table></div>";
+  }
+  h+="<div class='fnav'>";
+  h+="<button class='btn-s' onclick='goT(2)'>← Volver</button>";
+  h+="<button class='btn' onclick='goT(4)'>Revisar y aprobar →</button>";
+  h+="</div>";
+  return h;
+}
+
+function T3(){
+  var o=S.obj;
+  var incCount=Object.keys(S.sel).length;
+  var durSem=(S.dur&&S.dur>0)?S.dur:DUR[o.id];
+
+  var h="<div class='titulo'>Revisión y aprobación del alcance</div>";
+  h+="<div class='sub'>Revise todas las configuraciones antes de aprobar y enviar a los proponentes.</div>";
+
+  // ── Grade de cards resumo ─────────────────────────────
+  h+="<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px'>";
+
+  // Objetivo
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Objetivo</div>";
+  h+="<div style='font-size:14px;font-weight:600;line-height:1.3;color:var(--tx)'>"+o.l+"</div>";
+  h+="<div style='font-size:12px;color:var(--tx3);margin-top:4px'>"+o.p+"</div>";
+  h+="</div>";
+
+  // Tipo + Plazo
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Projeto</div>";
+  h+="<div style='font-size:14px;font-weight:600;color:"+(S.tipo==="greenfield"?"var(--vd2)":"var(--am2)")+"'>"+(S.tipo==="greenfield"?"🌱 Greenfield":"🏭 Brownfield")+"</div>";
+  h+="<div style='font-size:12px;color:var(--tx3);margin-top:6px'>⏱ Plazo estimado: <strong style='color:var(--tx)'>"+durSem+" semanas</strong></div>";
+  h+="</div>";
+
+  // Entregables
+  var nO=0,nOp=0;
+  for(var cod in S.sel){ var st=getSt(cod,S.sel[cod]); if(st==="O") nO++; else nOp++; }
+  h+="<div class='card' style='margin-bottom:0'>";
+  h+="<div class='sec-l'>Entregables</div>";
+  h+="<div style='font-family:Syne,sans-serif;font-size:28px;font-weight:800;color:var(--az2)'>"+incCount+"</div>";
+  h+="<div style='font-size:11px;color:var(--tx3);margin-top:2px'>"+nO+" obligatorios · "+nOp+" recomendados</div>";
+  h+="</div>";
+
+  h+="</div>";
+
+  // ── Modelado 3D ────────────────────────────────────
+  if(S.m3d){
+    h+="<div class='card'><div class='sec-l'>Modelado 3D</div>";
+    h+="<div style='display:flex;gap:16px;flex-wrap:wrap;align-items:center'>";
+    h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Nivel (LOD)</div>";
+    h+="<div style='font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:var(--vd2)'>"+(S.lod||"No definido")+"</div></div>";
+    if(S.defSoft==="owner"&&S.softs.length){
+      h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Software</div>";
+      var swNames=S.softs.map(function(id){for(var i=0;i<SOFTS.length;i++){if(SOFTS[i].id===id)return SOFTS[i].l;}return id;}).join(", ");
+      h+="<div style='font-size:14px;font-weight:600;color:var(--tx)'>"+swNames+"</div></div>";
+    } else if(S.defSoft==="proponente"){
+      h+="<div><div style='font-size:11px;color:var(--tx3);margin-bottom:2px'>Software</div>";
+      h+="<div style='font-size:13px;color:var(--tx3);font-style:italic'>A definir pela proponente</div></div>";
+    }
+    h+="</div></div>";
+  }
+
+  // ── Visitas técnicas ──────────────────────────────────
+  if(S.vis.on){
+    h+="<div class='card'><div class='sec-l'>Visitas técnicas</div>";
+    h+="<div style='font-size:13px;font-weight:600;color:"+(S.vis.modo==="obrigatorio"?"var(--vd2)":"var(--am2)")+"'>";
+    h+=(S.vis.modo==="obrigatorio"?"Obligatorio — el proponente debe realizar":"Opcional — proponente decide");
+    h+="</div><div style='font-size:11px;color:var(--tx3);margin-top:4px'>Quantidade e disciplinas a definir pela proponente</div>";
+    h+="</div>";
+  }
+
+  // ── Adquisiciones ────────────────────────────────────────
+  h+="<div class='card'><div class='sec-l'>Adquisiciones</div>";
+  var aqLabels={referencia:"📊 Precios de referencia e índices",mercado:"🏪 Ir al mercado para cotizaciones",hibrido:"🔀 Híbrido — referencias + mercado"};
+  h+="<div style='font-size:13px;font-weight:600;color:var(--tx)'>"+aqLabels[S.aqMode]+"</div>";
+  if(S.aqMode!=="referencia"){
+    var aqNomes={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+      sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+      sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+    var sel=[];
+    for(var k in S.aqItens){if(S.aqItens[k]) sel.push(aqNomes[k]);}
+    if(sel.length) h+="<div style='font-size:11px;color:var(--tx3);margin-top:6px'>"+sel.join(" · ")+"</div>";
+    if(S.aqReunForn){
+      h+="<div style='margin-top:10px;padding-top:10px;border-top:1px solid var(--bord)'>";
+      h+="<div style='font-size:11px;color:var(--tx3);font-weight:600;margin-bottom:8px'>Licitaciones por paquete</div>";
+      var aqNR={eq_princ:"Equipos principales",eq_aux:"Equipos auxiliares",mat:"Materiales",
+        sv_terra:"Movimiento de tierras",sv_infra:"Infraestructura",sv_civil:"Construcción civil",
+        sv_mec:"Mont. mecánica",sv_elet:"Mont. eléctrica/Automatización"};
+      for(var kr2 in S.aqItens){
+        if(!S.aqItens[kr2]) continue;
+        var nBid2=(S.aqBids&&S.aqBids[kr2])||1;
+        var nForn2=(S.aqReun&&S.aqReun[kr2])||1;
+        h+="<div style='display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bord)'>";
+        h+="<span style='font-size:12px;color:var(--tx2)'>"+aqNR[kr2]+"</span>";
+        h+="<span class='badge' style='background:var(--bg3);color:var(--az2);border:1px solid var(--bord2)'>"+nBid2+" licitación"+(nBid2>1?"ões":"")+"</span>";
+        h+="</div>";
+      }
+      h+="</div>";
+    }
+  }
+  h+="</div>";
+
+  // ── Normas y estándares ──────────────────────────────────
+  if(S.normas.length){
+    h+="<div class='card'><div class='sec-l'>Normas y estándares adotados</div>";
+    h+="<div style='display:flex;gap:8px;flex-wrap:wrap'>";
+    for(var ni=0;ni<NORMAS.length;ni++){
+      if(S.normas.indexOf(NORMAS[ni].id)>=0){
+        h+="<span class='badge' style='background:var(--az-bg,#0a1528);color:var(--az2);border:1px solid var(--bord2);padding:5px 14px;font-size:12px'>"+NORMAS[ni].l+"</span>";
+      }
+    }
+    h+="</div></div>";
+  }
+
+  // ── Reuniões ─────────────────────────────────────────
+  var rInc=[];
+  for(var ri=0;ri<REUN.length;ri++){
+    var rc=S.reun[REUN[ri].id];
+    if(rc&&rc.inc&&(!REUN[ri].req3d||S.m3d)) rInc.push(REUN[ri]);
+  }
+  if(rInc.length){
+    h+="<div class='card'><div class='sec-l'>Reuniones del proyecto</div>";
+    var totalReu=0;
+    for(var ri2=0;ri2<rInc.length;ri2++){
+      var r=rInc[ri2];
+      var rc2=S.reun[r.id];
+      var nr=calcA(rc2.f);
+      totalReu+=nr;
+      h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<span style='font-size:12px;color:var(--tx2)'>"+r.t+(r.req3d?"<span style='font-size:9px;margin-left:6px;color:var(--vd2);background:var(--vd-bg);padding:1px 6px;border-radius:8px'>3D</span>":"")+"</span>";
+      h+="<div style='display:flex;gap:8px;align-items:center'>";
+      h+="<span style='font-size:11px;color:var(--tx3)'>"+rc2.f+"</span>";
+      h+="<span class='badge' style='background:#0A1528;color:var(--az2);border:1px solid var(--bord2)'>"+nr+" reuniones</span>";
+      h+="</div></div>";
+    }
+    // Reunión con proveedores
+    if(S.aqMode!=="referencia"&&S.reun&&S.reun["r_forn"]&&S.reun["r_forn"].inc){
+      var totalFornR=0;
+      for(var kfr in S.aqItens){
+        if(S.aqItens[kfr]) totalFornR+=(S.aqBids[kfr]||1)*(S.aqReun[kfr]||1);
+      }
+      totalReu+=totalFornR;
+      h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bord)'>";
+      h+="<span style='font-size:12px;color:var(--tx2)'>Reunión con proveedores<span style='font-size:10px;margin-left:6px;color:var(--am2);background:var(--am-bg);padding:1px 6px;border-radius:8px'>Adquisiciones</span></span>";
+      h+="<div style='display:flex;gap:8px;align-items:center'>";
+      h+="<span class='badge' style='background:#0A1528;color:var(--am2);border:1px solid var(--am-bord)'>"+ totalFornR+" reuniones</span>";
+      h+="</div></div>";
+    }
+    h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:10px 0'>";
+    h+="<span style='font-size:13px;font-weight:600'>Total estimado ("+durSem+" semanas)</span>";
+    h+="<span style='font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:var(--az2)'>"+totalReu+" reuniones</span></div>";
+    h+="</div>";
+  }
+
+  // ── Entregables por disciplina ────────────────────────
+  h+="<div class='card'><div class='sec-l'>Entregables seleccionados por disciplina</div>";
+  var dRes={};
+  for(var ei=0;ei<E.length;ei++){
+    if(!S.sel[E[ei].c]) continue;
+    var disc=E[ei].d;
+    if(!dRes[disc]) dRes[disc]={n:0};
+    dRes[disc].n++;
+  }
+  for(var disc in dRes){
+    var dr=dRes[disc];
+    h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bord)'>";
+    h+="<span style='font-size:12px;color:var(--tx2)'>"+disc+"</span>";
+    h+="<div style='display:flex;gap:8px;align-items:center'>";
+    h+="<span class='badge' style='background:var(--bg3);color:var(--tx2);border:1px solid var(--bord)'>"+dr.n+"</span>";
+    h+="</div></div>";
+  }
+  h+="</div>";
+
+  h+="<div class='fnav'>";
+  h+="<button class='btn-s' onclick='goT(3)'>← Volver</button>";
+  h+="<button class='btn btn-g' onclick='goT(5)'>✓ Aprobar</button>";
+  h+="</div>";
+  return h;
+}
+
+function T4(){
+  var o=S.obj;
+  var incCount=Object.keys(S.sel).length;
+  var h="<div class='titulo'>Alcance aprobado ✓</div>";
+  h+="<div class='sub'>El alcance está definido y aprobado. Elija las próximas acciones.</div>";
+
+  // Resumen compacto
+  h+="<div class='card' style='display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:20px'>";
+  h+="<div style='flex:1;min-width:140px'>";
+  h+="<div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px'>Objetivo</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:15px;font-weight:700'>"+o.l+"</div>";
+  h+="<div style='font-size:12px;color:var(--tx3);margin-top:3px'>"+o.p+"</div></div>";
+  h+="<div style='text-align:center'><div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px'>Tipo</div>";
+  h+="<div style='font-size:13px;color:"+(S.tipo==="greenfield"?"var(--vd2)":"var(--am2)")+"'>"+(S.tipo==="greenfield"?"🌱 Greenfield":"🏭 Brownfield")+"</div></div>";
+  h+="<div style='text-align:center'><div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px'>Entregables</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:28px;font-weight:800;color:var(--vd2)'>"+incCount+"</div></div>";
+  h+="<div style='text-align:center'><div style='font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px'>Atas prev.</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:28px;font-weight:800;color:var(--az2)'>"+totAtas()+"</div></div>";
+  h+="</div>";
+
+  // Cards de ação
+  h+="<div style='display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px'>";
+
+  // Card 1: Generar RFP
+  h+="<div class='card' style='border:1.5px solid var(--bord2);cursor:pointer;transition:all .2s' onmouseover=\"this.style.borderColor='var(--am)'\" onmouseout=\"this.style.borderColor='var(--bord2)'\" onclick='gerarRFP()'>";
+  h+="<div style='font-size:28px;margin-bottom:12px'>📄</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:16px;font-weight:700;margin-bottom:8px'>Generar RFP</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:14px'>Exporta el alcance completo en formato Word (.docx) para envío manual a las empresas de ingeniería.</div>";
+  h+="<button class='btn' style='background:var(--am);width:100%;justify-content:center' onclick='event.stopPropagation();gerarRFP()'>⬇ Exportar RFP (.docx)</button>";
+  h+="</div>";
+
+  // Card 2: Enviar para proponentes
+  h+="<div class='card' style='border:1.5px solid var(--bord2);cursor:pointer;transition:all .2s' onmouseover=\"this.style.borderColor='var(--px)'\" onmouseout=\"this.style.borderColor='var(--bord2)'\" onclick='enviarProponentes()'>";
+  h+="<div style='font-size:28px;margin-bottom:12px'>📤</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:16px;font-weight:700;margin-bottom:8px'>Enviar a Proponentes</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:14px'>Invita a las empresas de ingeniería directamente a través de la plataforma. Acceden al alcance y completan la propuesta en línea.</div>";
+  h+="<button class='btn' style='background:#6D28D9;width:100%;justify-content:center' onclick='event.stopPropagation();enviarProponentes()'>📤 Enviar invitación a proponentes</button>";
+  h+="</div>";
+
+  h+="</div>";
+
+  // Card 3: Hacer ambos
+  h+="<div class='card' style='border:1.5px solid var(--bord2);transition:all .2s;text-align:center' onmouseover=\"this.style.borderColor='var(--vd)'\" onmouseout=\"this.style.borderColor='var(--bord2)'\">";
+  h+="<div style='font-size:22px;margin-bottom:8px'>📄 + 📤</div>";
+  h+="<div style='font-family:\"Syne\",sans-serif;font-size:15px;font-weight:700;margin-bottom:6px'>Hacer ambos</div>";
+  h+="<div style='font-size:12px;color:var(--tx2);margin-bottom:14px'>Genera el RFP en Word y envía la invitación a los proponentes simultáneamente.</div>";
+  h+="<button class='btn btn-g' style='padding:10px 28px' onclick='gerarRFP();enviarProponentes()'>✓ Generar RFP + Enviar às proponentes</button>";
+  h+="</div>";
+
+  h+="<div class='fnav' style='margin-top:16px'>";
+  h+="<button class='btn-s' onclick='goT(4)'>← Volver ao escopo</button>";
+  h+="<button class='btn-s' onclick='reset()'>+ Nuevo proyecto</button>";
+  h+="</div>";
+  return h;
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+var Ts=[T0,T1,T2,TPRED,T3,T4];
+function render(){
+  var _tblScroll=0;
+  var _tblEl=document.querySelector('.tbl-wrap');
+  if(_tblEl) _tblScroll=_tblEl.scrollTop;
+  var stepsHtml="";
+  for(var i=0;i<6;i++){
+    var cls=i<S.tela?"done":i===S.tela?"cur":"";
+    var clk=i<S.tela?"onclick='goT("+i+")'":"";
+    stepsHtml+="<div class='stp"+(" "+cls).trim()+"' "+clk+" title='Etapa "+(i+1)+"'></div>";
+  }
+  document.getElementById("steps").innerHTML=stepsHtml;
+  var sc=document.getElementById("scr");
+  sc.className="scr fade";
+  sc.innerHTML=Ts[S.tela]();
+  void sc.offsetWidth;
+  if(_tblScroll>0){
+    var _tblEl2=document.querySelector('.tbl-wrap');
+    if(_tblEl2) _tblEl2.scrollTop=_tblScroll;
+  }
+}
+// ── HANDLERS ───────────────────────────────────────────────
+function selObjAdv(id){ selObj(id); goT(1); }
+function selObj(id){
+  for(var i=0;i<OBJS.length;i++){if(OBJS[i].id===id){S.obj=OBJS[i];break;}}
+  S.dur=DUR[id]; initSel(); render();
+}
+function selObjAdv(id){
+  selObj(id); goT(1);
+}
+function setPredDisp(k,v){S.predDisp[k]=v;render();}
+function tNorma(id){var i=S.normas.indexOf(id);if(i>=0)S.normas.splice(i,1);else S.normas.push(id);render();}
+function setPredGroup(keys,v){
+  for(var i=0;i<keys.length;i++) S.predDisp[keys[i]]=v;
+  render();
+}
+function setPredByCod(cod,v){
+  var pl=getPredList();
+  for(var i=0;i<pl.length;i++){
+    if(pl[i].e.c===cod)
+      for(var j=0;j<pl[i].conts.length;j++) S.predDisp[cod+'_'+pl[i].conts[j].nv]=v;
+  }
+  render();
+}
+function setPredAll(v){
+  var pl=getPredList();
+  for(var i=0;i<pl.length;i++)
+    for(var j=0;j<pl[i].conts.length;j++)
+      S.predDisp[pl[i].e.c+'_'+pl[i].conts[j].nv]=v;
+  render();
+}
+function setAqBids(el){S.aqBids[el.dataset.aid]=+el.value;render();}
+function setAqReun(el){S.aqReun[el.dataset.aid]=+el.value;render();}
+function goT(t){S.tela=t;render();}
+function tR(id){S.reun[id].inc=!S.reun[id].inc;render();}
+function uR(id,k,v){S.reun[id][k]=v;render();}
+function tSoft(id){
+  var idx=S.softs.indexOf(id);
+  if(idx>=0) S.softs.splice(idx,1); else S.softs.push(id);
+  render();
+}
+function tDV(d){
+  var idx=S.vis.ds.indexOf(d);
+  if(idx>=0) S.vis.ds.splice(idx,1); else S.vis.ds.push(d);
+  render();
+}
+function enviarEscopo(){
+  var msg='Escopo enviado para as proponentes!\n\nEm produção, as proponentes receberão um e-mail com link de acesso ao módulo de proposta contendo o escopo definido.';
+  alert(msg);
+}
+function enviarEscopo(){
+  alert('Escopo enviado!\nEm produção, as proponentes receberão um convite por e-mail com acesso ao módulo de proposta.');
+}
+function gerarRFP(){
+  var w=window.open('','_blank');
+  w.document.write(gerarHTMLRFP());
+  w.document.close();
+  setTimeout(function(){w.print();},600);
+}
+function gerarHTMLRFP(){
+  var o=S.obj;
+  var dt=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  var aqNomes={eq_princ:'Equipos principales',eq_aux:'Equipos auxiliares',mat:'Materiales',
+    sv_terra:'Movimiento de tierras',sv_infra:'Infraestructura',sv_civil:'Construcción civil',
+    sv_mec:'Mont. mecánica',sv_elet:'Mont. eléctrica/Automatización'};
+  var normaLabel={abnt:'ABNT',asme:'ASME/API/IEEE',iso:'ISO',en:'EN',nrs:'NRs'};
+  var h='<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/>'
+    +'<title>RFP — '+o.l+'</title>'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;font-size:11pt;color:#111;padding:0}'
+    +'@page{size:A4;margin:20mm 18mm}@media print{.no-print{display:none}}'
+    +'.pg{max-width:210mm;margin:0 auto;padding:20mm 18mm}'
+    +'h1{font-size:20pt;font-weight:700;color:#0D1F3C;margin-bottom:6px}'
+    +'h2{font-size:13pt;font-weight:700;color:#0D1F3C;border-bottom:2px solid #0D1F3C;padding-bottom:4px;margin:24px 0 12px}'
+    +'h3{font-size:11pt;font-weight:700;color:#1E3A6E;margin:14px 0 6px}'
+    +'table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:12px}'
+    +'th{background:#0D1F3C;color:#fff;padding:7px 10px;text-align:left;font-size:9pt}'
+    +'td{padding:6px 10px;border-bottom:1px solid #DDE3ED}'
+    +'tr:even td,tr:nth-child(even) td{background:#F5F7FC}'
+    +'.badge{display:inline-block;background:#E8F0FF;color:#1E3A6E;border-radius:4px;padding:2px 8px;font-size:9pt;margin:2px}'
+    +'.hdr{border-bottom:3px solid #0D1F3C;padding-bottom:16px;margin-bottom:24px}'
+    +'.ftr{margin-top:32px;padding-top:12px;border-top:1px solid #DDE3ED;font-size:9pt;color:#666;text-align:center}'
+    +'</style></head><body><div class="pg">';
+  // Cabeçalho
+  h+='<div class="hdr"><div style="font-size:9pt;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Solicitud de Propuesta — StandardX</div>';
+  h+='<h1>'+o.l+'</h1><div style="font-size:11pt;color:#1E3A6E;margin-bottom:8px">'+o.p+'</div>';
+  h+='<div style="font-size:9pt;color:#666">Emitido el: '+dt+' &nbsp;|&nbsp; Plazo: '+(S.dur||16)+' semanas &nbsp;|&nbsp; Tipo: '+(S.tipo==="greenfield"?"Greenfield":"Brownfield")+'</div></div>';
+  // Entregables por disciplina
+  h+='<h2>1. Entregables</h2>';
+  var byDisc={};
+  for(var cod in S.sel){for(var i=0;i<E.length;i++){if(E[i].c===cod){var d=E[i].d;if(!byDisc[d])byDisc[d]=[];byDisc[d].push(E[i]);break;}}}
+  for(var disc in byDisc){
+    h+='<h3>'+disc+'</h3><table><tr><th style="width:90px">Código</th><th>Entregable</th><th style="width:80px;text-align:center">Nivel</th></tr>';
+    for(var i=0;i<byDisc[disc].length;i++){var e2=byDisc[disc][i];var nv=ST[e2.c]&&ST[e2.c][S.obj.nv]||'O';
+      h+='<tr><td><code>'+e2.c+'</code></td><td>'+e2.n+'</td><td style="text-align:center"><span class="badge">'+nv+'</span></td></tr>';}
+    h+='</table>';}
+  // Reuniões
+  var reuns=REUN.filter(function(r){return S.reun[r.id]&&S.reun[r.id].inc;});
+  if(reuns.length){h+='<h2>2. Reuniões</h2><table><tr><th>Reunião</th><th>Periodicidade</th><th>Horas/reun.</th></tr>';
+    for(var ri=0;ri<reuns.length;ri++){var r2=reuns[ri];var rc2=S.reun[r2.id];
+      h+='<tr><td>'+r2.t+'</td><td>'+rc2.f+'</td><td>'+(rc2.h||2)+'h</td></tr>';}
+    if(S.aqReunForn&&S.reun&&S.reun['r_forn']&&S.reun['r_forn'].inc)
+      h+='<tr><td>Reunión con proveedores <span class="badge">Aq.</span></td><td>Por evento</td><td>—</td></tr>';
+    h+='</table>';}
+  // Normas
+  if(S.normas&&S.normas.length){h+='<h2>3. Normas y Estándares</h2><p>';
+    for(var ni=0;ni<S.normas.length;ni++) h+='<span class="badge">'+normaLabel[S.normas[ni]]+'</span> ';
+    h+='</p>';}
+  // Instruções
+  h+='<h2>4. Instruções para a Proposta</h2>';
+  h+='<p>A proposta deve ser elaborada via plataforma StandardX com o link fornecido separadamente.</p>';
+  h+='<div class="ftr">StandardX · RFP · '+dt+'</div></div>';
+  h+='<div class="no-print" style="text-align:center;padding:20px;background:#f5f5f5">';
+  h+='<button onclick="window.print()" style="background:#0D1F3C;color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:14px;cursor:pointer;margin-right:10px">🖨️ Imprimir / PDF</button>';
+  h+='<button onclick="window.close()" style="background:#eee;border:none;padding:12px 20px;border-radius:8px;font-size:14px;cursor:pointer">Cerrar</button></div>';
+  h+='</body></html>';
+  return h;
+}
+function enviarProponentes(){
+  var escopo={
+    obj:{id:S.obj.id,l:S.obj.l,p:S.obj.p,nv:S.obj.nv},
+    tipo:S.tipo, vis:S.vis, m3d:S.m3d, lod:S.lod||null, softs:S.softs,
+    dur:S.dur||16, defSoft:S.defSoft,
+    reunioes:REUN.filter(function(r){return S.reun[r.id]&&S.reun[r.id].inc;}).map(function(r){
+      return{id:r.id,t:r.t,f:S.reun[r.id].f,h:S.reun[r.id].h||2};
+    }),
+    sel:S.sel, predDisp:S.predDisp, normas:S.normas,
+    aqMode:S.aqMode, aqForn:S.aqForn, aqReunForn:S.aqReunForn,
+    aqBids:S.aqBids, aqReun:S.aqReun, aqItens:S.aqItens
+  };
+  try{ localStorage.setItem("stdx_escopo", JSON.stringify(escopo)); }catch(e){}
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(escopo))));
+  var proponenteUrl="StandardX_Proponente_v1_ES.html?escopo="+b64;
+  showLinkModal(proponenteUrl);
+}
+function showLinkModal(url){
+  var ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px";
+  var box=document.createElement("div");
+  box.style.cssText="background:#0F1520;border:1px solid #243352;border-radius:14px;padding:28px;max-width:520px;width:100%";
+  box.innerHTML="<div style='font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:#EEF2FF;margin-bottom:6px'>Escopo enviado ✓</div>"
+    +"<div style='font-size:12px;color:#94A3B8;margin-bottom:16px;line-height:1.6'>Os dois arquivos HTML devem estar na mesma pasta para o link funcionar.</div>"
+    +"<div style='background:#07090F;border:1px solid #1B2840;border-radius:8px;padding:10px 14px;font-size:10px;color:#64748B;word-break:break-all;margin-bottom:12px;font-family:monospace;max-height:70px;overflow:auto'>"+url+"</div>"
+    +"<div style='display:flex;gap:10px;margin-bottom:14px'>"
+    +"<button id='btnCopyLink' style='flex:1;background:#243352;color:#EEF2FF;border:none;border-radius:8px;padding:12px;font-size:13px;font-weight:700;cursor:pointer'>📋 Copiar link</button>"
+    +"<button id='btnOpenProp' style='flex:1;background:#0FB981;color:#07090F;border:none;border-radius:8px;padding:12px;font-size:13px;font-weight:700;cursor:pointer'>🚀 Abrir módulo Proponente</button>"
+    +"</div>"
+    +"<div style='text-align:center;margin-bottom:14px'>"
+    +"<div style='font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px'>QR Code</div>"
+    +"<div id='qrWrap' style='display:inline-block;background:#fff;padding:10px;border-radius:8px'></div>"
+    +"</div>"
+    +"<button id='btnCloseM' style='width:100%;background:transparent;color:#94A3B8;border:1px solid #1B2840;border-radius:8px;padding:10px;font-size:13px;cursor:pointer'>Cerrar</button>";
+  ov.appendChild(box);
+  document.body.appendChild(ov);
+  document.getElementById("btnCopyLink").onclick=function(){
+    var ta=document.createElement("textarea");
+    ta.value=url; document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);
+    document.getElementById("btnCopyLink").textContent="✅ Copiado!";
+    setTimeout(function(){if(document.getElementById("btnCopyLink"))document.getElementById("btnCopyLink").textContent="📋 Copiar link";},2000);
+  };
+  document.getElementById("btnOpenProp").onclick=function(){
+    window.location.href="StandardX_Proponente_v1_ES.html";
+  };
+  document.getElementById("btnCloseM").onclick=function(){document.body.removeChild(ov);};
+  var qrImg=document.createElement("img");
+  var shortUrl=url.length>400?window.location.origin+window.location.pathname.replace("StandardX_MVP_v14.html","StandardX_Proponente_v1_ES.html"):url;
+  qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(shortUrl);
+  qrImg.style.cssText="width:150px;height:150px;display:block";
+  qrImg.onerror=function(){document.getElementById("qrWrap").innerHTML="<div style='font-size:10px;color:#666;padding:10px'>Use copiar link</div>";};
+  document.getElementById("qrWrap").appendChild(qrImg);
+}
+function reset(){
+  S={tela:0,obj:null,tipo:"greenfield",vis:{on:false,modo:"obrigatorio"},dur:0,dur:0,m3d:false,defSoft:"owner",softs:[],lod:null,normas:[],aqMode:"referencia",aqForn:3,aqReunForn:true,aqBids:{},aqReun:{},aqItens:{eq_princ:false,eq_aux:false,mat:false,sv_terra:false,sv_infra:false,sv_civil:false,sv_mec:false,sv_elet:false},reun:{},sel:{},filt:"Todas",busca:"",tab2:"ent",predDisp:{}};
+  for(var ri=0;ri<REUN.length;ri++) S.reun[REUN[ri].id]={inc:true,f:REUN[ri].df};
+  render();
+}
+
+var _auth=(function(){try{return sessionStorage.getItem("stdx_auth")==="ok";}catch(e){return false;}}
+)();
+function verificarContraseña(){
+  var inp=document.getElementById("_lInp");
+  if(!inp)return;
+  if(inp.value==="standardx2025"){
+    try{sessionStorage.setItem("stdx_auth","ok");}catch(e){}
+    var ov=document.getElementById("_lOv");
+    if(ov) document.body.removeChild(ov);
+    render();
+  }else{
+    var err=document.getElementById("_lErr");
+    if(err) err.textContent="Contraseña incorreta.";
+    inp.value=""; inp.focus();
+  }
+}
+function mostrarLogin(){
+  var ov=document.createElement("div");
+  ov.id="_lOv"; ov.className="login-overlay";
+  ov.innerHTML="<div class='login-box'>"
+    +"<div class='login-logo'>StandardX</div>"
+    +"<div class='login-sub'>MVP · Acceso restringido</div>"
+    +"<input id='_lInp' class='login-inp' type='password' placeholder='Contraseña de acceso' "
+    +"onkeydown=\"if(event.key==='Enter')verificarContraseña()\"/>"
+    +"<button class='login-btn' onclick='verificarContraseña()'>Ingresar →</button>"
+    +"<div id='_lErr' class='login-err'></div></div>";
+  document.body.appendChild(ov);
+  setTimeout(function(){var el=document.getElementById("_lInp");if(el)el.focus();},100);
+}
+
+if(!_auth){mostrarLogin();}else{render();}
+
+</script>
+<div class='watermark'>StandardX MVP · Versión de Prueba · Não distribuir</div>
+</body>
+</html>
